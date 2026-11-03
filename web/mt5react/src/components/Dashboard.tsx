@@ -331,7 +331,7 @@ export const Dashboard: React.FC = () => {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${token}`,
                 },
-                body: JSON.stringify({ sl: sl > 0 ? sl : null, tp: tp > 0 ? tp : null }),
+                body: JSON.stringify({ sl: sl > 0 ? sl : null, tp: tp > 0 ? tp : null, auto_close: autoCloseEnabled }),
             });
             if (!res.ok) {
                 const data = await res.json();
@@ -940,6 +940,35 @@ export const Dashboard: React.FC = () => {
                                 </h2>
                                 <p className="text-slate-500 text-[10px] mt-0.5 font-medium">Auto-stops all algos when SL or TP is hit</p>
                             </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            {!riskSession?.is_active ? (
+                                <button
+                                    type="button"
+                                    onClick={async () => {
+                                        const sl = parseFloat(slInput);
+                                        const tp = parseFloat(tpInput);
+                                        if ((!sl || sl <= 0) && (!tp || tp <= 0)) {
+                                            toast.error('Enter Stop Loss or Take Profit first');
+                                            return;
+                                        }
+                                        await startRiskSession();
+                                    }}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-widest bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-600/30 transition"
+                                >
+                                    <Shield size={11} strokeWidth={2.5} />
+                                    Activate
+                                </button>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={stopRiskSession}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-extrabold uppercase tracking-widest bg-rose-600/80 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/30 transition"
+                                >
+                                    <Square size={11} fill="currentColor" />
+                                    Stop
+                                </button>
+                            )}
                         </div>
                     </div>
 
