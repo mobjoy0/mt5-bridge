@@ -94,6 +94,6 @@ app.listen(PORT, async () => {
         } catch (err) {
             console.error('Risk monitor tick error:', err);
         }
-    }, 5000);
-    console.log('🛡️ Risk monitor started (every 5s)');
+    }, 3000);
+    console.log('🛡️ Risk monitor started (every 3s)');
 });

@@ -147,97 +147,146 @@ router.post('/risk/dismiss', authMiddleware, async (req: AuthRequest, res) => {
     }
 });
 
-async function closeAllPositions(vpsAddress: string): Promise<{ closed: number; failed: number; total: number }> {
-    let closed = 0;
-    let failed = 0;
+async function closeAllPositions(
+    vpsAddress: string,
+    timeoutMs: number = 5000
+): Promise<{ closed: number; failed: number; total: number; remaining: any[]; elapsedMs: number }> {
+    const startTime = Date.now();
+    let totalClosed = 0;
+    let iterationCount = 0;
+    let firstPositionsSeen = 0;
+    const closedTickets = new Set<number>();
 
-    try {
-        console.log(`   🔍 Fetching open positions from ${vpsAddress}...`);
-        const orders = await fetchOrderList(vpsAddress);
-        console.log(`   📋 Order list response:`, JSON.stringify(orders).slice(0, 500));
+    console.log(`🚪 [CLOSE] START — budget ${timeoutMs}ms`);
 
-        // Try MANY possible response shapes
-        let opened: any[] = [];
-        if (Array.isArray(orders)) {
-            opened = orders;
-        } else if (orders && typeof orders === 'object') {
-            opened = orders.opened
-                  || orders.data?.opened
-                  || orders.positions
-                  || orders.data?.positions
-                  || orders.orders
-                  || orders.data?.orders
-                  || orders.trades
-                  || orders.data
-                  || [];
-            if (!Array.isArray(opened)) opened = [];
-        }
-
-        console.log(`   📊 Parsed ${opened.length} open position(s)`);
-
-        if (opened.length === 0) {
-            return { closed: 0, failed: 0, total: 0 };
-        }
-
-        // First pass
-        for (const order of opened) {
-            const ticket = order.ticket || order.Ticket || order.id || order.ID;
-            const symbol = order.symbol || order.Symbol || '?';
-            const volume = order.volume || order.Volume || order.lots || '?';
-
-            if (!ticket) {
-                console.warn(`   ⚠ Skipping order without ticket:`, JSON.stringify(order));
-                failed++;
-                continue;
-            }
-
-            console.log(`   → Closing ticket #${ticket} (${symbol}, ${volume})...`);
-
-            try {
-                const result = await closeSendOrder({ ticket }, vpsAddress);
-                console.log(`   ✓ Closed ticket #${ticket}:`, JSON.stringify(result).slice(0, 200));
-                closed++;
-            } catch (closeErr: any) {
-                console.error(`   ✗ Failed ticket #${ticket}: ${closeErr.message}`);
-                failed++;
-            }
-
-            await new Promise(r => setTimeout(r, 300));
-        }
-
-        // Retry failed tickets once
-        if (failed > 0) {
-            console.log(`   🔁 Retrying ${failed} failed close(s)...`);
-            await new Promise(r => setTimeout(r, 1000));
-
-            const retryList = await fetchOrderList(vpsAddress).catch(() => null);
-            let retryOpened: any[] = [];
-            if (Array.isArray(retryList)) retryOpened = retryList;
-            else if (retryList?.opened) retryOpened = retryList.opened;
-            else if (retryList?.positions) retryOpened = retryList.positions;
-
-            let retrySuccess = 0;
-            for (const order of retryOpened) {
-                const ticket = order.ticket || order.Ticket || order.id || order.ID;
-                if (!ticket) continue;
-                try {
-                    await closeSendOrder({ ticket }, vpsAddress);
-                    closed++;
-                    failed--;
-                    retrySuccess++;
-                } catch { /* still failed */ }
-                await new Promise(r => setTimeout(r, 300));
-            }
-            if (retrySuccess > 0) {
-                console.log(`   ✅ Retry closed ${retrySuccess} more position(s)`);
-            }
-        }
-
-    } catch (err: any) {
-        console.error(`   ⚠ Failed to fetch/close positions: ${err.message}`);
+    // ─── Parse any EA order-list response shape ───
+    function parseOpenPositions(orders: any): any[] {
+        if (Array.isArray(orders)) return orders;
+        if (!orders || typeof orders !== 'object') return [];
+        const candidate =
+            orders.opened ||
+            orders.data?.opened ||
+            orders.positions ||
+            orders.data?.positions ||
+            orders.orders ||
+            orders.data?.orders ||
+            orders.trades ||
+            orders.data?.trades ||
+            (Array.isArray(orders.data) ? orders.data : []);
+        return Array.isArray(candidate) ? candidate : [];
     }
 
-    return { closed, failed, total: closed + failed };
+    // ─── Get ticket from any shape ───
+    function getTicket(o: any): number | null {
+        const t = o?.ticket ?? o?.Ticket ?? o?.id ?? o?.ID ?? o?.position ?? null;
+        const n = Number(t);
+        return Number.isFinite(n) ? n : null;
+    }
+
+    // ─── Main loop: keep trying until 0 positions or budget exhausted ───
+    while (Date.now() - startTime < timeoutMs) {
+        iterationCount++;
+        const elapsed = Date.now() - startTime;
+        console.log(`   🔄 Iteration ${iterationCount} @ ${elapsed}ms`);
+
+        // Re-stop EAs every loop (in case EA ignored first signal)
+        try {
+            await Promise.allSettled([
+                setGlobalVariable('PipNex_Enable', 0, vpsAddress),
+                setGlobalVariable('Nova_Enable', 0, vpsAddress),
+                setGlobalVariable('Smc_Enable', 0, vpsAddress),
+                setGlobalVariable('Punex_Enable', 0, vpsAddress),
+            ]);
+        } catch { /* ignore */ }
+
+        // Fetch current open positions
+        let opened: any[] = [];
+        try {
+            const orders = await fetchOrderList(vpsAddress);
+            opened = parseOpenPositions(orders);
+        } catch (err: any) {
+            console.error(`   ⚠ Fetch failed: ${err.message}`);
+            await new Promise(r => setTimeout(r, 200));
+            continue;
+        }
+
+        if (iterationCount === 1) {
+            firstPositionsSeen = opened.length;
+            console.log(`   📊 Initial open count: ${firstPositionsSeen}`);
+        }
+
+        // Success — all closed
+        if (opened.length === 0) {
+            console.log(`   🎯 Zero positions confirmed`);
+            break;
+        }
+
+        // Filter out already-closed tickets (stale EA cache)
+        const toClose = opened
+            .map(o => ({ raw: o, ticket: getTicket(o) }))
+            .filter(x => x.ticket !== null && !closedTickets.has(x.ticket as number));
+
+        if (toClose.length === 0) {
+            console.log(`   ⏸ ${opened.length} still shown but all attempted — waiting for EA cache refresh`);
+            await new Promise(r => setTimeout(r, 300));
+            continue;
+        }
+
+        console.log(`   📤 Closing ${toClose.length} position(s) (batch=8)`);
+
+        // Close in batches of 8
+        const BATCH = 8;
+        for (let i = 0; i < toClose.length; i += BATCH) {
+            if (Date.now() - startTime >= timeoutMs) {
+                console.log(`   ⏰ Budget exhausted mid-batch`);
+                break;
+            }
+            const batch = toClose.slice(i, i + BATCH);
+            const results = await Promise.allSettled(
+                batch.map(item =>
+                    closeSendOrder({ ticket: item.ticket as number }, vpsAddress)
+                        .then(result => {
+                            closedTickets.add(item.ticket as number);
+                            totalClosed++;
+                            console.log(`   ✓ Closed #${item.ticket}`);
+                            return result;
+                        })
+                        .catch(err => {
+                            console.warn(`   ✗ #${item.ticket} failed: ${err?.message || err}`);
+                            throw err;
+                        })
+                )
+            );
+            // Track failures
+            results.forEach((r, idx) => {
+                if (r.status === 'rejected') {
+                    console.warn(`   ⚠ Batch item ${idx} (ticket ${batch[idx].ticket}) rejected`);
+                }
+            });
+        }
+
+        // Brief pause to let MT5 remove closed positions from list
+        await new Promise(r => setTimeout(r, 250));
+    }
+
+    // ─── Final verification ───
+    let remaining: any[] = [];
+    try {
+        const finalOrders = await fetchOrderList(vpsAddress);
+        remaining = parseOpenPositions(finalOrders);
+    } catch { /* ignore */ }
+
+    const elapsedMs = Date.now() - startTime;
+    console.log(`🚪 [CLOSE] END — ${elapsedMs}ms, ${iterationCount} iterations`);
+    console.log(`   📊 Started: ${firstPositionsSeen} | Closed: ${totalClosed} | Remaining: ${remaining.length}`);
+
+    return {
+        closed: totalClosed,
+        failed: remaining.length,
+        total: totalClosed + remaining.length,
+        remaining: remaining.map(o => getTicket(o)).filter(t => t !== null),
+        elapsedMs,
+    };
 }
 
 export async function monitorRiskSessions() {
@@ -292,11 +341,17 @@ export async function monitorRiskSessions() {
                     // Small delay so the EA processes the stop
                     await new Promise(r => setTimeout(r, 500));
 
-                    // Step 2: Close positions ONLY if auto_close is enabled
+                    // Step 2: Close positions ONLY if auto_close is enabled (5s hard budget)
                     if (s.auto_close !== false) {
-                        console.log(`   🚪 Auto-close ENABLED — closing positions...`);
-                        const result = await closeAllPositions(s.vps_address);
-                        console.log(`   ✅ Close summary: ${result.closed} closed, ${result.failed} failed, ${result.total} total`);
+                        console.log(`   🚪 Auto-close ENABLED — closing all positions (5s budget)...`);
+                        const result = await closeAllPositions(s.vps_address, 5000);
+                        if (result.remaining.length === 0) {
+                            console.log(`   ✅ ALL CLEAR — closed ${result.closed} position(s) in ${result.elapsedMs}ms`);
+                        } else {
+                            console.error(`   ⚠️ ${result.remaining.length} position(s) STILL OPEN after ${result.elapsedMs}ms`);
+                            console.error(`   ⚠️ Remaining tickets: [${result.remaining.join(', ')}]`);
+                            console.error(`   ⚠️ Manual intervention may be needed — check EA/VPS`);
+                        }
                     } else {
                         console.log(`   ⏸ Auto-close DISABLED — leaving positions open (user must close manually)`);
                     }
