@@ -10,6 +10,45 @@ import {
 
 const router = Router();
 
+// ─── Schema bootstrap (idempotent) ───
+let riskSchemaReady = false;
+async function ensureRiskSchema() {
+    if (riskSchemaReady) return;
+    riskSchemaReady = true;
+    try {
+        await query(`
+            CREATE TABLE IF NOT EXISTS risk_triggers (
+                id SERIAL PRIMARY KEY,
+                session_id INTEGER NOT NULL,
+                user_id INTEGER NOT NULL,
+                trigger_reason TEXT NOT NULL,
+                drawdown REAL,
+                profit REAL,
+                positions_at_trigger INTEGER,
+                positions_closed INTEGER,
+                positions_remaining INTEGER,
+                close_elapsed_ms INTEGER,
+                triggered_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+            )
+        `);
+        await query(`
+            CREATE INDEX IF NOT EXISTS idx_risk_triggers_user
+            ON risk_triggers (user_id, triggered_at DESC)
+        `);
+        await query(`
+            CREATE TABLE IF NOT EXISTS monitor_heartbeat (
+                id TEXT PRIMARY KEY DEFAULT 'singleton',
+                last_tick_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                tick_count BIGINT DEFAULT 0,
+                active_sessions INTEGER DEFAULT 0
+            )
+        `);
+        console.log('✅ Risk schema ready (risk_triggers + monitor_heartbeat)');
+    } catch (err: any) {
+        console.error('Risk schema bootstrap error:', err.message);
+    }
+}
+
 async function getUserVps(userId: number): Promise<string | null> {
     const result = await query(
         'SELECT vps_address FROM user_mt5_accounts WHERE user_id = $1 ORDER BY id DESC LIMIT 1',
@@ -128,6 +167,43 @@ router.get('/risk/status', authMiddleware, async (req: AuthRequest, res) => {
     } catch (err: any) {
         console.error('Risk status error:', err);
         res.status(500).json({ error: err.message });
+    }
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// GET /risk/monitor-health — proof the 24/7 monitor is alive
+// Public (no auth) so you can curl it from anywhere
+// ═══════════════════════════════════════════════════════════════════
+router.get('/risk/monitor-health', async (_req, res) => {
+    try {
+        await ensureRiskSchema();
+        const result = await query(`
+            SELECT last_tick_at, tick_count, active_sessions
+            FROM monitor_heartbeat WHERE id = 'singleton'
+        `);
+        if (result.rows.length === 0) {
+            return res.json({
+                ok: false,
+                health: 'NEVER_TICKED',
+                message: 'Monitor has not run yet — restart backend'
+            });
+        }
+        const row = result.rows[0];
+        const secondsAgo = Math.floor((Date.now() - new Date(row.last_tick_at).getTime()) / 1000);
+        const healthy = secondsAgo < 30; // 3s interval → stale if > 30s
+        res.json({
+            ok: healthy,
+            health: healthy ? 'HEALTHY' : 'STALLED',
+            last_tick_at: row.last_tick_at,
+            seconds_since_tick: secondsAgo,
+            total_ticks: Number(row.tick_count),
+            active_sessions: row.active_sessions,
+            note: healthy
+                ? 'Monitor is running every 3s — SL/TP works 24/7 without the app'
+                : 'Monitor has not ticked in >30s — check Render logs',
+        });
+    } catch (err: any) {
+        res.status(500).json({ ok: false, error: err.message });
     }
 });
 
@@ -289,19 +365,65 @@ async function closeAllPositions(
     };
 }
 
+// ═══════════════════════════════════════════════════════════════════
+// GET /risk/triggers — user's trigger history (last 20)
+// Shows every SL/TP event, even ones that fired while offline
+// ═══════════════════════════════════════════════════════════════════
+router.get('/risk/triggers', authMiddleware, async (req: AuthRequest, res) => {
+    try {
+        await ensureRiskSchema();
+        const userId = req.user!.id;
+        const result = await query(`
+            SELECT id, session_id, trigger_reason, drawdown, profit,
+                   positions_at_trigger, positions_closed, positions_remaining,
+                   close_elapsed_ms, triggered_at
+            FROM risk_triggers
+            WHERE user_id = $1
+            ORDER BY triggered_at DESC
+            LIMIT 20
+        `, [userId]);
+        res.json({ ok: true, triggers: result.rows });
+    } catch (err: any) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 export async function monitorRiskSessions() {
     try {
+        await ensureRiskSchema();
+
         // Ensure auto_close column exists
         try {
             await query('ALTER TABLE user_risk_settings ADD COLUMN IF NOT EXISTS auto_close BOOLEAN DEFAULT true');
         } catch { /* ignore */ }
 
+        // Fix: multi-VPS dedupe via LATERAL — one session per user, most recent VPS
         const sessions = await query(`
-            SELECT r.*, a.vps_address, COALESCE(r.auto_close, true) as auto_close
+            SELECT DISTINCT ON (r.id)
+                r.*, a.vps_address, COALESCE(r.auto_close, true) as auto_close
             FROM user_risk_settings r
-            JOIN user_mt5_accounts a ON a.user_id = r.user_id
+            LEFT JOIN LATERAL (
+                SELECT vps_address
+                FROM user_mt5_accounts
+                WHERE user_id = r.user_id AND vps_address IS NOT NULL
+                ORDER BY id DESC
+                LIMIT 1
+            ) a ON true
             WHERE r.is_active = true AND a.vps_address IS NOT NULL
+            ORDER BY r.id, a.vps_address
         `);
+
+        // Heartbeat every tick (proof monitor is alive)
+        try {
+            await query(`
+                INSERT INTO monitor_heartbeat (id, last_tick_at, tick_count, active_sessions)
+                VALUES ('singleton', NOW(), 1, $1)
+                ON CONFLICT (id) DO UPDATE SET
+                    last_tick_at = NOW(),
+                    tick_count = monitor_heartbeat.tick_count + 1,
+                    active_sessions = EXCLUDED.active_sessions
+            `, [sessions.rows.length]);
+        } catch { /* ignore */ }
 
         for (const s of sessions.rows) {
             try {
@@ -342,9 +464,18 @@ export async function monitorRiskSessions() {
                     await new Promise(r => setTimeout(r, 500));
 
                     // Step 2: Close positions ONLY if auto_close is enabled (5s hard budget)
+                    let closeElapsedMs = 0;
+                    let positionsAtTrigger = 0;
+                    let positionsClosed = 0;
+                    let positionsRemaining = 0;
+
                     if (s.auto_close !== false) {
                         console.log(`   🚪 Auto-close ENABLED — closing all positions (5s budget)...`);
                         const result = await closeAllPositions(s.vps_address, 5000);
+                        positionsAtTrigger = result.total;
+                        positionsClosed = result.closed;
+                        positionsRemaining = result.remaining.length;
+                        closeElapsedMs = result.elapsedMs;
                         if (result.remaining.length === 0) {
                             console.log(`   ✅ ALL CLEAR — closed ${result.closed} position(s) in ${result.elapsedMs}ms`);
                         } else {
@@ -354,6 +485,23 @@ export async function monitorRiskSessions() {
                         }
                     } else {
                         console.log(`   ⏸ Auto-close DISABLED — leaving positions open (user must close manually)`);
+                    }
+
+                    // ─── Log trigger to audit trail ───
+                    try {
+                        await query(`
+                            INSERT INTO risk_triggers
+                            (session_id, user_id, trigger_reason, drawdown, profit,
+                             positions_at_trigger, positions_closed, positions_remaining, close_elapsed_ms)
+                            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+                        `, [
+                            s.id, s.user_id, trigger,
+                            drawdown, profit,
+                            positionsAtTrigger, positionsClosed, positionsRemaining, closeElapsedMs
+                        ]);
+                        console.log(`   📝 Trigger logged to audit trail`);
+                    } catch (logErr: any) {
+                        console.error(`   ⚠️ Failed to log trigger: ${logErr.message}`);
                     }
 
                     // Step 3: Mark session triggered
