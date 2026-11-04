@@ -108,6 +108,76 @@ router.post('/risk/start', authMiddleware, async (req: AuthRequest, res) => {
     }
 });
 
+// ═══════════════════════════════════════════════════════════════════
+// POST /risk/set-vps — user updates their own VPS address
+// Body: { vps_address: "http://..." }
+// ═══════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════
+// POST /risk/reset — deactivate all stale sessions for current user
+// ═══════════════════════════════════════════════════════════════════
+router.post('/risk/reset', authMiddleware, async (req: AuthRequest, res) => {
+    try {
+        const userId = req.user!.id;
+        const result = await query(
+            `UPDATE user_risk_settings SET is_active = false, trigger_reason = 'reset_by_user', triggered_at = NOW()
+             WHERE user_id = $1 AND is_active = true`,
+            [userId]
+        );
+        res.json({
+            ok: true,
+            deactivated: result.rowCount || 0,
+        });
+    } catch (err: any) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+router.post('/risk/set-vps', authMiddleware, async (req: AuthRequest, res) => {
+    try {
+        const userId = req.user!.id;
+        const { vps_address } = req.body;
+        if (!vps_address || typeof vps_address !== 'string') {
+            return res.status(400).json({ error: 'vps_address required' });
+        }
+        const cleaned = vps_address.trim().replace(/\/$/, '');
+        if (!/^https?:\/\//.test(cleaned)) {
+            return res.status(400).json({ error: 'Must start with http:// or https://' });
+        }
+        // Verify EA reachable first
+        let account;
+        try {
+            account = await fetchAccount(cleaned);
+        } catch (err: any) {
+            return res.status(400).json({
+                error: `EA unreachable at ${cleaned}: ${err.message}`,
+            });
+        }
+        // Update existing row or insert new
+        const existing = await query(
+            'SELECT id FROM user_mt5_accounts WHERE user_id = $1',
+            [userId]
+        );
+        if (existing.rows.length > 0) {
+            await query(
+                'UPDATE user_mt5_accounts SET vps_address = $1 WHERE user_id = $2',
+                [cleaned, userId]
+            );
+        } else {
+            await query(
+                'INSERT INTO user_mt5_accounts (user_id, label, vps_address) VALUES ($1, $2, $3)',
+                [userId, req.user!.email, cleaned]
+            );
+        }
+        res.json({
+            success: true,
+            vps_address: cleaned,
+            verified_account: { balance: account.balance, equity: account.equity, login: account.login },
+        });
+    } catch (err: any) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 router.post('/risk/stop', authMiddleware, async (req: AuthRequest, res) => {
     try {
         const userId = req.user!.id;
@@ -204,6 +274,49 @@ router.get('/risk/monitor-health', async (_req, res) => {
         });
     } catch (err: any) {
         res.status(500).json({ ok: false, error: err.message });
+    }
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// POST /risk/close-all-now — emergency close ALL positions + stop ALL EAs
+// Use this to test or as panic button
+// ═══════════════════════════════════════════════════════════════════
+router.post('/risk/close-all-now', authMiddleware, async (req: AuthRequest, res) => {
+    try {
+        const userId = req.user!.id;
+        const vpsAddress = await getUserVps(userId);
+        if (!vpsAddress) return res.status(400).json({ error: 'No VPS assigned' });
+
+        console.log(`🚨 Manual close-all requested by user ${userId} (${vpsAddress})`);
+
+        // Stop all EAs first
+        await Promise.allSettled([
+            setGlobalVariable('PipNex_Enable', 0, vpsAddress),
+            setGlobalVariable('Nova_Enable', 0, vpsAddress),
+            setGlobalVariable('Smc_Enable', 0, vpsAddress),
+            setGlobalVariable('Punex_Enable', 0, vpsAddress),
+        ]);
+        await new Promise(r => setTimeout(r, 300));
+
+        const result = await closeAllPositions(vpsAddress, 5000);
+
+        // Also deactivate any active sessions
+        await query(
+            `UPDATE user_risk_settings SET is_active = false, trigger_reason = 'manual_close_all', triggered_at = NOW()
+             WHERE user_id = $1 AND is_active = true`,
+            [userId]
+        );
+
+        res.json({
+            ok: true,
+            closed: result.closed,
+            failed: result.failed,
+            remaining: result.remaining,
+            elapsed_ms: result.elapsedMs,
+        });
+    } catch (err: any) {
+        console.error('close-all-now error:', err);
+        res.status(500).json({ error: err.message });
     }
 });
 
