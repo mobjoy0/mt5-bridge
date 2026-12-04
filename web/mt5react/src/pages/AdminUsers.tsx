@@ -162,14 +162,14 @@ export default function AdminUsersPage() {
             <Users size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">User Management</h1>
-            <p className="text-slate-400 text-xs">Search, filter, and delete users</p>
+            <h1 className="text-xl font-bold text-slate-900 dark:text-white">User Management</h1>
+            <p className="text-slate-600 dark:text-slate-400 text-xs">Search, filter, and delete users</p>
           </div>
         </div>
         <button
           onClick={load}
           disabled={loading}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold border border-slate-700 disabled:opacity-50"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-bold border border-slate-200 dark:border-slate-700 disabled:opacity-50"
         >
           <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
           Refresh
@@ -185,7 +185,7 @@ export default function AdminUsersPage() {
             className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
               filter === f
                 ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200'
-                : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-white'
+                : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             {f === 'all' && `All (${counts.all})`}
@@ -197,8 +197,8 @@ export default function AdminUsersPage() {
 
       {/* Bulk action bar */}
       {users.length > 0 && (
-        <div className="flex items-center justify-between gap-2 mb-3 p-2.5 rounded-lg bg-slate-900/60 border border-slate-700/60">
-          <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
+        <div className="flex items-center justify-between gap-2 mb-3 p-2.5 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60">
+          <label className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={users.length > 0 && selectedIds.size === users.length}
@@ -222,16 +222,16 @@ export default function AdminUsersPage() {
 
       {/* Search */}
       <form onSubmit={handleSearch} className="relative mb-4">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by email or VPS address..."
-          className="w-full pl-9 pr-24 py-2 rounded-lg bg-slate-800/60 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
+          className="w-full pl-9 pr-24 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
         />
         <button
           type="submit"
-          className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white"
+          className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-xs font-bold text-slate-900 dark:text-white"
         >
           Search
         </button>
@@ -246,19 +246,19 @@ export default function AdminUsersPage() {
       {/* Users list */}
       {loading && users.length === 0 ? (
         <div className="flex justify-center py-16">
-          <Loader2 size={32} className="animate-spin text-slate-500" />
+          <Loader2 size={32} className="animate-spin text-slate-600 dark:text-slate-500" />
         </div>
       ) : users.length === 0 ? (
-        <div className="text-center py-16 text-slate-500 text-sm">No users match this filter.</div>
+        <div className="text-center py-16 text-slate-600 dark:text-slate-500 text-sm">No users match this filter.</div>
       ) : (
         <div className="space-y-2">
           {users.map((u) => (
             <div
               key={u.id}
-              className={`p-3 rounded-lg bg-slate-900/60 border flex flex-wrap items-center gap-3 transition ${
+              className={`p-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border flex flex-wrap items-center gap-3 transition ${
                 selectedIds.has(u.id)
                   ? 'border-emerald-500/50 bg-emerald-500/5'
-                  : 'border-slate-800 hover:border-slate-700'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700'
               }`}
             >
               <input
@@ -269,13 +269,13 @@ export default function AdminUsersPage() {
               />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-sm font-semibold text-white truncate">{u.email}</span>
+                  <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">{u.email}</span>
                   {u.isConfigured ? (
                     <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 rounded">
                       <CheckCircle2 size={10} /> Configured
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 bg-slate-700/30 border border-slate-700 px-1.5 py-0.5 rounded">
+                    <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 bg-slate-700/30 border border-slate-200 dark:border-slate-700 px-1.5 py-0.5 rounded">
                       <XCircle size={10} /> Not Configured
                     </span>
                   )}
@@ -285,7 +285,7 @@ export default function AdminUsersPage() {
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                <div className="text-xs text-slate-600 dark:text-slate-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
                   <span>ID: {u.id}</span>
                   {u.vpsAddress && (
                     <span className="flex items-center gap-1">
@@ -315,8 +315,8 @@ export default function AdminUsersPage() {
           <AlertTriangle className="text-rose-400" size={16} />
           <span className="text-sm font-bold text-rose-300 uppercase tracking-wider">Danger Zone</span>
         </div>
-        <p className="text-xs text-slate-400 mb-3">
-          Delete ALL non-admin users. Your admin account (<strong className="text-white">caleborenge8@gmail.com</strong>) will remain.
+        <p className="text-xs text-slate-600 dark:text-slate-400 mb-3">
+          Delete ALL non-admin users. Your admin account (<strong className="text-slate-900 dark:text-white">caleborenge8@gmail.com</strong>) will remain.
           This action cannot be undone.
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
@@ -324,7 +324,7 @@ export default function AdminUsersPage() {
             value={confirmText}
             onChange={(e) => setConfirmText(e.target.value)}
             placeholder="Type DELETE_ALL_USERS to confirm"
-            className="flex-1 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-rose-500"
+            className="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-rose-500"
           />
           <button
             onClick={deleteAllNonAdmin}

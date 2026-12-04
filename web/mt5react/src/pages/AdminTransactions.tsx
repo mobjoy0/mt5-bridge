@@ -84,22 +84,22 @@ export default function AdminTransactions() {
     if (s === 'COMPLETED') return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30';
     if (s === 'PENDING' || s === 'PROCESSING') return 'text-amber-400 bg-amber-500/10 border-amber-500/30';
     if (s === 'FAILED' || s === 'CANCELLED') return 'text-rose-400 bg-rose-500/10 border-rose-500/30';
-    return 'text-slate-400 bg-slate-500/10 border-slate-500/30';
+    return 'text-slate-600 dark:text-slate-400 bg-slate-500/10 border-slate-500/30';
   };
 
   return (
     <div className="p-4 max-w-6xl mx-auto">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Payment Approvals</h1>
-          <p className="text-sm text-slate-400 mt-0.5">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Payment Approvals</h1>
+          <p className="text-sm text-slate-600 dark:text-slate-400 mt-0.5">
             Approve pending payments to activate users
           </p>
         </div>
         <button
           onClick={load}
           disabled={loading}
-          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm text-white border border-slate-700"
+          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-sm text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700"
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
           Refresh
@@ -115,7 +115,7 @@ export default function AdminTransactions() {
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${
               filter === s
                 ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-200'
-                : 'bg-slate-800/60 border-slate-700 text-slate-400 hover:text-white'
+                : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             {s} ({counts[s]})
@@ -125,12 +125,12 @@ export default function AdminTransactions() {
 
       {/* Search */}
       <div className="relative mb-4">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by email, ID, receipt, tx hash..."
-          className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-800/60 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
+          className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500/50"
         />
       </div>
 
@@ -143,10 +143,10 @@ export default function AdminTransactions() {
       {/* List */}
       {loading && payments.length === 0 ? (
         <div className="flex justify-center py-16">
-          <Loader2 size={32} className="animate-spin text-slate-500" />
+          <Loader2 size={32} className="animate-spin text-slate-600 dark:text-slate-500" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-16 text-slate-500 text-sm">
+        <div className="text-center py-16 text-slate-600 dark:text-slate-500 text-sm">
           No payments match this filter.
         </div>
       ) : (
@@ -154,23 +154,23 @@ export default function AdminTransactions() {
           {filtered.map((p) => (
             <div
               key={p.id}
-              className="p-3 rounded-lg bg-slate-900/60 border border-slate-800 hover:border-slate-700"
+              className="p-3 rounded-lg bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-semibold text-white truncate">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white truncate">
                       {p.userEmail}
                     </span>
                     <span className={`text-[10px] uppercase font-bold px-2 py-0.5 rounded border ${statusColor(p.status)}`}>
                       {p.status}
                     </span>
-                    <span className="flex items-center gap-1 text-[10px] text-slate-500">
+                    <span className="flex items-center gap-1 text-[10px] text-slate-600 dark:text-slate-500">
                       {methodIcon(p.paymentMethod)}
                       {p.paymentMethod}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
+                  <div className="text-xs text-slate-600 dark:text-slate-500 mt-1 flex flex-wrap gap-x-4 gap-y-1">
                     <span>ID: {p.id}</span>
                     <span>Product: {p.productName}</span>
                     <span>${p.usdPrice} ≈ KES {p.kesAmount}</span>
@@ -181,7 +181,7 @@ export default function AdminTransactions() {
                     <span>{new Date(p.createdAt).toLocaleString()}</span>
                   </div>
                   {p.statusMessage && (
-                    <div className="text-xs text-slate-400 mt-1 italic">{p.statusMessage}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 italic">{p.statusMessage}</div>
                   )}
                 </div>
 

@@ -322,10 +322,10 @@ export const AdminPanel: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-slate-950 flex items-center justify-center">
+            <div className="min-h-screen bg-white dark:bg-slate-950 flex items-center justify-center">
                 <div className="text-center">
                     <div className="w-12 h-12 border-4 border-rose-500/30 border-t-purple-500 rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-slate-400 text-sm">Loading admin data...</p>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">Loading admin data...</p>
                 </div>
             </div>
         );
@@ -339,13 +339,13 @@ export const AdminPanel: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <div className="p-3 bg-gradient-to-br from-rose-600 to-pink-700 rounded-xl shadow-lg shadow-rose-600/20">
-                            <Crown className="text-white" size={22} />
+                            <Crown className="text-slate-900 dark:text-white" size={22} />
                         </div>
                         <div>
-                            <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                            <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 Admin Panel
                             </h1>
-                            <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                            <p className="text-slate-600 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                                 Manage users, VPS assignments & access keys
                             </p>
                         </div>
@@ -378,7 +378,7 @@ export const AdminPanel: React.FC = () => {
                         <button
                             onClick={loadData}
                             disabled={loading}
-                            className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
+                            className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
                         >
                             <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
                             <span className="hidden sm:inline">Refresh</span>
@@ -388,45 +388,45 @@ export const AdminPanel: React.FC = () => {
 
                 {/* QUICK STATS */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Total Users</span>
+                            <span className="text-slate-600 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Total Users</span>
                             <div className="p-1.5 bg-gradient-to-br from-red-600 to-rose-700 rounded-lg">
-                                <Users size={14} className="text-white" />
+                                <Users size={14} className="text-slate-900 dark:text-white" />
                             </div>
                         </div>
-                        <div className="text-2xl font-bold text-white">{stats.totalUsers}</div>
-                        <div className="text-[10px] text-slate-500 mt-1">{stats.admins} admin{stats.admins !== 1 ? 's' : ''}</div>
+                        <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.totalUsers}</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">{stats.admins} admin{stats.admins !== 1 ? 's' : ''}</div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">VPS Assigned</span>
+                            <span className="text-slate-600 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider">VPS Assigned</span>
                             <div className="p-1.5 bg-gradient-to-br from-emerald-600 to-teal-700 rounded-lg">
-                                <Server size={14} className="text-white" />
+                                <Server size={14} className="text-slate-900 dark:text-white" />
                             </div>
                         </div>
                         <div className="text-2xl font-bold text-emerald-400">{stats.withVps}</div>
-                        <div className="text-[10px] text-slate-500 mt-1">of {stats.totalUsers} users</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">of {stats.totalUsers} users</div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Total Keys</span>
+                            <span className="text-slate-600 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Total Keys</span>
                             <div className="p-1.5 bg-gradient-to-br from-rose-600 to-pink-700 rounded-lg">
-                                <Key size={14} className="text-white" />
+                                <Key size={14} className="text-slate-900 dark:text-white" />
                             </div>
                         </div>
-                        <div className="text-2xl font-bold text-white">{stats.totalKeys}</div>
-                        <div className="text-[10px] text-slate-500 mt-1">{stats.usedKeys} used · {stats.unusedKeys} available</div>
+                        <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.totalKeys}</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">{stats.usedKeys} used · {stats.unusedKeys} available</div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Available Keys</span>
+                            <span className="text-slate-600 dark:text-slate-400 text-[10px] font-semibold uppercase tracking-wider">Available Keys</span>
                             <div className="p-1.5 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg">
-                                <Sparkles size={14} className="text-white" />
+                                <Sparkles size={14} className="text-slate-900 dark:text-white" />
                             </div>
                         </div>
                         <div className="text-2xl font-bold text-amber-400">{stats.unusedKeys}</div>
-                        <div className="text-[10px] text-slate-500 mt-1">ready to assign</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">ready to assign</div>
                     </div>
                 </div>
 
@@ -446,27 +446,27 @@ export const AdminPanel: React.FC = () => {
                 )}
 
                 {/* SEARCH BAR */}
-                <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl border border-slate-700/50 p-4 sm:p-5">
+                <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 p-4 sm:p-5">
                     <div className="flex items-center gap-2 mb-3">
                         <div className="p-1.5 bg-gradient-to-br from-red-600 to-rose-700 rounded-lg">
-                            <Search size={14} className="text-white" />
+                            <Search size={14} className="text-slate-900 dark:text-white" />
                         </div>
-                        <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                        <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                             Find User
                         </h2>
-                        <span className="text-[10px] text-slate-500 uppercase tracking-wider">
+                        <span className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider">
                             Search by email, ID, VPS, or role
                         </span>
                     </div>
 
                     <div className="relative">
-                        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                        <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 pointer-events-none" />
                         <input
                             type="text"
                             value={userSearch}
                             onChange={(e) => setUserSearch(e.target.value)}
                             placeholder="Type an email, ID, VPS address or role (admin/user)..."
-                            className="w-full bg-slate-950/60 border-2 border-slate-700/60 rounded-xl pl-12 pr-32 py-3.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
+                            className="w-full bg-white dark:bg-slate-950/60 border-2 border-slate-200 dark:border-slate-700/60 rounded-xl pl-12 pr-32 py-3.5 text-slate-900 dark:text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
                             autoComplete="off"
                             spellCheck={false}
                         />
@@ -476,7 +476,7 @@ export const AdminPanel: React.FC = () => {
                                     ? filteredUsers.length > 0
                                         ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                                         : 'bg-rose-500/15 text-rose-400 border-rose-500/30'
-                                    : 'bg-slate-700/40 text-slate-400 border-slate-600/40'
+                                    : 'bg-slate-700/40 text-slate-600 dark:text-slate-400 border-slate-600/40'
                             }`}>
                                 {userSearch ? `${filteredUsers.length} match${filteredUsers.length !== 1 ? 'es' : ''}` : `${stats.totalUsers} total`}
                             </span>
@@ -484,7 +484,7 @@ export const AdminPanel: React.FC = () => {
                         {userSearch && (
                             <button
                                 onClick={() => setUserSearch('')}
-                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-white bg-slate-800/60 hover:bg-rose-500/20 rounded-lg transition"
+                                className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/60 hover:bg-rose-500/20 rounded-lg transition"
                                 title="Clear search"
                             >
                                 <X size={14} />
@@ -494,12 +494,12 @@ export const AdminPanel: React.FC = () => {
 
                     {!userSearch && (
                         <div className="mt-2.5 flex flex-wrap gap-2 text-[10px]">
-                            <span className="text-slate-500 uppercase tracking-wider font-semibold">Try:</span>
+                            <span className="text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">Try:</span>
                             {['@gmail.com', 'admin', 'http://', '1500'].map((hint) => (
                                 <button
                                     key={hint}
                                     onClick={() => setUserSearch(hint)}
-                                    className="px-2 py-0.5 bg-slate-800/60 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700/50 rounded-md font-mono transition"
+                                    className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700/50 rounded-md font-mono transition"
                                 >
                                     {hint}
                                 </button>
@@ -509,43 +509,43 @@ export const AdminPanel: React.FC = () => {
                 </div>
 
                 {/* ADD NEW CLIENT */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-700/40 flex items-center gap-2">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700/40 flex items-center gap-2">
                         <div className="p-1.5 bg-gradient-to-br from-red-600 to-rose-700 rounded-lg">
-                            <UserPlus size={16} className="text-white" />
+                            <UserPlus size={16} className="text-slate-900 dark:text-white" />
                         </div>
-                        <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Add New Client</h2>
-                        <span className="text-[10px] text-slate-500 ml-auto">Creates user + assigns VPS + generates key</span>
+                        <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">Add New Client</h2>
+                        <span className="text-[10px] text-slate-600 dark:text-slate-500 ml-auto">Creates user + assigns VPS + generates key</span>
                     </div>
 
                     <form onSubmit={handleAddClient} className="p-5 space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Email Address</label>
+                                <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Email Address</label>
                                 <input
                                     type="email"
                                     value={clientEmail}
                                     onChange={(e) => setClientEmail(e.target.value)}
                                     placeholder="client@example.com"
-                                    className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition"
+                                    className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Password</label>
+                                <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Password</label>
                                 <div className="relative">
                                     <input
                                         type={showClientPassword ? "text" : "password"}
                                         value={clientPassword}
                                         onChange={(e) => setClientPassword(e.target.value)}
                                         placeholder="Set a secure password"
-                                        className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 pr-10 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
+                                        className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 pr-10 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
                                         required
                                     />
                                     <button
                                         type="button"
                                         onClick={() => setShowClientPassword(!showClientPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
                                     >
                                         {showClientPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                     </button>
@@ -554,7 +554,7 @@ export const AdminPanel: React.FC = () => {
                         </div>
 
                         <div>
-                            <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5 font-semibold flex items-center gap-1.5">
+                            <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-semibold flex items-center gap-1.5">
                                 <Server size={10} />
                                 VPS Address
                                 <span className="text-slate-600 normal-case tracking-normal">(optional)</span>
@@ -564,7 +564,7 @@ export const AdminPanel: React.FC = () => {
                                 value={clientVps}
                                 onChange={(e) => setClientVps(e.target.value)}
                                 placeholder="http://51.75.104.231:8890"
-                                className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
+                                className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition font-mono"
                             />
                         </div>
 
@@ -581,8 +581,8 @@ export const AdminPanel: React.FC = () => {
                                     <CheckCircle2 size={16} className="text-emerald-400" />
                                     <p className="text-emerald-300 text-sm font-bold">Client created successfully!</p>
                                 </div>
-                                <div className="bg-slate-950/60 rounded-lg p-3 border border-emerald-500/20">
-                                    <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1 font-semibold">Access Key</div>
+                                <div className="bg-white dark:bg-slate-950/60 rounded-lg p-3 border border-emerald-500/20">
+                                    <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1 font-semibold">Access Key</div>
                                     <code className="block text-emerald-400 font-mono text-sm break-all">{newClientKey}</code>
                                 </div>
                                 <button
@@ -602,7 +602,7 @@ export const AdminPanel: React.FC = () => {
                                         </>
                                     )}
                                 </button>
-                                <p className="text-[10px] text-slate-500 mt-2 text-center">
+                                <p className="text-[10px] text-slate-600 dark:text-slate-500 mt-2 text-center">
                                     Send this key to the client — they'll need it to log in.
                                 </p>
                             </div>
@@ -631,36 +631,36 @@ export const AdminPanel: React.FC = () => {
                 </div>
 
                 {/* ADD USER */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-700/40 flex items-center gap-2">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700/40 flex items-center gap-2">
                         <div className="p-1.5 bg-gradient-to-br from-emerald-600 to-teal-700 rounded-lg">
-                            <UserPlus size={16} className="text-white" />
+                            <UserPlus size={16} className="text-slate-900 dark:text-white" />
                         </div>
-                        <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Add User Only</h2>
-                        <span className="text-[10px] text-slate-500 ml-auto">Assign VPS separately below</span>
+                        <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">Add User Only</h2>
+                        <span className="text-[10px] text-slate-600 dark:text-slate-500 ml-auto">Assign VPS separately below</span>
                     </div>
 
                     <form onSubmit={handleAddUser} className="p-5">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
                             <div>
-                                <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Email</label>
+                                <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Email</label>
                                 <input
                                     type="email"
                                     value={newEmail}
                                     onChange={(e) => setNewEmail(e.target.value)}
                                     placeholder="user@example.com"
-                                    className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
+                                    className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
                                     required
                                 />
                             </div>
                             <div>
-                                <label className="block text-[10px] text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Password</label>
+                                <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5 font-semibold">Password</label>
                                 <input
                                     type="password"
                                     value={newPassword}
                                     onChange={(e) => setNewPassword(e.target.value)}
                                     placeholder="••••••••"
-                                    className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
+                                    className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
                                     required
                                 />
                             </div>
@@ -686,14 +686,14 @@ export const AdminPanel: React.FC = () => {
                 </div>
 
                 {/* USERS TABLE */}
-                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
-                    <div className="px-5 py-3 border-b border-slate-700/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
+                    <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-700/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div className="flex items-center gap-2">
                             <div className="p-1.5 bg-gradient-to-br from-red-600 to-rose-700 rounded-lg">
-                                <Users size={14} className="text-white" />
+                                <Users size={14} className="text-slate-900 dark:text-white" />
                             </div>
-                            <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">All Users</h2>
-                            <span className="text-xs text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded">
+                            <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">All Users</h2>
+                            <span className="text-xs text-slate-600 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded">
                                 {filteredUsers.length === users.length
                                     ? `${users.length}`
                                     : `${filteredUsers.length} / ${users.length}`}
@@ -702,7 +702,7 @@ export const AdminPanel: React.FC = () => {
                                 <span className="flex items-center gap-1 text-[10px] text-red-400 bg-red-500/10 border border-red-500/30 px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider">
                                     <Search size={9} />
                                     Filtered
-                                    <button onClick={() => setUserSearch('')} className="hover:text-white">
+                                    <button onClick={() => setUserSearch('')} className="hover:text-slate-900 dark:hover:text-white">
                                         <X size={9} />
                                     </button>
                                 </span>
@@ -710,15 +710,14 @@ export const AdminPanel: React.FC = () => {
                         </div>
 
                         <div className="flex items-center gap-2">
-                            <label className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
+                            <label className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-semibold">
                                 Per page
                             </label>
                             <select
                                 value={userPageSize}
                                 onChange={(e) => setUserPageSize(Number(e.target.value))}
-                                className="bg-slate-900/60 border border-slate-700/60 rounded-lg px-2 py-1 text-xs text-white font-mono focus:outline-none focus:border-red-500/60 focus:ring-1 focus:ring-red-500/30 transition cursor-pointer"
-                                style={{ colorScheme: 'dark' }}
-                            >
+                                className="bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-lg px-2 py-1 text-xs text-slate-900 dark:text-white font-mono focus:outline-none focus:border-red-500/60 focus:ring-1 focus:ring-red-500/30 transition cursor-pointer"
+                                                            >
                                 {PAGE_SIZE_OPTIONS.map((s) => (
                                     <option key={s} value={s}>{s}</option>
                                 ))}
@@ -728,14 +727,14 @@ export const AdminPanel: React.FC = () => {
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-slate-900/60 border-b border-slate-700/50">
+                            <thead className="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/50">
                                 <tr>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">ID</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Email</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Role</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Joined</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">VPS Address</th>
-                                    <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-400 uppercase tracking-wider">Actions</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">ID</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Email</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Role</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Joined</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">VPS Address</th>
+                                    <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -748,18 +747,18 @@ export const AdminPanel: React.FC = () => {
                                     return (
                                         <tr
                                             key={user.id}
-                                            className={`border-t border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
-                                                idx % 2 === 0 ? "bg-slate-900/20" : ""
+                                            className={`border-t border-slate-200 dark:border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
+                                                idx % 2 === 0 ? "bg-white/20 dark:bg-slate-900/20" : ""
                                             }`}
                                         >
                                             <td className="px-4 py-3">
-                                                <span className="font-mono text-xs text-slate-300 bg-slate-800/60 px-2 py-1 rounded">
+                                                <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 px-2 py-1 rounded">
                                                     #{user.id}
                                                 </span>
                                             </td>
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-white font-medium truncate max-w-[200px]">
+                                                    <span className="text-slate-900 dark:text-white font-medium truncate max-w-[200px]">
                                                         {user.email}
                                                     </span>
                                                     {isSelf && (
@@ -773,13 +772,13 @@ export const AdminPanel: React.FC = () => {
                                                 <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                                                     isAdminRow
                                                         ? "bg-rose-500/15 text-rose-400 border border-rose-500/30"
-                                                        : "bg-slate-500/15 text-slate-400 border border-slate-500/30"
+                                                        : "bg-slate-500/15 text-slate-600 dark:text-slate-400 border border-slate-500/30"
                                                 }`}>
                                                     {isAdminRow ? <Crown size={10} /> : <Shield size={10} />}
                                                     {user.role}
                                                 </span>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-400 text-xs whitespace-nowrap">
+                                            <td className="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs whitespace-nowrap">
                                                 {new Date(user.created_at).toLocaleDateString()}
                                             </td>
                                             <td className="px-4 py-3 min-w-[260px]">
@@ -789,7 +788,7 @@ export const AdminPanel: React.FC = () => {
                                                         value={currentVps}
                                                         onChange={(e) => handleVpsChange(user.id, e.target.value)}
                                                         placeholder={isPending ? "Pending..." : "Enter VPS URL"}
-                                                        className={`flex-1 bg-slate-900/60 border rounded-lg px-3 py-1.5 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition ${
+                                                        className={`flex-1 bg-white/60 dark:bg-slate-900/60 border rounded-lg px-3 py-1.5 text-xs font-mono text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition ${
                                                             isPending
                                                                 ? 'border-amber-500/40 text-amber-400 placeholder-amber-500/60 focus:border-amber-500 focus:ring-amber-500/30'
                                                                 : 'border-slate-600/60 focus:border-red-500 focus:ring-red-500/30'
@@ -812,7 +811,7 @@ export const AdminPanel: React.FC = () => {
                                             <td className="px-4 py-3 text-right">
                                                 {isSelf ? (
                                                     <span
-                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800/60 text-slate-600 border border-slate-700/40 cursor-not-allowed"
+                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800/60 text-slate-600 border border-slate-200 dark:border-slate-700/40 cursor-not-allowed"
                                                         title="You cannot delete your own account"
                                                     >
                                                         <Trash2 size={13} />
@@ -845,21 +844,21 @@ export const AdminPanel: React.FC = () => {
                                 {filteredUsers.length === 0 && (
                                     <tr>
                                         <td colSpan={6} className="px-4 py-16 text-center">
-                                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/60 mb-3">
-                                                <Search size={28} className="text-slate-500" />
+                                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800/60 mb-3">
+                                                <Search size={28} className="text-slate-600 dark:text-slate-500" />
                                             </div>
-                                            <div className="text-slate-300 text-sm font-semibold mb-1">
+                                            <div className="text-slate-700 dark:text-slate-300 text-sm font-semibold mb-1">
                                                 {userSearch ? 'No users found' : 'No users yet'}
                                             </div>
-                                            <div className="text-[11px] text-slate-500">
+                                            <div className="text-[11px] text-slate-600 dark:text-slate-500">
                                                 {userSearch
-                                                    ? <>No matches for "<span className="text-white font-mono">{userSearch}</span>"</>
+                                                    ? <>No matches for "<span className="text-slate-900 dark:text-white font-mono">{userSearch}</span>"</>
                                                     : 'Create your first client using the form above'}
                                             </div>
                                             {userSearch && (
                                                 <button
                                                     onClick={() => setUserSearch('')}
-                                                    className="mt-4 inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition"
+                                                    className="mt-4 inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition"
                                                 >
                                                     <X size={12} />
                                                     Clear search
@@ -873,18 +872,18 @@ export const AdminPanel: React.FC = () => {
                     </div>
 
                     {filteredUsers.length > 0 && (
-                        <div className="px-5 py-3 bg-slate-900/40 border-t border-slate-700/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                            <div className="text-xs text-slate-500">
+                        <div className="px-5 py-3 bg-white/40 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-700/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div className="text-xs text-slate-600 dark:text-slate-500">
                                 Showing{' '}
-                                <span className="text-white font-semibold">
+                                <span className="text-slate-900 dark:text-white font-semibold">
                                     {(safePage - 1) * userPageSize + 1}
                                 </span>
                                 {' '}–{' '}
-                                <span className="text-white font-semibold">
+                                <span className="text-slate-900 dark:text-white font-semibold">
                                     {Math.min(safePage * userPageSize, filteredUsers.length)}
                                 </span>
                                 {' '}of{' '}
-                                <span className="text-white font-semibold">
+                                <span className="text-slate-900 dark:text-white font-semibold">
                                     {filteredUsers.length}
                                 </span>
                                 {' '}user{filteredUsers.length !== 1 ? 's' : ''}
@@ -894,7 +893,7 @@ export const AdminPanel: React.FC = () => {
                                 <button
                                     onClick={() => setUserPage(1)}
                                     disabled={safePage <= 1}
-                                    className="px-2.5 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 border border-slate-700/50 text-slate-400 hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/50 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
                                     title="First page"
                                 >
                                     «
@@ -903,23 +902,23 @@ export const AdminPanel: React.FC = () => {
                                 <button
                                     onClick={() => setUserPage(p => Math.max(1, p - 1))}
                                     disabled={safePage <= 1}
-                                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 border border-slate-700/50 text-slate-400 hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/50 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     <ChevronLeft size={12} />
                                     Prev
                                 </button>
 
-                                <div className="flex items-center gap-1 bg-slate-950/60 border border-slate-700/50 rounded-lg px-3 py-1.5">
-                                    <span className="text-xs text-slate-500">Page</span>
-                                    <span className="text-xs font-bold text-white font-mono">{safePage}</span>
-                                    <span className="text-xs text-slate-500">/</span>
-                                    <span className="text-xs font-mono text-slate-400">{totalPages}</span>
+                                <div className="flex items-center gap-1 bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/50 rounded-lg px-3 py-1.5">
+                                    <span className="text-xs text-slate-600 dark:text-slate-500">Page</span>
+                                    <span className="text-xs font-bold text-slate-900 dark:text-white font-mono">{safePage}</span>
+                                    <span className="text-xs text-slate-600 dark:text-slate-500">/</span>
+                                    <span className="text-xs font-mono text-slate-600 dark:text-slate-400">{totalPages}</span>
                                 </div>
 
                                 <button
                                     onClick={() => setUserPage(p => Math.min(totalPages, p + 1))}
                                     disabled={safePage >= totalPages}
-                                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 border border-slate-700/50 text-slate-400 hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/50 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     Next
                                     <ChevronRight size={12} />
@@ -928,7 +927,7 @@ export const AdminPanel: React.FC = () => {
                                 <button
                                     onClick={() => setUserPage(totalPages)}
                                     disabled={safePage >= totalPages}
-                                    className="px-2.5 py-1.5 rounded-lg bg-slate-800/60 hover:bg-slate-700 border border-slate-700/50 text-slate-400 hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/50 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-bold transition disabled:opacity-30 disabled:cursor-not-allowed"
                                     title="Last page"
                                 >
                                     »
@@ -939,39 +938,39 @@ export const AdminPanel: React.FC = () => {
                 </div>
 
                 {/* ACCESS KEYS */}
-                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-700/40">
+                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700/40">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="flex items-center gap-2">
                                 <div className="p-1.5 bg-gradient-to-br from-rose-600 to-pink-700 rounded-lg">
-                                    <Key size={14} className="text-white" />
+                                    <Key size={14} className="text-slate-900 dark:text-white" />
                                 </div>
-                                <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Access Keys</h2>
-                                <span className="text-xs text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded">
+                                <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">Access Keys</h2>
+                                <span className="text-xs text-slate-600 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded">
                                     {filteredKeys.length}
                                 </span>
                             </div>
 
                             <div className="flex items-center gap-2">
                                 <div className="relative">
-                                    <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500" />
                                     <input
                                         type="text"
                                         value={keySearch}
                                         onChange={(e) => setKeySearch(e.target.value)}
                                         placeholder="Search keys..."
-                                        className="w-44 bg-slate-900/60 border border-slate-700/60 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/60 focus:ring-1 focus:ring-purple-500/30 transition"
+                                        className="w-44 bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-rose-500/60 focus:ring-1 focus:ring-purple-500/30 transition"
                                     />
                                 </div>
 
-                                <div className="flex items-center gap-1 bg-slate-900/60 border border-slate-700/60 rounded-lg px-2 py-1">
+                                <div className="flex items-center gap-1 bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-lg px-2 py-1">
                                     <input
                                         type="number"
                                         min="1"
                                         max="20"
                                         value={keyCount}
                                         onChange={(e) => setKeyCount(parseInt(e.target.value) || 1)}
-                                        className="w-12 bg-transparent text-white text-xs text-center focus:outline-none font-mono"
+                                        className="w-12 bg-transparent text-slate-900 dark:text-white text-xs text-center focus:outline-none font-mono"
                                     />
                                 </div>
 
@@ -993,12 +992,12 @@ export const AdminPanel: React.FC = () => {
 
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm">
-                            <thead className="bg-slate-900/60 border-b border-slate-700/50">
+                            <thead className="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/50">
                                 <tr>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Key Code</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Created</th>
-                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
-                                    <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-400 uppercase tracking-wider">Action</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Key Code</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Created</th>
+                                    <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Status</th>
+                                    <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -1008,18 +1007,18 @@ export const AdminPanel: React.FC = () => {
                                     return (
                                         <tr
                                             key={key.id}
-                                            className={`border-t border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
-                                                idx % 2 === 0 ? "bg-slate-900/20" : ""
+                                            className={`border-t border-slate-200 dark:border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
+                                                idx % 2 === 0 ? "bg-white/20 dark:bg-slate-900/20" : ""
                                             }`}
                                         >
                                             <td className="px-4 py-3">
                                                 <div className="flex items-center gap-2">
-                                                    <code className="font-mono text-xs text-white bg-slate-800/60 px-2 py-1 rounded border border-slate-700/40 select-all">
+                                                    <code className="font-mono text-xs text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800/60 px-2 py-1 rounded border border-slate-200 dark:border-slate-700/40 select-all">
                                                         {key.key_code}
                                                     </code>
                                                     <button
                                                         onClick={() => copyToClipboard(key.key_code)}
-                                                        className="text-slate-500 hover:text-white transition p-1"
+                                                        className="text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition p-1"
                                                         title="Copy key"
                                                     >
                                                         {isCopied ? (
@@ -1030,7 +1029,7 @@ export const AdminPanel: React.FC = () => {
                                                     </button>
                                                 </div>
                                             </td>
-                                            <td className="px-4 py-3 text-slate-400 text-xs whitespace-nowrap">
+                                            <td className="px-4 py-3 text-slate-600 dark:text-slate-400 text-xs whitespace-nowrap">
                                                 {new Date(key.created_at).toLocaleString()}
                                             </td>
                                             <td className="px-4 py-3">
@@ -1040,7 +1039,7 @@ export const AdminPanel: React.FC = () => {
                                                             <CheckCircle2 size={10} />
                                                             Used
                                                         </span>
-                                                        <div className="text-[10px] text-slate-500 mt-0.5 truncate max-w-[180px]">
+                                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-0.5 truncate max-w-[180px]">
                                                             {key.used_by_email}
                                                         </div>
                                                     </div>
@@ -1067,13 +1066,13 @@ export const AdminPanel: React.FC = () => {
                                 {filteredKeys.length === 0 && (
                                     <tr>
                                         <td colSpan={4} className="px-4 py-12 text-center">
-                                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/60 mb-3">
-                                                <Key size={28} className="text-slate-500" />
+                                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800/60 mb-3">
+                                                <Key size={28} className="text-slate-600 dark:text-slate-500" />
                                             </div>
-                                            <div className="text-slate-400 text-sm">
+                                            <div className="text-slate-600 dark:text-slate-400 text-sm">
                                                 {keySearch ? 'No keys match your search' : 'No keys generated yet'}
                                             </div>
-                                            <div className="text-[10px] text-slate-500 mt-1">
+                                            <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">
                                                 Click "Generate" above to create new access keys
                                             </div>
                                         </td>
