@@ -76,7 +76,7 @@ export const PendingPaymentBanner: React.FC<Props> = ({ userEmail, onOpenSubscri
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2 flex-wrap">
             <div>
-              <div className="text-sm font-black text-white tracking-tight">
+              <div className="text-sm font-black text-slate-900 dark:text-white tracking-tight">
                 Payment under audit · {p.productName}
               </div>
               <div className="text-[11px] text-amber-200/80 mt-0.5">

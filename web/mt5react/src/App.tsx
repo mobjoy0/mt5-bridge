@@ -224,7 +224,7 @@ function App() {
     if (isAuthenticated && termsAccepted === false) {
         return (
             <>
-                <div className="min-h-screen bg-slate-950" />
+                <div className="min-h-screen bg-white dark:bg-slate-950" />
                 <TermsModal onAccepted={handleTermsAccepted} onDeclined={handleLogout} />
                 <ToastContainer position="top-right" autoClose={3000} hideProgressBar={false} newestOnTop closeOnClick pauseOnHover draggable theme="colored" />
             </>
@@ -254,7 +254,7 @@ function App() {
 
     return (
         <Router>
-            <div className="text-white min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+            <div className="text-slate-900 dark:text-white min-h-screen flex flex-col bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
 
                 {/* ═══════════════ GLOBAL ANIMATIONS ═══════════════ */}
                 <style>{`
@@ -406,7 +406,7 @@ function App() {
                 {isAuthenticated ? (
                     <>
                         {/* HEADER */}
-                        <header className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-700/50">
+                        <header className="fixed top-0 left-0 right-0 z-50 bg-white dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-700/50">
                             <div className="max-w-7xl mx-auto pl-32 pr-4 py-3 flex items-center justify-between gap-3">
                                 <div className="flex items-center gap-3">
                                     <div className="relative">
@@ -417,14 +417,14 @@ function App() {
                                         <span className="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-white via-red-100 to-rose-200 bg-clip-text text-transparent leading-none">
                                             PipTrader AI
                                         </span>
-                                        <span className="text-[9px] text-slate-500 font-semibold uppercase tracking-widest mt-0.5">v2.0</span>
+                                        <span className="text-[9px] text-slate-600 dark:text-slate-500 font-semibold uppercase tracking-widest mt-0.5">v2.0</span>
                                     </div>
                                 </div>
 
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => { const event = new CustomEvent('trigger-install'); window.dispatchEvent(event); }}
-                                        className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-white transition-all px-3 py-2 rounded-xl bg-slate-800/60 hover:bg-red-600 border border-slate-700/60 hover:border-red-500/60 shadow-lg shadow-transparent hover:shadow-red-600/20"
+                                        className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 hover:text-slate-900 dark:hover:text-white transition-all px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 hover:bg-red-600 border border-slate-200 dark:border-slate-700/60 hover:border-red-500/60 shadow-lg shadow-transparent hover:shadow-red-600/20"
                                         title="Install App"
                                     >
                                         <Download size={14} className="group-hover:scale-110 transition-transform" />
@@ -432,7 +432,7 @@ function App() {
                                     </button>
                                     <button
                                         onClick={handleLogout}
-                                        className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-rose-300 transition-all px-3 py-2 rounded-xl bg-slate-800/60 hover:bg-rose-500/10 border border-slate-700/60 hover:border-rose-500/40"
+                                        className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hover:text-rose-300 transition-all px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 hover:bg-rose-500/10 border border-slate-200 dark:border-slate-700/60 hover:border-rose-500/40"
                                     >
                                         <LogOut size={14} className="group-hover:scale-110 transition-transform" />
                                         <span className="hidden sm:inline">Logout</span>

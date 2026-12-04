@@ -326,13 +326,13 @@ const SymbolRequest: React.FC = () => {
     const getTabStyles = (tab: TabDef) => {
         const isActive = activeTab === tab.id;
         if (!isActive) {
-            return 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800/80 border border-slate-700/50';
+            return 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-800/80 border border-slate-200 dark:border-slate-700/50';
         }
         const map: Record<string, string> = {
             blue:   'bg-gradient-to-r from-red-600 to-rose-700 text-white border border-red-400/40 shadow-lg shadow-red-600/30',
             violet: 'bg-gradient-to-r from-violet-600 to-red-700 text-white border border-violet-400/40 shadow-lg shadow-violet-600/30',
             amber:  'bg-gradient-to-r from-amber-500 to-orange-600 text-white border border-amber-400/40 shadow-lg shadow-amber-600/30',
-            slate:  'bg-gradient-to-r from-slate-600 to-slate-700 text-white border border-slate-500/40 shadow-lg shadow-slate-600/30',
+            slate:  'bg-gradient-to-r from-slate-600 to-slate-700 text-slate-900 dark:text-white border border-slate-500/40 shadow-lg shadow-slate-600/30',
         };
         return map[tab.color] || map.slate;
     };
@@ -344,13 +344,13 @@ const SymbolRequest: React.FC = () => {
                 {/* ─── HEADER ─────────────────────────────────────── */}
                 <div className="flex items-center gap-3">
                     <div className="p-3 bg-gradient-to-br from-violet-600 to-red-700 rounded-xl shadow-lg shadow-rose-600/20">
-                        <Plus className="text-white" size={22} />
+                        <Plus className="text-slate-900 dark:text-white" size={22} />
                     </div>
                     <div>
-                        <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                        <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                             Request a Symbol
                         </h1>
-                        <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                        <p className="text-slate-600 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                             Browse by category or request any custom symbol · Delivered via WhatsApp
                         </p>
                     </div>
@@ -381,7 +381,7 @@ const SymbolRequest: React.FC = () => {
                             Activation Time
                         </div>
                         <div className="text-xs text-emerald-300/80 mt-0.5">
-                            Most symbols are added within <strong className="text-white">5–30 minutes</strong>. Complex or exotic symbols may take longer.
+                            Most symbols are added within <strong className="text-slate-900 dark:text-white">5–30 minutes</strong>. Complex or exotic symbols may take longer.
                         </div>
                     </div>
                 </div>
@@ -389,10 +389,10 @@ const SymbolRequest: React.FC = () => {
                 {/* ─── REQUEST CARD ───────────────────────────────── */}
                 <form
                     onSubmit={handleSubmit}
-                    className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden"
+                    className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden"
                 >
                     {/* ─── TABS ───────────────────────────────────── */}
-                    <div className="p-4 border-b border-slate-700/40 bg-slate-900/40">
+                    <div className="p-4 border-b border-slate-200 dark:border-slate-700/40 bg-white/40 dark:bg-slate-900/40">
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             {TAB_DEFS.map((tab) => (
                                 <button
@@ -424,7 +424,7 @@ const SymbolRequest: React.FC = () => {
 
                         {/* Symbol input */}
                         <div className="space-y-2">
-                            <label className="flex items-center justify-between text-[9px] font-bold text-slate-400 uppercase tracking-[0.18em]">
+                            <label className="flex items-center justify-between text-[9px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 <span>
                                     {activeTab === 'custom' ? 'Symbol Name *' : `Search ${currentTab.label} Symbols *`}
                                 </span>
@@ -438,7 +438,7 @@ const SymbolRequest: React.FC = () => {
                             <div className="relative">
                                 <Search
                                     size={16}
-                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
+                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 pointer-events-none"
                                 />
                                 <input
                                     type="text"
@@ -453,7 +453,7 @@ const SymbolRequest: React.FC = () => {
                                     minLength={2}
                                     maxLength={20}
                                     disabled={!vpsAddress}
-                                    className={`w-full pl-11 pr-10 py-3 rounded-xl border bg-slate-900/60 text-white placeholder-slate-500 font-mono uppercase text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                                    className={`w-full pl-11 pr-10 py-3 rounded-xl border bg-white/60 dark:bg-slate-900/60 text-slate-900 dark:text-white placeholder-slate-500 font-mono uppercase text-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
                                         isAlreadyAvailable
                                             ? 'border-amber-500/60 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30'
                                             : normalizedInput.length >= 2
@@ -465,7 +465,7 @@ const SymbolRequest: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setSymbol('')}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
                                     >
                                         <X size={16} />
                                     </button>
@@ -494,7 +494,7 @@ const SymbolRequest: React.FC = () => {
 
                             {/* Info hint */}
                             {normalizedInput.length < 2 && (
-                                <p className="text-[10px] text-slate-500 flex items-center gap-1.5">
+                                <p className="text-[10px] text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                                     <Info size={10} />
                                     {activeTab === 'custom'
                                         ? 'Type any trading symbol — indices, commodities, anything.'
@@ -511,7 +511,7 @@ const SymbolRequest: React.FC = () => {
                                         <span className={`text-[10px] uppercase tracking-wider font-bold text-${currentTab.color}-300`}>
                                             Popular in {currentTab.label}
                                         </span>
-                                        <span className="text-[10px] text-slate-500 bg-slate-800/60 px-1.5 py-0.5 rounded font-mono">
+                                        <span className="text-[10px] text-slate-600 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-1.5 py-0.5 rounded font-mono">
                                             {filteredPopular.length}
                                         </span>
                                     </div>
@@ -538,8 +538,8 @@ const SymbolRequest: React.FC = () => {
                                                         isSelected
                                                             ? 'bg-emerald-500/25 text-emerald-200 border-2 border-emerald-500/60 scale-105 shadow-lg shadow-emerald-600/30'
                                                             : onAccount
-                                                                ? 'bg-slate-800/60 text-slate-300 border border-slate-700/50 hover:bg-slate-700/60 hover:border-slate-500/60 hover:scale-105'
-                                                                : 'bg-slate-900/60 text-slate-400 border border-slate-700/40 hover:bg-slate-800/80 hover:border-violet-500/50 hover:text-white hover:scale-105'
+                                                                ? 'bg-slate-100 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700/50 hover:bg-slate-700/60 hover:border-slate-500/60 hover:scale-105'
+                                                                : 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/40 hover:bg-slate-800/80 hover:border-violet-500/50 hover:text-slate-900 dark:hover:text-white hover:scale-105'
                                                     }`}
                                                 >
                                                     {onAccount && (
@@ -556,13 +556,13 @@ const SymbolRequest: React.FC = () => {
                                 )}
 
                                 {/* Legend */}
-                                <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px] text-slate-500">
+                                <div className="flex flex-wrap items-center gap-3 pt-1 text-[10px] text-slate-600 dark:text-slate-500">
                                     <span className="flex items-center gap-1.5">
                                         <CheckCircle2 size={10} className="text-emerald-500/70" />
                                         On your account
                                     </span>
                                     <span className="flex items-center gap-1.5">
-                                        <span className="w-2.5 h-2.5 rounded-sm bg-slate-900/60 border border-slate-700/40" />
+                                        <span className="w-2.5 h-2.5 rounded-sm bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40" />
                                         Requestable
                                     </span>
                                     <span className="flex items-center gap-1.5">
@@ -583,8 +583,8 @@ const SymbolRequest: React.FC = () => {
                                     <div className="text-xs font-bold text-violet-200 uppercase tracking-wider mb-1">
                                         Custom Symbol
                                     </div>
-                                    <p className="text-[11px] text-slate-400 leading-relaxed">
-                                        Type any symbol — indices like <code className="bg-slate-800 px-1.5 py-0.5 rounded text-violet-300 font-mono">US500</code>, commodities like <code className="bg-slate-800 px-1.5 py-0.5 rounded text-violet-300 font-mono">COCOA</code>, or anything your broker offers. Admin will add it to your EA.
+                                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        Type any symbol — indices like <code className="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-violet-300 font-mono">US500</code>, commodities like <code className="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-violet-300 font-mono">COCOA</code>, or anything your broker offers. Admin will add it to your EA.
                                     </p>
                                 </div>
                             </div>
@@ -592,7 +592,7 @@ const SymbolRequest: React.FC = () => {
 
                         {/* Notes */}
                         <div className="space-y-2">
-                            <label className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.18em]">
+                            <label className="text-[9px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 Notes <span className="text-slate-600 normal-case tracking-normal">(optional)</span>
                             </label>
                             <textarea
@@ -603,9 +603,9 @@ const SymbolRequest: React.FC = () => {
                                 maxLength={200}
                                 rows={3}
                                 disabled={!vpsAddress}
-                                className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-slate-950/70 text-white placeholder-slate-500 text-base font-bold tabular-nums focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-white dark:bg-slate-950/70 text-slate-900 dark:text-white placeholder-slate-500 text-base font-bold tabular-nums focus:outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-500/30 transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
                             />
-                            <p className="text-[10px] text-slate-500">
+                            <p className="text-[10px] text-slate-600 dark:text-slate-500">
                                 {notes.length}/200 characters
                             </p>
                         </div>
@@ -617,7 +617,7 @@ const SymbolRequest: React.FC = () => {
                             className={`w-full font-bold py-4 px-6 rounded-2xl transition-all duration-300 flex items-center justify-center gap-2.5 ${
                                 isValid && !submitting && vpsAddress
                                     ? 'bg-gradient-to-r from-emerald-600 via-green-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white shadow-xl shadow-emerald-600/30 hover:scale-[1.01] active:scale-[0.99]'
-                                    : 'bg-slate-800/60 text-slate-500 cursor-not-allowed border border-slate-700/40'
+                                    : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-500 cursor-not-allowed border border-slate-200 dark:border-slate-700/40'
                             }`}
                         >
                             {submitting ? (
@@ -643,17 +643,17 @@ const SymbolRequest: React.FC = () => {
                 </form>
 
                 {/* ─── WHAT HAPPENS NEXT ──────────────────────────── */}
-                <div className="bg-slate-900/40 border border-slate-700/40 rounded-2xl p-5 space-y-3">
+                <div className="bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-700/40 rounded-2xl p-5 space-y-3">
                     <div className="flex items-center gap-2">
                         <Shield size={14} className="text-red-400" />
-                        <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                        <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                             What happens next
                         </h3>
                     </div>
-                    <ul className="space-y-2 text-xs text-slate-300">
+                    <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                         <li className="flex items-start gap-2">
                             <span className="text-emerald-400 flex-shrink-0">✓</span>
-                            <span>WhatsApp opens with your request pre-filled. <strong className="text-white">Tap Send</strong> to submit.</span>
+                            <span>WhatsApp opens with your request pre-filled. <strong className="text-slate-900 dark:text-white">Tap Send</strong> to submit.</span>
                         </li>
                         <li className="flex items-start gap-2">
                             <span className="text-emerald-400 flex-shrink-0">✓</span>
@@ -672,14 +672,14 @@ const SymbolRequest: React.FC = () => {
 
                 {/* ─── REQUEST HISTORY ────────────────────────────── */}
                 {history.length > 0 && (
-                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
-                        <div className="px-5 py-3 border-b border-slate-700/40 flex items-center justify-between">
+                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
+                        <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between">
                             <div className="flex items-center gap-2">
                                 <History size={14} className="text-violet-400" />
-                                <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                                <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                     Your Recent Requests
                                 </h3>
-                                <span className="text-xs text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded">
+                                <span className="text-xs text-slate-600 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded">
                                     {history.length}
                                 </span>
                             </div>
@@ -708,11 +708,11 @@ const SymbolRequest: React.FC = () => {
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="font-mono font-bold text-white text-sm">
+                                            <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">
                                                 {entry.symbol}
                                             </span>
                                             {entry.category && (
-                                                <span className="text-[9px] bg-slate-700/60 text-slate-300 border border-slate-600/40 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
+                                                <span className="text-[9px] bg-slate-700/60 text-slate-700 dark:text-slate-300 border border-slate-600/40 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wider">
                                                     {entry.category}
                                                 </span>
                                             )}
@@ -721,19 +721,19 @@ const SymbolRequest: React.FC = () => {
                                                     Existed
                                                 </span>
                                             )}
-                                            <span className="text-[10px] text-slate-500">
+                                            <span className="text-[10px] text-slate-600 dark:text-slate-500">
                                                 · {formatRelativeTime(entry.requestedAt)}
                                             </span>
                                         </div>
                                         {entry.notes && (
-                                            <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                                            <div className="text-[11px] text-slate-600 dark:text-slate-400 truncate mt-0.5">
                                                 {entry.notes}
                                             </div>
                                         )}
                                     </div>
                                     <button
                                         onClick={() => removeHistoryEntry(entry.id)}
-                                        className="p-1.5 text-slate-500 hover:text-rose-400 transition flex-shrink-0"
+                                        className="p-1.5 text-slate-600 dark:text-slate-500 hover:text-rose-400 transition flex-shrink-0"
                                         title="Remove from history"
                                     >
                                         <X size={14} />
@@ -741,7 +741,7 @@ const SymbolRequest: React.FC = () => {
                                 </div>
                             ))}
                         </div>
-                        <div className="px-5 py-2.5 bg-slate-900/40 border-t border-slate-700/40 text-[10px] text-slate-500 flex items-center gap-2">
+                        <div className="px-5 py-2.5 bg-white/40 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-700/40 text-[10px] text-slate-600 dark:text-slate-500 flex items-center gap-2">
                             <Info size={10} />
                             History is stored locally on this device only
                         </div>
@@ -749,7 +749,7 @@ const SymbolRequest: React.FC = () => {
                 )}
 
                 {/* ─── SUPPORT FOOTER ─────────────────────────────── */}
-                <div className="flex items-center justify-center gap-2 text-xs text-slate-500 py-2">
+                <div className="flex items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-500 py-2">
                     <MessageCircle size={10} className="text-emerald-400" />
                     <span>Questions? Message admin directly on WhatsApp</span>
                 </div>

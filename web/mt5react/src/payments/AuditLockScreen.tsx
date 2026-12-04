@@ -116,14 +116,14 @@ export const AuditLockScreen: React.FC<Props> = ({ userEmail, onApproved, onReje
       <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 animate-in fade-in duration-300">
         <div className="max-w-lg w-full text-center space-y-6 animate-in zoom-in-95 duration-500">
           <div className="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-[0_0_60px_rgba(16,185,129,0.5)] animate-pulse">
-            <CheckCircle2 className="w-12 h-12 text-white" strokeWidth={3} />
+            <CheckCircle2 className="w-12 h-12 text-slate-900 dark:text-white" strokeWidth={3} />
           </div>
           <div className="space-y-2">
-            <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
               Account Approved! 🎉
             </h1>
             <p className="text-sm text-emerald-200/80 max-w-md mx-auto leading-relaxed">
-              Your payment has been verified by our audit team. Your <strong className="text-white">{payment?.productName}</strong> plan is now active.
+              Your payment has been verified by our audit team. Your <strong className="text-slate-900 dark:text-white">{payment?.productName}</strong> plan is now active.
               <br />
               <span className="text-emerald-300 font-semibold">Welcome aboard!</span>
             </p>
@@ -150,17 +150,17 @@ export const AuditLockScreen: React.FC<Props> = ({ userEmail, onApproved, onReje
       <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 backdrop-blur-xl p-4">
         <div className="max-w-lg w-full text-center space-y-6">
           <div className="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center shadow-[0_0_60px_rgba(244,63,94,0.5)]">
-            <XCircle className="w-12 h-12 text-white" strokeWidth={3} />
+            <XCircle className="w-12 h-12 text-slate-900 dark:text-white" strokeWidth={3} />
           </div>
           <div className="space-y-2">
-            <h1 className="text-3xl font-black text-white tracking-tight">Payment Rejected</h1>
+            <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">Payment Rejected</h1>
             <p className="text-sm text-rose-200/80 max-w-md mx-auto leading-relaxed">
               Your payment could not be verified. Please contact support or try again with valid payment details.
             </p>
           </div>
           <button
             onClick={onRejected}
-            className="px-6 py-3 rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7] text-white text-sm font-bold shadow-lg hover:shadow-purple-500/40 transition-all active:scale-95 cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7] text-slate-900 dark:text-white text-sm font-bold shadow-lg hover:shadow-purple-500/40 transition-all active:scale-95 cursor-pointer"
           >
             Contact Support
           </button>
@@ -184,12 +184,12 @@ export const AuditLockScreen: React.FC<Props> = ({ userEmail, onApproved, onReje
 
         {/* Header */}
         <div className="text-center space-y-3">
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
             Payment Under Audit
           </h1>
           <p className="text-sm text-amber-100/70 max-w-lg mx-auto leading-relaxed">
             Your <strong className="text-amber-300">{payment!.productName}</strong> subscription payment is being verified by our audit team.
-            This usually completes within <strong className="text-white">1–30 minutes</strong>.
+            This usually completes within <strong className="text-slate-900 dark:text-white">1–30 minutes</strong>.
           </p>
         </div>
 
@@ -205,11 +205,11 @@ export const AuditLockScreen: React.FC<Props> = ({ userEmail, onApproved, onReje
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
               <div className="text-[10px] uppercase tracking-wider text-gray-400 font-mono">Plan</div>
-              <div className="font-bold text-white mt-0.5">{payment!.productName}</div>
+              <div className="font-bold text-slate-900 dark:text-white mt-0.5">{payment!.productName}</div>
             </div>
             <div>
               <div className="text-[10px] uppercase tracking-wider text-gray-400 font-mono">Method</div>
-              <div className="font-bold text-white mt-0.5">
+              <div className="font-bold text-slate-900 dark:text-white mt-0.5">
                 {payment!.paymentMethod === 'mpesa_automated' ? 'M-Pesa STK'
                   : payment!.paymentMethod === 'mpesa_manual' ? 'M-Pesa Manual'
                   : payment!.paymentMethod === 'binance_usdt' ? 'Binance USDT'
@@ -242,7 +242,7 @@ export const AuditLockScreen: React.FC<Props> = ({ userEmail, onApproved, onReje
           <button
             onClick={() => checkStatus(false)}
             disabled={refreshing}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7] text-white text-xs font-bold shadow-lg hover:shadow-purple-500/40 transition-all active:scale-95 cursor-pointer disabled:opacity-50 flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-br from-[#7c3aed] to-[#a855f7] text-slate-900 dark:text-white text-xs font-bold shadow-lg hover:shadow-purple-500/40 transition-all active:scale-95 cursor-pointer disabled:opacity-50 flex items-center gap-2"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             {refreshing ? 'Checking...' : 'Check status'}

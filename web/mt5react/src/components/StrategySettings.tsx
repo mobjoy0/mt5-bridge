@@ -102,17 +102,17 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
     // ─── EA Not Configured ───────────────────────────────────
     if (!vpsAddress) {
         return (
-            <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-6">
+            <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-6">
                 <div className="flex items-center gap-3 mb-3">
                     <div className="p-2 bg-yellow-500/20 rounded-lg">
                         <AlertCircle size={18} className="text-yellow-400" />
                     </div>
                     <div>
-                        <p className="text-white font-semibold text-sm">EA Not Configured</p>
-                        <p className="text-slate-400 text-xs">Settings disabled</p>
+                        <p className="text-slate-900 dark:text-white font-semibold text-sm">EA Not Configured</p>
+                        <p className="text-slate-600 dark:text-slate-400 text-xs">Settings disabled</p>
                     </div>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-600 dark:text-slate-500">
                     Please contact the administrator to set up your VPS and EA configuration.
                 </p>
             </div>
@@ -126,7 +126,7 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
                 <div className="flex items-center gap-3">
                     <div className="text-2xl">{def.icon}</div>
                     <div>
-                        <h3 className="text-white font-bold text-base flex items-center gap-2">
+                        <h3 className="text-slate-900 dark:text-white font-bold text-base flex items-center gap-2">
                             {def.label}
                             {saved && (
                                 <span className="flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/30">
@@ -135,12 +135,12 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
                                 </span>
                             )}
                         </h3>
-                        <p className="text-slate-500 text-xs">{def.description}</p>
+                        <p className="text-slate-600 dark:text-slate-500 text-xs">{def.description}</p>
                     </div>
                 </div>
                 <button
                     onClick={handleReset}
-                    className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-700/60 border border-slate-700/50 px-3 py-1.5 rounded-lg transition"
+                    className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700/50 px-3 py-1.5 rounded-lg transition"
                     title="Reset to defaults"
                 >
                     <RotateCcw size={12} />
@@ -163,16 +163,16 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
                                 className={`bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur rounded-xl p-4 border transition-all ${
                                     checked
                                         ? 'border-emerald-500/40 shadow-lg shadow-emerald-500/10'
-                                        : 'border-slate-700/50 hover:border-slate-600/60'
+                                        : 'border-slate-200 dark:border-slate-700/50 hover:border-slate-600/60'
                                 }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <div className="flex-1 min-w-0">
-                                        <div className="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">
+                                        <div className="text-xs text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider mb-1">
                                             {setting.label}
                                         </div>
                                         {setting.hint && (
-                                            <div className="text-[10px] text-slate-500">
+                                            <div className="text-[10px] text-slate-600 dark:text-slate-500">
                                                 {setting.hint}
                                             </div>
                                         )}
@@ -200,10 +200,10 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
                     return (
                         <div
                             key={setting.key}
-                            className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur rounded-xl p-4 border border-slate-700/50 hover:border-slate-600/60 transition-all group"
+                            className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur rounded-xl p-4 border border-slate-200 dark:border-slate-700/50 hover:border-slate-600/60 transition-all group"
                         >
                             <div className="flex items-center justify-between mb-2">
-                                <label className="text-xs text-slate-400 font-semibold uppercase tracking-wider">
+                                <label className="text-xs text-slate-600 dark:text-slate-400 font-semibold uppercase tracking-wider">
                                     {setting.label}
                                 </label>
                                 {!isDefault && (
@@ -220,14 +220,14 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
                                     max={setting.max}
                                     value={settings[setting.key] ?? ''}
                                     onChange={(e) => handleChange(setting.key, parseFloat(e.target.value) || 0)}
-                                    className="w-full bg-slate-900/60 border border-slate-600/60 rounded-lg px-3 py-2.5 text-white text-sm font-mono focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all pr-12"
+                                    className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-lg px-3 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all pr-12"
                                 />
-                                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-500 font-mono">
+                                <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] text-slate-600 dark:text-slate-500 font-mono">
                                     {setting.step && setting.step < 1 ? '±' + setting.step : ''}
                                 </div>
                             </div>
                             {setting.hint && (
-                                <div className="text-[10px] text-slate-500 mt-1.5 flex items-center gap-1">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1.5 flex items-center gap-1">
                                     <Info size={10} className="text-slate-600" />
                                     {setting.hint}
                                 </div>
@@ -238,7 +238,7 @@ export const StrategySettings: React.FC<StrategySettingsProps> = ({
             </div>
 
             {/* ─── FOOTER STATUS ──────────────────────────────── */}
-            <div className="flex items-center justify-between text-[10px] text-slate-500 pt-2 border-t border-slate-700/40">
+            <div className="flex items-center justify-between text-[10px] text-slate-600 dark:text-slate-500 pt-2 border-t border-slate-200 dark:border-slate-700/40">
                 <span className="flex items-center gap-1.5">
                     <Zap size={10} className="text-yellow-400" />
                     Changes apply instantly to your EA

@@ -46,18 +46,18 @@ export const TermsModal: React.FC<TermsModalProps> = ({ onAccepted, onDeclined }
     return (
         <div className="fixed inset-0 z-[300] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
             <div className="w-full max-w-2xl bg-gradient-to-br from-slate-900 to-slate-950 rounded-3xl border border-amber-500/40 shadow-2xl shadow-amber-500/10 overflow-hidden">
-                <div className="relative px-6 py-5 border-b border-slate-700/60 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent">
+                <div className="relative px-6 py-5 border-b border-slate-200 dark:border-slate-700/60 bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent">
                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent" />
                     <div className="flex items-center gap-3">
                         <div className="p-3 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl shadow-lg shadow-amber-600/40">
-                            <Scale size={22} className="text-white" />
+                            <Scale size={22} className="text-slate-900 dark:text-white" />
                         </div>
                         <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                                <h2 className="text-lg font-extrabold text-white">Terms & Conditions</h2>
+                                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Terms & Conditions</h2>
                                 <span className="text-[9px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/40 uppercase font-bold tracking-wider">Required</span>
                             </div>
-                            <p className="text-slate-400 text-[11px] mt-0.5">CALEKYZ DIGITALISED SERVICE ENTERPRISES · Kenya</p>
+                            <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-0.5">CALEKYZ DIGITALISED SERVICE ENTERPRISES · Kenya</p>
                         </div>
                     </div>
                 </div>
@@ -80,31 +80,31 @@ export const TermsModal: React.FC<TermsModalProps> = ({ onAccepted, onDeclined }
                         </div>
                     </div>
                     {!showFull ? (
-                        <button type="button" onClick={() => setShowFull(true)} className="w-full flex items-center justify-between bg-slate-900/60 hover:bg-slate-800/60 border border-slate-700/60 rounded-xl px-4 py-3 transition group">
+                        <button type="button" onClick={() => setShowFull(true)} className="w-full flex items-center justify-between bg-white/60 dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 rounded-xl px-4 py-3 transition group">
                             <div className="flex items-center gap-2">
                                 <FileText size={14} className="text-red-400" />
-                                <span className="text-xs font-bold text-slate-300 group-hover:text-white transition">Read the full Terms & Conditions</span>
+                                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:hover:text-white transition">Read the full Terms & Conditions</span>
                             </div>
-                            <ExternalLink size={14} className="text-slate-500 group-hover:text-red-400 transition" />
+                            <ExternalLink size={14} className="text-slate-600 dark:text-slate-500 group-hover:text-red-400 transition" />
                         </button>
                     ) : (
-                        <div className="bg-slate-950/60 border border-slate-700/40 rounded-xl p-4 max-h-[300px] overflow-y-auto">
-                            <p className="text-[11px] text-slate-400 leading-relaxed">
+                        <div className="bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/40 rounded-xl p-4 max-h-[300px] overflow-y-auto">
+                            <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                 Full text available at <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-red-400 underline">/terms</a>. By ticking the box below you agree to all 14 sections including Risk Disclosure and Limitation of Liability.
                             </p>
                         </div>
                     )}
                 </div>
-                <div className="px-6 py-4 border-t border-slate-700/60 bg-slate-950/60 space-y-3">
+                <div className="px-6 py-4 border-t border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-950/60 space-y-3">
                     <label className="flex items-start gap-3 cursor-pointer group">
                         <div className="flex-shrink-0 mt-0.5">
                             <input type="checkbox" checked={checked} onChange={(e) => { setChecked(e.target.checked); setError(null); }} className="sr-only" />
-                            <div className={`w-6 h-6 rounded-lg border-2 transition-all flex items-center justify-center ${checked ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-400 shadow-lg shadow-emerald-500/40' : 'bg-slate-900 border-slate-600 group-hover:border-emerald-400'}`}>
-                                {checked && <CheckCircle2 size={16} className="text-white" />}
+                            <div className={`w-6 h-6 rounded-lg border-2 transition-all flex items-center justify-center ${checked ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-400 shadow-lg shadow-emerald-500/40' : 'bg-white dark:bg-slate-900 border-slate-600 group-hover:border-emerald-400'}`}>
+                                {checked && <CheckCircle2 size={16} className="text-slate-900 dark:text-white" />}
                             </div>
                         </div>
-                        <span className="text-xs text-slate-300 leading-relaxed select-none">
-                            I confirm that I am at least <strong className="text-white">18 years old</strong>, that I have <strong className="text-white">read and understood</strong> the Terms & Conditions in full, and that I <strong className="text-white">accept all risks</strong> associated with automated trading.
+                        <span className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed select-none">
+                            I confirm that I am at least <strong className="text-slate-900 dark:text-white">18 years old</strong>, that I have <strong className="text-slate-900 dark:text-white">read and understood</strong> the Terms & Conditions in full, and that I <strong className="text-slate-900 dark:text-white">accept all risks</strong> associated with automated trading.
                         </span>
                     </label>
                     {error && (
@@ -114,7 +114,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({ onAccepted, onDeclined }
                         </div>
                     )}
                     <div className="flex flex-col sm:flex-row gap-2">
-                        <button type="button" onClick={handleDecline} disabled={submitting} className="sm:flex-1 bg-slate-800/60 hover:bg-rose-500/15 text-slate-400 hover:text-rose-300 border border-slate-700/60 hover:border-rose-500/40 font-bold py-3 px-4 rounded-xl text-sm transition disabled:opacity-50">Decline & Log Out</button>
+                        <button type="button" onClick={handleDecline} disabled={submitting} className="sm:flex-1 bg-slate-100 dark:bg-slate-800/60 hover:bg-rose-500/15 text-slate-600 dark:text-slate-400 hover:text-rose-300 border border-slate-200 dark:border-slate-700/60 hover:border-rose-500/40 font-bold py-3 px-4 rounded-xl text-sm transition disabled:opacity-50">Decline & Log Out</button>
                         <button type="button" onClick={handleAccept} disabled={!checked || submitting} className="sm:flex-[2] bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-3 px-4 rounded-xl text-sm transition shadow-lg shadow-emerald-600/30 hover:scale-[1.01] active:scale-[0.99] disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2">
                             {submitting ? (<><Loader2 size={16} className="animate-spin" />Recording acceptance...</>) : (<><CheckCircle2 size={16} />I Accept the Terms & Conditions</>)}
                         </button>

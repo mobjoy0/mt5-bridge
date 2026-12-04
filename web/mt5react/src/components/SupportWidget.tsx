@@ -64,24 +64,24 @@ export function SupportWidget() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="relative w-full max-w-md bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-700/60 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-md bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-200 dark:border-slate-700/60 rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="p-5 border-b border-slate-700/40 bg-gradient-to-r from-emerald-600/10 to-teal-600/10">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-700/40 bg-gradient-to-r from-emerald-600/10 to-teal-600/10">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold uppercase tracking-wider mb-2">
                     <Sparkles size={10} /> Get Piptrader AI
                   </div>
-                  <h3 className="text-xl font-extrabold text-white">Choose Your Plan</h3>
-                  <p className="text-slate-400 text-xs mt-1">
+                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">Choose Your Plan</h3>
+                  <p className="text-slate-600 dark:text-slate-400 text-xs mt-1">
                     Pick a plan and we'll chat on WhatsApp to activate you instantly.
                   </p>
                 </div>
                 <button
                   onClick={() => setOpen(false)}
-                  className="text-slate-400 hover:text-white p-1 transition"
+                  className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-1 transition"
                   aria-label="Close"
                 >
                   <X size={18} />
@@ -95,14 +95,14 @@ export function SupportWidget() {
                 <button
                   key={plan.id}
                   onClick={() => handlePlanClick(plan)}
-                  className="w-full flex items-center justify-between gap-3 p-4 rounded-xl border border-slate-700/60 hover:border-slate-500/80 bg-slate-800/40 hover:bg-slate-800/70 transition-all text-left hover:scale-[1.01] active:scale-[0.99]"
+                  className="w-full flex items-center justify-between gap-3 p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 hover:border-slate-500/80 bg-slate-100 dark:bg-slate-800/40 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-all text-left hover:scale-[1.01] active:scale-[0.99]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 rounded-xl bg-gradient-to-br ${plan.color} text-white shadow-lg`}>
+                    <div className={`p-2.5 rounded-xl bg-gradient-to-br ${plan.color} text-slate-900 dark:text-white shadow-lg`}>
                       <Crown size={20} />
                     </div>
                     <div>
-                      <div className="text-white font-bold text-sm flex items-center gap-2">
+                      <div className="text-slate-900 dark:text-white font-bold text-sm flex items-center gap-2">
                         {plan.label}
                         {plan.badge && (
                           <span className="text-[9px] bg-amber-400 text-black px-1.5 py-0.5 rounded-full font-extrabold uppercase">
@@ -110,19 +110,19 @@ export function SupportWidget() {
                           </span>
                         )}
                       </div>
-                      <div className="text-slate-300 text-xs mt-0.5">
-                        {plan.price} <span className="text-slate-500">{plan.billing}</span>
+                      <div className="text-slate-700 dark:text-slate-300 text-xs mt-0.5">
+                        {plan.price} <span className="text-slate-600 dark:text-slate-500">{plan.billing}</span>
                       </div>
                     </div>
                   </div>
-                  <ChevronRight size={18} className="text-slate-400 shrink-0" />
+                  <ChevronRight size={18} className="text-slate-600 dark:text-slate-400 shrink-0" />
                 </button>
               ))}
             </div>
 
             {/* Footer */}
             <div className="px-4 pb-4">
-              <p className="text-center text-[11px] text-slate-500">
+              <p className="text-center text-[11px] text-slate-600 dark:text-slate-500">
                 You'll be redirected to WhatsApp to complete your purchase.
               </p>
             </div>

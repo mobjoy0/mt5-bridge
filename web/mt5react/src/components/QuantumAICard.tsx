@@ -138,14 +138,14 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                     </div>
                     <div className="text-left min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                            <h2 className="text-[15px] font-extrabold text-white tracking-tight">
+                            <h2 className="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 Quantum AI
                             </h2>
                             <span className="text-[8px] bg-amber-500/15 text-amber-300 px-1.5 py-0.5 rounded-full border border-amber-500/40 uppercase font-extrabold tracking-widest">
                                 Beta
                             </span>
                         </div>
-                        <p className="text-slate-500 text-[11px] mt-0.5 font-medium truncate">
+                        <p className="text-slate-600 dark:text-slate-500 text-[11px] mt-0.5 font-medium truncate">
                             Smart advisor · Balance analysis · Trade health · Settings suggestions
                         </p>
                     </div>
@@ -165,7 +165,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
             </button>
 
             {expanded && (
-                <div className="border-t border-slate-700/40">
+                <div className="border-t border-slate-200 dark:border-slate-700/40">
                     <div className="px-5 pt-5">
                         <div className={`${ac.bg} ${ac.border} border rounded-xl p-3 flex items-center gap-3`}>
                             <div className={`w-2 h-2 rounded-full ${ac.dot} animate-pulse flex-shrink-0`} />
@@ -173,7 +173,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                 <div className={`text-[10px] uppercase tracking-wider font-bold ${ac.text}`}>
                                     Account · {account.label}
                                 </div>
-                                <div className="text-slate-300 text-xs mt-0.5 truncate">
+                                <div className="text-slate-700 dark:text-slate-300 text-xs mt-0.5 truncate">
                                     {account.description}
                                 </div>
                             </div>
@@ -182,7 +182,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
 
                     <div className="px-5 pt-4 space-y-3">
                         <div>
-                            <label className="block text-[9px] text-slate-400 uppercase tracking-[0.18em] font-extrabold mb-1.5">
+                            <label className="block text-[9px] text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em] font-extrabold mb-1.5">
                                 Strategy
                             </label>
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -194,7 +194,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                         className={`px-2 py-2 rounded-xl text-[10px] font-bold uppercase tracking-wider transition-all ${
                                             mode === m.value
                                                 ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30 scale-[1.02]'
-                                                : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-700/50'
+                                                : 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/50'
                                         } disabled:opacity-50 disabled:cursor-not-allowed`}
                                     >
                                         {m.label}
@@ -204,7 +204,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                         </div>
 
                         <div>
-                            <label className="block text-[9px] text-slate-400 uppercase tracking-[0.18em] font-extrabold mb-1.5">
+                            <label className="block text-[9px] text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em] font-extrabold mb-1.5">
                                 Risk Profile
                             </label>
                             <div className="grid grid-cols-3 gap-2">
@@ -220,7 +220,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                                     : r.value === 'moderate'
                                                         ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/30'
                                                         : 'bg-gradient-to-r from-rose-600 to-red-700 text-white shadow-lg shadow-rose-600/30'
-                                                : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-700/50'
+                                                : 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/50'
                                         } disabled:opacity-50 disabled:cursor-not-allowed`}
                                     >
                                         {r.label}
@@ -234,7 +234,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                             disabled={disabled || analyzed}
                             className={`w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
                                 analyzed
-                                    ? 'bg-slate-800/60 text-slate-500 border border-slate-700/40 cursor-default'
+                                    ? 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-500 border border-slate-200 dark:border-slate-700/40 cursor-default'
                                     : 'bg-gradient-to-r from-yellow-400 via-amber-500 to-orange-600 hover:from-yellow-300 hover:via-amber-400 hover:to-orange-500 text-white shadow-lg shadow-amber-500/40 hover:shadow-amber-500/60 hover:scale-[1.02] active:scale-[0.98] border border-amber-300/40'
                             } disabled:cursor-not-allowed`}
                         >
@@ -253,16 +253,16 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                     </div>
 
                     {analyzed && (
-                        <div className="px-5 pt-4 pb-5 space-y-4 border-t border-slate-700/40 mt-4">
+                        <div className="px-5 pt-4 pb-5 space-y-4 border-t border-slate-200 dark:border-slate-700/40 mt-4">
                             <div>
                                 <div className="flex items-center gap-2 mb-3">
                                     <Zap size={12} className="text-amber-400" />
-                                    <h3 className="text-[9px] text-slate-400 uppercase tracking-[0.18em] font-extrabold">
+                                    <h3 className="text-[9px] text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em] font-extrabold">
                                         Suggested Settings · <span className="text-amber-300">{modeLabel}</span>
                                     </h3>
                                 </div>
 
-                                <div className="bg-slate-950/60 rounded-lg border border-slate-800 divide-y divide-slate-800">
+                                <div className="bg-white dark:bg-slate-950/60 rounded-lg border border-slate-200 dark:border-slate-800 divide-y divide-slate-800">
                                     {Object.entries(currentSuggestion).map(([key, value]) => {
                                         if (key === 'reasons') return null;
                                         if (key === 'MaxLoss') return null;
@@ -276,16 +276,16 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                         return (
                                             <div key={key} className="px-3 py-2.5 flex items-start justify-between gap-3">
                                                 <div className="flex-1 min-w-0">
-                                                    <div className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
+                                                    <div className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold">
                                                         {key}
                                                     </div>
                                                     {reasonText && (
-                                                        <div className="text-[10px] text-slate-500 mt-0.5">
+                                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-0.5">
                                                             {reasonText}
                                                         </div>
                                                     )}
                                                 </div>
-                                                <div className="text-sm font-mono font-bold text-white tabular-nums flex-shrink-0">
+                                                <div className="text-sm font-mono font-bold text-slate-900 dark:text-white tabular-nums flex-shrink-0">
                                                     {displayValue}
                                                 </div>
                                             </div>
@@ -316,11 +316,11 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                 <div>
                                     <button
                                         onClick={() => setShowHealth(!showHealth)}
-                                        className="w-full flex items-center justify-between bg-slate-900/40 hover:bg-slate-800/60 border border-slate-700/40 rounded-xl px-3 py-2.5 transition"
+                                        className="w-full flex items-center justify-between bg-white/40 dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-800/60 border border-slate-200 dark:border-slate-700/40 rounded-xl px-3 py-2.5 transition"
                                     >
                                         <div className="flex items-center gap-2">
                                             <Shield size={12} className="text-amber-400" />
-                                            <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">
+                                            <span className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold">
                                                 Running Trades ({tradeScores.length})
                                             </span>
                                         </div>
@@ -349,7 +349,7 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                                     {summary.highRisk}
                                                 </span>
                                             )}
-                                            {showHealth ? <ChevronUp size={14} className="text-slate-500" /> : <ChevronDown size={14} className="text-slate-500" />}
+                                            {showHealth ? <ChevronUp size={14} className="text-slate-600 dark:text-slate-500" /> : <ChevronDown size={14} className="text-slate-600 dark:text-slate-500" />}
                                         </div>
                                     </button>
 
@@ -362,15 +362,15 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                                         <div className="flex items-center justify-between gap-2">
                                                             <div className="flex items-center gap-2 min-w-0">
                                                                 <span className={`w-2 h-2 rounded-full ${tc.dot} flex-shrink-0`} />
-                                                                <span className="font-mono text-[10px] text-slate-400">#{t.ticket}</span>
-                                                                <span className="text-xs font-bold text-white">{t.symbol}</span>
+                                                                <span className="font-mono text-[10px] text-slate-600 dark:text-slate-400">#{t.ticket}</span>
+                                                                <span className="text-xs font-bold text-slate-900 dark:text-white">{t.symbol}</span>
                                                                 <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                                                                     t.direction === 'BUY' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'
                                                                 }`}>{t.direction}</span>
                                                             </div>
                                                             <div className={`text-sm font-extrabold font-mono tabular-nums ${tc.text} flex-shrink-0`}>{t.score}</div>
                                                         </div>
-                                                        <div className="mt-1.5 text-[10px] text-slate-400 space-y-0.5">
+                                                        <div className="mt-1.5 text-[10px] text-slate-600 dark:text-slate-400 space-y-0.5">
                                                             {t.reasons.map((r, i) => (
                                                                 <div key={i} className="flex items-start gap-1.5">
                                                                     <span className="text-slate-600 mt-0.5">•</span>
@@ -386,9 +386,9 @@ export const QuantumAICard: React.FC<QuantumAICardProps> = ({
                                 </div>
                             )}
 
-                            <div className="bg-slate-900/40 border border-slate-700/40 rounded-xl p-2.5 flex items-start gap-2">
-                                <Info size={12} className="text-slate-500 flex-shrink-0 mt-0.5" />
-                                <p className="text-[10px] text-slate-500">
+                            <div className="bg-white/40 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-700/40 rounded-xl p-2.5 flex items-start gap-2">
+                                <Info size={12} className="text-slate-600 dark:text-slate-500 flex-shrink-0 mt-0.5" />
+                                <p className="text-[10px] text-slate-600 dark:text-slate-500">
                                     Quantum AI analyzes your account and suggests settings — it does not predict market direction or guarantee profits. Always review before applying.
                                 </p>
                             </div>

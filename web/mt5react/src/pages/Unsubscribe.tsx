@@ -92,7 +92,7 @@ export const Unsubscribe: React.FC = () => {
 
     return (
         <div
-            className="min-h-screen w-full relative overflow-hidden bg-slate-950"
+            className="min-h-screen w-full relative overflow-hidden bg-white dark:bg-slate-950"
             style={{
                 background:
                     'radial-gradient(circle at 20% 20%, rgba(59,130,246,0.10) 0%, transparent 40%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.10) 0%, transparent 40%), #020617',
@@ -106,7 +106,7 @@ export const Unsubscribe: React.FC = () => {
                 <div className="w-full max-w-lg">
 
                     {/* Card */}
-                    <div className="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/60 shadow-2xl p-6 sm:p-8 overflow-hidden">
+                    <div className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-2xl p-6 sm:p-8 overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent" />
 
                         {/* ═══════ STATE: ALREADY UNSUBSCRIBED ═══════ */}
@@ -115,11 +115,11 @@ export const Unsubscribe: React.FC = () => {
                                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-red-500/20 to-rose-600/20 border border-red-500/40 mb-4">
                                     <MailX size={28} className="text-red-400" />
                                 </div>
-                                <h1 className="text-2xl font-extrabold text-white mb-2">
+                                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
                                     You're already unsubscribed
                                 </h1>
-                                <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-                                    <span className="text-slate-300 font-mono">{email}</span> is not receiving
+                                <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                                    <span className="text-slate-700 dark:text-slate-300 font-mono">{email}</span> is not receiving
                                     PipTrader AI emails. You won't get any marketing or notification emails from us.
                                 </p>
                                 <a
@@ -134,7 +134,7 @@ export const Unsubscribe: React.FC = () => {
                                 </a>
                                 <button
                                     onClick={resetForm}
-                                    className="block w-full mt-3 text-xs text-slate-500 hover:text-slate-300 transition underline"
+                                    className="block w-full mt-3 text-xs text-slate-600 dark:text-slate-500 hover:text-slate-300 transition underline"
                                 >
                                     Use a different email
                                 </button>
@@ -147,18 +147,18 @@ export const Unsubscribe: React.FC = () => {
                                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-600/20 border border-emerald-500/40 mb-4">
                                     <CheckCircle2 size={28} className="text-emerald-400" />
                                 </div>
-                                <h1 className="text-2xl font-extrabold text-white mb-2">
+                                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
                                     You've been unsubscribed
                                 </h1>
-                                <p className="text-slate-400 text-sm mb-6 leading-relaxed">
-                                    <span className="text-slate-300 font-mono">{email}</span> has been removed
+                                <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                                    <span className="text-slate-700 dark:text-slate-300 font-mono">{email}</span> has been removed
                                     from our mailing list. You won't receive any more emails from PipTrader AI.
                                 </p>
 
-                                <div className="bg-slate-950/60 border border-slate-700/40 rounded-xl p-3.5 text-left mb-5">
+                                <div className="bg-white dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700/40 rounded-xl p-3.5 text-left mb-5">
                                     <div className="flex items-start gap-2.5">
                                         <Info size={14} className="text-red-400 flex-shrink-0 mt-0.5" />
-                                        <p className="text-[11px] text-slate-400 leading-relaxed">
+                                        <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                             You'll still get critical account emails (like password resets and
                                             security alerts). If you want to re-subscribe later, message us on WhatsApp.
                                         </p>
@@ -184,7 +184,7 @@ export const Unsubscribe: React.FC = () => {
                                 {/* Icon */}
                                 <div className="flex justify-center mb-4">
                                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 shadow-xl shadow-red-600/30 ring-1 ring-red-400/30">
-                                        <Mail size={28} className="text-white" />
+                                        <Mail size={28} className="text-slate-900 dark:text-white" />
                                     </div>
                                 </div>
 
@@ -193,7 +193,7 @@ export const Unsubscribe: React.FC = () => {
                                     <h1 className="text-2xl font-extrabold bg-gradient-to-r from-white via-red-100 to-rose-200 bg-clip-text text-transparent">
                                         Unsubscribe from Emails
                                     </h1>
-                                    <p className="text-slate-400 text-xs mt-2 leading-relaxed max-w-sm mx-auto">
+                                    <p className="text-slate-600 dark:text-slate-400 text-xs mt-2 leading-relaxed max-w-sm mx-auto">
                                         We're sorry to see you go. Enter your email below to stop receiving
                                         marketing and update emails from PipTrader AI.
                                     </p>
@@ -207,13 +207,13 @@ export const Unsubscribe: React.FC = () => {
                                     <form onSubmit={handleSubmit} className="space-y-4">
                                         {/* Email */}
                                         <div>
-                                            <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                                                 Email Address
                                             </label>
                                             <div className="relative">
                                                 <Mail
                                                     size={16}
-                                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
+                                                    className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 pointer-events-none"
                                                 />
                                                 <input
                                                     type="email"
@@ -221,7 +221,7 @@ export const Unsubscribe: React.FC = () => {
                                                     onChange={(e) => setEmail(e.target.value)}
                                                     placeholder="you@example.com"
                                                     readOnly={!!new URLSearchParams(window.location.search).get('email')}
-                                                    className={`w-full bg-slate-800/60 border border-slate-600/60 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition ${
+                                                    className={`w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-600/60 rounded-xl pl-11 pr-4 py-3.5 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition ${
                                                         new URLSearchParams(window.location.search).get('email')
                                                             ? 'opacity-70 cursor-not-allowed'
                                                             : ''
@@ -233,7 +233,7 @@ export const Unsubscribe: React.FC = () => {
 
                                         {/* Reason */}
                                         <div>
-                                            <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+                                            <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5">
                                                 Reason <span className="text-slate-600 normal-case tracking-normal">(optional)</span>
                                             </label>
                                             <textarea
@@ -242,7 +242,7 @@ export const Unsubscribe: React.FC = () => {
                                                 placeholder="Help us improve — why are you leaving?"
                                                 rows={3}
                                                 maxLength={500}
-                                                className="w-full bg-slate-800/60 border border-slate-600/60 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition resize-none"
+                                                className="w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-600/60 rounded-xl px-4 py-3 text-slate-900 dark:text-white text-sm placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition resize-none"
                                             />
                                             <div className="text-[10px] text-slate-600 mt-1 text-right">
                                                 {reason.length}/500
@@ -276,7 +276,7 @@ export const Unsubscribe: React.FC = () => {
                                             )}
                                         </button>
 
-                                        <p className="text-[10px] text-slate-500 text-center leading-relaxed pt-1">
+                                        <p className="text-[10px] text-slate-600 dark:text-slate-500 text-center leading-relaxed pt-1">
                                             You'll still receive critical account emails like password resets
                                             and security alerts.
                                         </p>
@@ -286,7 +286,7 @@ export const Unsubscribe: React.FC = () => {
                         )}
 
                         {/* Footer badge */}
-                        <div className="mt-6 pt-4 border-t border-slate-700/30 flex items-center justify-center gap-1.5 text-[10px] text-slate-500">
+                        <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700/30 flex items-center justify-center gap-1.5 text-[10px] text-slate-600 dark:text-slate-500">
                             <Shield size={10} className="text-emerald-400" />
                             <span>Secured · PipTrader AI</span>
                         </div>

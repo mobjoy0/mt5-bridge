@@ -197,10 +197,10 @@ export const PipnexTradingSystem: React.FC = () => {
     if (!vpsAddress) {
         return (
             <div className="flex items-center justify-center min-h-[60vh] p-6">
-                <div className="bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8 max-w-md text-center">
+                <div className="bg-slate-100 dark:bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700/50 p-8 max-w-md text-center">
                     <AlertCircle size={40} className="text-yellow-400 mx-auto mb-3" />
-                    <h2 className="text-xl font-bold text-white mb-2">EA Not Configured</h2>
-                    <p className="text-slate-400 text-sm">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">EA Not Configured</h2>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">
                         Please contact the administrator to set up your VPS and EA configuration.
                     </p>
                 </div>
@@ -213,7 +213,7 @@ export const PipnexTradingSystem: React.FC = () => {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-12 h-12 border-4 border-red-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-slate-400 text-sm">Loading performance analytics...</p>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">Loading performance analytics...</p>
                 </div>
             </div>
         );
@@ -227,13 +227,13 @@ export const PipnexTradingSystem: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="flex items-center gap-3">
                         <div className="p-2.5 bg-gradient-to-br from-rose-600 to-pink-700 rounded-xl shadow-lg shadow-rose-600/20">
-                            <BarChart3 className="text-white" size={20} />
+                            <BarChart3 className="text-slate-900 dark:text-white" size={20} />
                         </div>
                         <div>
                             <h1 className="text-xl md:text-2xl font-extrabold bg-gradient-to-r from-white via-rose-100 to-pink-200 bg-clip-text text-transparent">
                                 EA Manager
                             </h1>
-                            <p className="text-slate-400 text-xs mt-0.5">
+                            <p className="text-slate-600 dark:text-slate-400 text-xs mt-0.5">
                                 Select, configure, and run your expert advisors
                             </p>
                         </div>
@@ -241,7 +241,7 @@ export const PipnexTradingSystem: React.FC = () => {
                     <button
                         onClick={fetchStatus}
                         disabled={refreshing}
-                        className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition disabled:opacity-50 self-start sm:self-auto"
+                        className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg text-xs font-semibold transition disabled:opacity-50 self-start sm:self-auto"
                     >
                         <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
                         Refresh
@@ -251,16 +251,16 @@ export const PipnexTradingSystem: React.FC = () => {
                 {/* ─── ACCOUNT BAR ─── */}
                 {account && (
                     <div className="grid grid-cols-3 gap-2">
-                        <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Balance</div>
-                            <div className="text-base font-bold text-white">${account.balance.toFixed(2)}</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                            <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider">Balance</div>
+                            <div className="text-base font-bold text-slate-900 dark:text-white">${account.balance.toFixed(2)}</div>
                         </div>
-                        <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Equity</div>
-                            <div className="text-base font-bold text-white">${account.equity.toFixed(2)}</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                            <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider">Equity</div>
+                            <div className="text-base font-bold text-slate-900 dark:text-white">${account.equity.toFixed(2)}</div>
                         </div>
-                        <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                            <div className="text-[10px] text-slate-500 uppercase tracking-wider">Floating P/L</div>
+                        <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                            <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider">Floating P/L</div>
                             <div className={`text-base font-bold ${(account.equity - account.balance) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                                 {(account.equity - account.balance) >= 0 ? '+' : ''}${(account.equity - account.balance).toFixed(2)}
                             </div>
@@ -269,15 +269,15 @@ export const PipnexTradingSystem: React.FC = () => {
                 )}
 
                 {/* ─── EA DROPDOWN ─── */}
-                <div className="bg-slate-900/60 rounded-2xl p-4 border border-slate-700/50">
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+                <div className="bg-white/60 dark:bg-slate-900/60 rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
+                    <label className="block text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2">
                         Select Expert Advisor
                     </label>
                     <div className="relative">
                         <select
                             value={selectedEA}
                             onChange={(e) => handleSelectEA(e.target.value)}
-                            className="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-xl px-4 py-3 pr-10 text-white text-sm font-semibold appearance-none focus:outline-none transition cursor-pointer"
+                            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 rounded-xl px-4 py-3 pr-10 text-slate-900 dark:text-white text-sm font-semibold appearance-none focus:outline-none transition cursor-pointer"
                         >
                             {eaIds.map((id) => {
                                 const def = EA_DEFS[id];
@@ -289,7 +289,7 @@ export const PipnexTradingSystem: React.FC = () => {
                                 );
                             })}
                         </select>
-                        <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                        <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 pointer-events-none" />
                     </div>
                 </div>
 
@@ -297,22 +297,22 @@ export const PipnexTradingSystem: React.FC = () => {
                 <div className={`rounded-2xl border overflow-hidden transition-all ${
                     currentStrategy.enabled
                         ? 'border-emerald-500/40 bg-gradient-to-br from-emerald-950/30 to-slate-900/60 shadow-lg shadow-emerald-500/10'
-                        : 'border-slate-700/50 bg-gradient-to-br from-slate-800/60 to-slate-900/60'
+                        : 'border-slate-200 dark:border-slate-700/50 bg-gradient-to-br from-slate-800/60 to-slate-900/60'
                 }`}>
 
                     {/* Header */}
-                    <div className="p-4 border-b border-slate-700/40 flex items-center justify-between gap-3">
+                    <div className="p-4 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
                             <div className={`p-2.5 rounded-xl text-2xl shrink-0 ${
                                 currentStrategy.enabled
                                     ? 'bg-gradient-to-br from-emerald-600/30 to-teal-700/30 ring-1 ring-emerald-500/40'
-                                    : 'bg-slate-800/60'
+                                    : 'bg-slate-100 dark:bg-slate-800/60'
                             }`}>
                                 {currentDef.icon}
                             </div>
                             <div className="min-w-0">
-                                <h2 className="text-base font-bold text-white truncate">{currentDef.label}</h2>
-                                <p className="text-slate-400 text-[11px] truncate">{currentDef.description}</p>
+                                <h2 className="text-base font-bold text-slate-900 dark:text-white truncate">{currentDef.label}</h2>
+                                <p className="text-slate-600 dark:text-slate-400 text-[11px] truncate">{currentDef.description}</p>
                             </div>
                         </div>
 
@@ -321,7 +321,7 @@ export const PipnexTradingSystem: React.FC = () => {
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition shrink-0 ${
                                 currentStrategy.enabled
                                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-                                    : 'bg-slate-700/60 text-slate-300 border border-slate-600 hover:bg-slate-700'
+                                    : 'bg-slate-700/60 text-slate-700 dark:text-slate-300 border border-slate-600 hover:bg-slate-700'
                             }`}
                         >
                             <Power size={12} />
@@ -331,38 +331,38 @@ export const PipnexTradingSystem: React.FC = () => {
 
                     {/* Stats (only if active) */}
                     {currentStrategy.enabled && currentStats && (
-                        <div className="p-4 border-b border-slate-700/40 grid grid-cols-2 md:grid-cols-4 gap-2">
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><Award size={10} /> Win Rate</div>
+                        <div className="p-4 border-b border-slate-200 dark:border-slate-700/40 grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><Award size={10} /> Win Rate</div>
                                 <div className="text-lg font-bold text-emerald-400">{currentStats.winRate}%</div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><Activity size={10} /> Trades</div>
-                                <div className="text-lg font-bold text-white">{currentStats.totalTrades}</div>
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><Activity size={10} /> Trades</div>
+                                <div className="text-lg font-bold text-slate-900 dark:text-white">{currentStats.totalTrades}</div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><TrendingUp size={10} /> Today</div>
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><TrendingUp size={10} /> Today</div>
                                 <div className={`text-lg font-bold ${(currentStats.dailyProfit || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                                     {(currentStats.dailyProfit || 0) >= 0 ? '+' : ''}${(currentStats.dailyProfit || 0).toFixed(2)}
                                 </div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-800">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><PieChart size={10} /> R/R</div>
-                                <div className="text-lg font-bold text-white">{currentStats.profitFactor || '—'}</div>
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-800">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1"><PieChart size={10} /> R/R</div>
+                                <div className="text-lg font-bold text-slate-900 dark:text-white">{currentStats.profitFactor || '—'}</div>
                             </div>
                         </div>
                     )}
 
                     {/* Settings */}
                     <div className="p-4 space-y-3">
-                        <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        <div className="flex items-center gap-2 text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                             <Shield size={12} /> Configuration
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {currentDef.settings.map((s) => (
-                                <div key={s.key} className="bg-slate-900/40 rounded-xl p-3 border border-slate-700/40">
-                                    <label className="block text-[11px] font-semibold text-slate-300 mb-2">
+                                <div key={s.key} className="bg-white/40 dark:bg-slate-900/40 rounded-xl p-3 border border-slate-200 dark:border-slate-700/40">
+                                    <label className="block text-[11px] font-semibold text-slate-700 dark:text-slate-300 mb-2">
                                         {s.label}
                                     </label>
                                     {s.type === 'checkbox' ? (
@@ -372,7 +372,7 @@ export const PipnexTradingSystem: React.FC = () => {
                                             className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold transition ${
                                                 draftSettings[s.key]
                                                     ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                                                    : 'bg-slate-800 text-slate-400 border border-slate-700'
+                                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                                             }`}
                                         >
                                             <span>{draftSettings[s.key] ? 'Enabled' : 'Disabled'}</span>
@@ -387,7 +387,7 @@ export const PipnexTradingSystem: React.FC = () => {
                                             min={s.min}
                                             value={draftSettings[s.key] ?? ''}
                                             onChange={(e) => updateSetting(s.key, parseFloat(e.target.value))}
-                                            className="w-full bg-slate-800 border border-slate-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-white text-sm focus:outline-none transition"
+                                            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-emerald-500 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:outline-none transition"
                                         />
                                     )}
                                 </div>
@@ -411,7 +411,7 @@ export const PipnexTradingSystem: React.FC = () => {
                 </div>
 
                 {/* ─── Info Footer ─── */}
-                <div className="flex items-start gap-2 p-3 bg-blue-500/5 border border-blue-500/20 rounded-xl text-xs text-slate-400">
+                <div className="flex items-start gap-2 p-3 bg-blue-500/5 border border-blue-500/20 rounded-xl text-xs text-slate-600 dark:text-slate-400">
                     <Info size={14} className="text-blue-400 shrink-0 mt-0.5" />
                     <span>Changes apply instantly to your EA. Use the dropdown above to switch between EAs. Only one EA runs at a time per account.</span>
                 </div>

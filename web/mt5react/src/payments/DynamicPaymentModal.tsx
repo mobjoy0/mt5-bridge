@@ -288,7 +288,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
         <button
           id="close-payment-modal-btn"
           onClick={onClose}
-          className="absolute top-5 right-5 p-1.5 rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#16192b] transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-1.5 rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#16192b] transition-colors cursor-pointer"
           title="Close"
         >
           <X className="w-5 h-5" />
@@ -308,7 +308,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
                   <span>{currentProduct.name} Plan:</span>
                   <span className="text-slate-900 dark:text-white font-bold font-mono">${verifiedUsd} USD</span>
-                  <span className="text-slate-400">•</span>
+                  <span className="text-slate-600 dark:text-slate-400">•</span>
                   <span className="text-slate-600 dark:text-slate-400 font-mono">KES {verifiedKes.toLocaleString()}</span>
                 </div>
               </div>
@@ -332,7 +332,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
               <div className="space-y-5 animate-in fade-in duration-150">
                 <div>
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Choose a payment method</h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Pay for {currentProduct?.name || 'your'} plan. Activation starts as soon as we confirm the transfer.</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-1">Pay for {currentProduct?.name || 'your'} plan. Activation starts as soon as we confirm the transfer.</p>
                 </div>
 
                 <div className="space-y-2.5 pt-1">
@@ -350,9 +350,9 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                         <span className="text-sm font-bold text-slate-900 dark:text-white">M-Pesa STK</span>
                         <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Fastest</span>
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Instant prompt on your phone. Enter PIN to complete.</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-0.5">Instant prompt on your phone. Enter PIN to complete.</div>
                     </div>
-                    <ArrowLeft className="w-4 h-4 text-slate-300 rotate-180 shrink-0" />
+                    <ArrowLeft className="w-4 h-4 text-slate-700 dark:text-slate-300 rotate-180 shrink-0" />
                   </button>
 
                   <button
@@ -369,7 +369,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                         <span className="text-sm font-bold text-slate-900 dark:text-white">Pipnex Payment Agent</span>
                         <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-purple-600 text-white">Recommended</span>
                       </div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pay till {mpesaTillNumber}, then paste your M-Pesa confirmation.</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-0.5">Pay till {mpesaTillNumber}, then paste your M-Pesa confirmation.</div>
                     </div>
                     <ArrowLeft className="w-4 h-4 text-purple-300 rotate-180 shrink-0" />
                   </button>
@@ -387,13 +387,13 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-sm font-bold text-slate-900 dark:text-white">Binance / USDT</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">TRC20 transfer. Submit your TxID after sending.</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-0.5">TRC20 transfer. Submit your TxID after sending.</div>
                     </div>
-                    <ArrowLeft className="w-4 h-4 text-slate-300 rotate-180 shrink-0" />
+                    <ArrowLeft className="w-4 h-4 text-slate-700 dark:text-slate-300 rotate-180 shrink-0" />
                   </button>
                 </div>
 
-                <div className="pt-1 text-center text-[11px] text-slate-400 dark:text-slate-500">
+                <div className="pt-1 text-center text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-500">
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     Encrypted checkout · Pipnex Payment Agent verified
@@ -411,7 +411,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   <span className="text-xs font-black tracking-tighter text-[#0ca84f] bg-[#e4f7eb] dark:bg-[#10301d] dark:text-[#32d574] px-2 py-0.5 rounded">M-PESA</span>
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">M-Pesa deposit</h2>
                 </div>
-                <p className="text-sm text-slate-500 dark:text-slate-400 -mt-3">Pick how you want to pay.</p>
+                <p className="text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400 -mt-3">Pick how you want to pay.</p>
 
                 <div className="space-y-3 pt-1">
                   {/* Automated Option */}
@@ -425,7 +425,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-base font-bold text-slate-900 dark:text-white">Automated</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Get an instant M-Pesa prompt on your phone (STK push)</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-0.5">Get an instant M-Pesa prompt on your phone (STK push)</div>
                     </div>
                   </div>
 
@@ -440,7 +440,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="text-base font-bold text-slate-900 dark:text-white">Pipnex Payment Agent</div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pay to our till, then submit your M-Pesa confirmation code</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 mt-0.5">Pay to our till, then submit your M-Pesa confirmation code</div>
                     </div>
                   </div>
                 </div>
@@ -467,7 +467,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   <span className="text-[10px] font-black tracking-tighter text-[#0ca84f] dark:text-[#32d574] bg-[#e4f7eb] dark:bg-[#10301d] px-1.5 py-0.5 rounded">M-PESA</span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Pipnex Payment Agent</h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 -mt-2">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400 -mt-2">
                   Pay to the till below, then submit your confirmation message for instant automated activation.
                 </p>
 
@@ -475,7 +475,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                 <div className="p-4 rounded-2xl bg-[#f4f8fa] dark:bg-[#121524] border border-slate-200/80 dark:border-[#22273e] space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium">
                         {mpesaTillName} — Till number
                       </div>
                       <div className="text-xs text-purple-700 dark:text-purple-300 font-semibold">
@@ -498,7 +498,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5 text-slate-500" />
+                          <Copy className="w-3.5 h-3.5 text-slate-600 dark:text-slate-500" />
                           <span>Copy</span>
                         </>
                       )}
@@ -524,7 +524,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     placeholder="100"
                     required
                   />
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-500 dark:text-slate-400">
                     Credited in USD at 1 USD = {exchangeRate} KES
                   </div>
                 </div>
@@ -541,7 +541,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     placeholder={`e.g. TDF4H2K9LM Confirmed. Ksh${verifiedKes}.00 paid to ${mpesaTillName} on ...`}
                     required
                   />
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-500 dark:text-slate-400 leading-snug">
                     Paste the full SMS from M-PESA. Each receipt code is single-use and expires once activated.
                   </div>
                 </div>
@@ -584,7 +584,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   </svg>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Deposit via Binance</h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 -mt-2">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400 -mt-2">
                   Send crypto from your Binance account using the details below.
                 </p>
 
@@ -593,7 +593,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   {/* Binance Pay ID */}
                   <div className="pb-2 border-b border-slate-200/70 dark:border-[#22273e]">
                     <div className="flex items-center justify-between">
-                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-[#f3ba2f]" />
                         <span>Binance ID (Pay ID / UID)</span>
                       </div>
@@ -613,7 +613,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   {/* OKX USDT Token TRC20 Address */}
                   <div>
                     <div className="flex items-center justify-between">
-                      <div className="text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                         <span className="w-2 h-2 rounded-full bg-emerald-500" />
                         <span>{config?.binance.walletProvider || 'OKX USDT Token Address (TRC20)'}</span>
                       </div>
@@ -632,13 +632,13 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
 
                   <div className="grid grid-cols-2 gap-2 pt-1 border-t border-slate-200/70 dark:border-[#22273e]">
                     <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">Network</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400">Network</div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono">
                         {config?.binance.network || 'USDT (TRC20)'}
                       </div>
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">Minimum deposit</div>
+                      <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400">Minimum deposit</div>
                       <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white font-mono">
                         {verifiedUsd} USDT
                       </div>
@@ -646,7 +646,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   </div>
                 </div>
 
-                <div className="text-xs text-slate-500 dark:text-slate-400 leading-snug">
+                <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 leading-snug">
                   After sending, paste the transaction hash (TxID) and the amount you sent below. TxID is single-use and expires once claimed.
                 </div>
 
@@ -677,7 +677,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-[#2c3252] text-slate-900 dark:text-white text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white dark:bg-[#121524]"
                     placeholder="e.g. 29381729 or your Binance nickname/ID"
                   />
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-500 dark:text-slate-400">
                     Your Binance Pay ID, UID, or sender account nickname.
                   </div>
                 </div>
@@ -694,7 +694,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                     placeholder="e.g. 0x9f3c...b21a"
                     required
                   />
-                  <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="text-[11px] text-slate-600 dark:text-slate-500 dark:text-slate-400">
                     Find this in your Binance transaction history under "TxID" or "Transaction ID".
                   </div>
                 </div>
@@ -735,19 +735,19 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                   <span className="text-[10px] font-black tracking-tighter text-[#0ca84f] dark:text-[#32d574] bg-[#e4f7eb] dark:bg-[#10301d] px-1.5 py-0.5 rounded">M-PESA</span>
                   <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">M-Pesa STK push</h2>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 -mt-2">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400 -mt-2">
                   Get an instant PIN prompt on your phone for automated activation.
                 </p>
 
                 {/* Amount details */}
                 <div className="p-4 rounded-2xl bg-[#f4f8fa] dark:bg-[#121524] border border-slate-200 dark:border-[#22273e] flex items-center justify-between">
                   <div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">Payable Amount</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium">Payable Amount</div>
                     <div className="text-2xl font-extrabold text-slate-900 dark:text-white font-mono">
                       KES {verifiedKes.toLocaleString()}
                     </div>
                   </div>
-                  <div className="text-right text-xs text-slate-500 dark:text-slate-400">
+                  <div className="text-right text-xs text-slate-600 dark:text-slate-500 dark:text-slate-400">
                     <div className="font-semibold text-slate-800 dark:text-slate-200">${verifiedUsd} USD</div>
                     <div className="text-[11px]">@ 1 USD = {exchangeRate} KES</div>
                   </div>
@@ -768,7 +768,7 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                         placeholder="e.g. 0712345678 or 254712345678"
                         required
                       />
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                      <div className="text-[11px] text-slate-600 dark:text-slate-500 dark:text-slate-400">
                         Enter the Safaricom line that holds your M-Pesa funds.
                       </div>
                     </div>
@@ -787,13 +787,13 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                         id="send-stk-push-btn"
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex-1 py-3 rounded-2xl bg-[#00b05b] hover:bg-[#009b50] active:scale-[0.99] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="flex-1 py-3 rounded-2xl bg-[#00b05b] hover:bg-[#009b50] active:scale-[0.99] text-slate-900 dark:text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         {isSubmitting ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : (
                           <>
-                            <Zap className="w-4 h-4 fill-white text-white" />
+                            <Zap className="w-4 h-4 fill-white text-slate-900 dark:text-white" />
                             <span>Send M-Pesa Prompt</span>
                           </>
                         )}
@@ -824,13 +824,13 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
 
                     <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#121524] border border-slate-200 dark:border-[#22273e] space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">Amount Due:</span>
+                        <span className="text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium">Amount Due:</span>
                         <span className="font-bold text-slate-900 dark:text-white font-mono">
                           KES {verifiedKes.toLocaleString()} (${verifiedUsd} USD)
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-xs">
-                        <span className="text-slate-500 dark:text-slate-400 font-medium">Ref / Account:</span>
+                        <span className="text-slate-600 dark:text-slate-500 dark:text-slate-400 font-medium">Ref / Account:</span>
                         <span className="font-mono text-slate-700 dark:text-slate-300">{activePayment.id.slice(0, 16)}</span>
                       </div>
                       <div className="pt-2 border-t border-slate-200 dark:border-[#1a1e30] flex items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-300">
@@ -846,13 +846,13 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
                           setActivePayment(null);
                           setErrorMsg(null);
                         }}
-                        className="text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white font-medium transition-colors cursor-pointer flex items-center gap-1"
+                        className="text-slate-600 dark:text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-900 dark:hover:text-white font-medium transition-colors cursor-pointer flex items-center gap-1"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Resend STK Prompt / Change Number</span>
                       </button>
 
-                      <span className="text-slate-300 dark:text-slate-700">•</span>
+                      <span className="text-slate-700 dark:text-slate-300 dark:text-slate-700">•</span>
 
                       <button
                         type="button"
@@ -882,24 +882,24 @@ export const DynamicPaymentModal: React.FC<DynamicPaymentModalProps> = ({
 
                 <div className="space-y-1">
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-white">Payment Verified!</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
+                  <p className="text-sm text-slate-600 dark:text-slate-500 dark:text-slate-400">
                     Your upgrade to <strong className="text-slate-900 dark:text-white">{currentProduct?.name || 'Pro'}</strong> has been processed successfully.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-[#f4f8fa] dark:bg-[#121524] border border-slate-200 dark:border-[#22273e] text-left space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500 dark:text-slate-400">Transaction Ref:</span>
+                    <span className="text-slate-600 dark:text-slate-500 dark:text-slate-400">Transaction Ref:</span>
                     <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                       {activePayment?.mpesaReceiptNumber || activePayment?.transactionHash || activePayment?.id}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500 dark:text-slate-400">Plan Activated:</span>
+                    <span className="text-slate-600 dark:text-slate-500 dark:text-slate-400">Plan Activated:</span>
                     <span className="font-bold text-emerald-700 dark:text-emerald-400">{currentProduct?.name} Plan</span>
                   </div>
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-500 dark:text-slate-400">Amount Paid:</span>
+                    <span className="text-slate-600 dark:text-slate-500 dark:text-slate-400">Amount Paid:</span>
                     <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                       KES {verifiedKes.toLocaleString()} (${verifiedUsd} USD)
                     </span>

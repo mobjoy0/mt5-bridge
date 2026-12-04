@@ -309,10 +309,10 @@ const OrderRequestForm: React.FC = () => {
     if (!vpsAddress) {
         return (
             <div className="flex items-center justify-center min-h-[60vh] p-6">
-                <div className="bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8 max-w-md text-center">
+                <div className="bg-slate-100 dark:bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700/50 p-8 max-w-md text-center">
                     <AlertTriangle size={40} className="text-yellow-400 mx-auto mb-3" />
-                    <h2 className="text-xl font-bold text-white mb-2">EA Not Configured</h2>
-                    <p className="text-slate-400 text-sm">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">EA Not Configured</h2>
+                    <p className="text-slate-600 dark:text-slate-400 text-sm">
                         Please contact the administrator to set up your VPS and EA configuration.
                     </p>
                 </div>
@@ -327,13 +327,13 @@ const OrderRequestForm: React.FC = () => {
                 {/* ─── HEADER ─────────────────────────────────────── */}
                 <div className="flex items-center gap-3">
                     <div className="p-3 bg-gradient-to-br from-red-600 to-rose-700 rounded-xl shadow-lg shadow-red-600/20">
-                        <Send className="text-white" size={22} />
+                        <Send className="text-slate-900 dark:text-white" size={22} />
                     </div>
                     <div>
-                        <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                        <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                             Place Trade Order
                         </h1>
-                        <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                        <p className="text-slate-600 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                             Execute your strategy · Live quotes · Risk managed
                         </p>
                     </div>
@@ -343,19 +343,19 @@ const OrderRequestForm: React.FC = () => {
                 <div className={`rounded-2xl border p-4 flex items-center gap-3 backdrop-blur transition-all ${
                     chartSymbol
                         ? 'bg-gradient-to-r from-emerald-900/20 to-slate-900/60 border-emerald-500/40'
-                        : 'bg-gradient-to-r from-slate-800/60 to-slate-900/60 border-slate-700/50'
+                        : 'bg-gradient-to-r from-slate-800/60 to-slate-900/60 border-slate-200 dark:border-slate-700/50'
                 }`}>
                     <div className={`p-2 rounded-xl flex-shrink-0 border ${
                         chartSymbol
                             ? 'bg-emerald-500/20 border-emerald-500/40'
-                            : 'bg-slate-800/60 border-slate-700/40'
+                            : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/40'
                     }`}>
-                        <Monitor size={16} className={chartSymbol ? 'text-emerald-400' : 'text-slate-500'} />
+                        <Monitor size={16} className={chartSymbol ? 'text-emerald-400' : 'text-slate-600 dark:text-slate-500'} />
                     </div>
                     <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                             <span className={`text-[10px] uppercase tracking-wider font-bold ${
-                                chartSymbol ? 'text-emerald-300' : 'text-slate-400'
+                                chartSymbol ? 'text-emerald-300' : 'text-slate-600 dark:text-slate-400'
                             }`}>
                                 Current Chart Symbol
                             </span>
@@ -373,11 +373,11 @@ const OrderRequestForm: React.FC = () => {
                         {detectingSymbol ? (
                             <div className="flex items-center gap-2 mt-1">
                                 <div className="w-3 h-3 border-2 border-slate-500/40 border-t-slate-300 rounded-full animate-spin" />
-                                <span className="text-xs text-slate-500">Detecting...</span>
+                                <span className="text-xs text-slate-600 dark:text-slate-500">Detecting...</span>
                             </div>
                         ) : chartSymbol ? (
                             <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-lg font-bold text-white font-mono">
+                                <span className="text-lg font-bold text-slate-900 dark:text-white font-mono">
                                     {chartSymbol}
                                 </span>
                                 {formData.symbol === chartSymbol && (
@@ -388,7 +388,7 @@ const OrderRequestForm: React.FC = () => {
                                 )}
                             </div>
                         ) : (
-                            <div className="text-xs text-slate-500 mt-0.5">
+                            <div className="text-xs text-slate-600 dark:text-slate-500 mt-0.5">
                                 No EA symbol detected — pick one below
                             </div>
                         )}
@@ -400,7 +400,7 @@ const OrderRequestForm: React.FC = () => {
                             disabled={formData.symbol === chartSymbol}
                             className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
                                 formData.symbol === chartSymbol
-                                    ? 'bg-slate-800/60 text-slate-500 cursor-not-allowed border border-slate-700/40'
+                                    ? 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-500 cursor-not-allowed border border-slate-200 dark:border-slate-700/40'
                                     : 'bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white shadow-lg shadow-emerald-600/30 hover:scale-105 active:scale-95'
                             }`}
                         >
@@ -413,13 +413,13 @@ const OrderRequestForm: React.FC = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
 
                     {/* ─── SYMBOL & VOLUME CARD ──────────────────────── */}
-                    <div className="relative rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
+                    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="p-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500/30">
                                 <BarChart3 size={13} className="text-cyan-300" strokeWidth={2.5} />
                             </div>
-                            <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                            <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 Order Details
                             </h3>
                         </div>
@@ -427,7 +427,7 @@ const OrderRequestForm: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Symbol Input */}
                             <div className="space-y-2 relative">
-                                <label className="flex items-center justify-between text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                <label className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                     <span>Trading Symbol</span>
                                     <div className="flex items-center gap-2">
                                         {chartSymbol && formData.symbol !== chartSymbol && (
@@ -459,7 +459,7 @@ const OrderRequestForm: React.FC = () => {
                                         onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
                                         required
                                         minLength={2}
-                                        className={`w-full px-4 py-3 rounded-xl border bg-slate-950/70 text-white placeholder-slate-500 font-mono uppercase text-base font-bold tabular-nums transition-all pr-10 ${
+                                        className={`w-full px-4 py-3 rounded-xl border bg-white dark:bg-slate-950/70 text-slate-900 dark:text-white placeholder-slate-500 font-mono uppercase text-base font-bold tabular-nums transition-all pr-10 ${
                                             formData.symbol && !isSymbolValid() && formData.symbol.length >= 2
                                                 ? 'border-rose-500/60 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30'
                                                 : formData.symbol && chartSymbol && formData.symbol.toUpperCase() === chartSymbol.toUpperCase()
@@ -471,13 +471,13 @@ const OrderRequestForm: React.FC = () => {
                                         <button
                                             type="button"
                                             onClick={() => setFormData((prev) => ({ ...prev, symbol: "" }))}
-                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition"
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
                                         >
                                             <X className="w-4 h-4" />
                                         </button>
                                     )}
                                     {showSuggestions && filteredSymbols.length > 0 && (
-                                        <div className="absolute z-50 w-full mt-1 bg-slate-800 border border-slate-700/60 rounded-xl shadow-2xl max-h-56 overflow-y-auto">
+                                        <div className="absolute z-50 w-full mt-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700/60 rounded-xl shadow-2xl max-h-56 overflow-y-auto">
                                             {/* Highlight chart symbol at the top if it's in the list */}
                                             {chartSymbol && filteredSymbols.includes(chartSymbol) && (
                                                 <button
@@ -497,7 +497,7 @@ const OrderRequestForm: React.FC = () => {
                                                     key={s}
                                                     type="button"
                                                     onClick={() => handleSymbolSelect(s)}
-                                                    className="w-full text-left px-4 py-2.5 hover:bg-red-600/20 text-white text-sm font-mono transition-colors flex items-center gap-2 border-b border-slate-700/30 last:border-0"
+                                                    className="w-full text-left px-4 py-2.5 hover:bg-red-600/20 text-white text-sm font-mono transition-colors flex items-center gap-2 border-b border-slate-200 dark:border-slate-700/30 last:border-0"
                                                 >
                                                     <Search className="w-3 h-3 text-red-400 flex-shrink-0" />
                                                     <span className="flex-1">{s}</span>
@@ -526,7 +526,7 @@ const OrderRequestForm: React.FC = () => {
 
                             {/* Volume Input */}
                             <div className="space-y-2">
-                                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                     Trade Volume (Lots)
                                 </label>
                                 <input
@@ -538,7 +538,7 @@ const OrderRequestForm: React.FC = () => {
                                     step="0.01"
                                     min={0.01}
                                     required
-                                    className="w-full px-4 py-3 rounded-xl border border-slate-700/60 bg-slate-950/70 text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all font-mono tabular-nums"
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-950/70 text-slate-900 dark:text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all font-mono tabular-nums"
                                 />
                             </div>
                         </div>
@@ -553,7 +553,7 @@ const OrderRequestForm: React.FC = () => {
                                     <div className="p-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30">
                                         <Activity size={13} className="text-emerald-300" strokeWidth={2.5} />
                                     </div>
-                                    <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                                    <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                         Live Market Price
                                     </h3>
                                 </div>
@@ -600,17 +600,17 @@ const OrderRequestForm: React.FC = () => {
                                     </div>
 
                                     {/* Execution info */}
-                                    <div className="mt-3 bg-slate-900/50 rounded-lg p-3 border border-slate-700/40">
+                                    <div className="mt-3 bg-white/50 dark:bg-slate-900/50 rounded-lg p-3 border border-slate-200 dark:border-slate-700/40">
                                         <div className="flex items-center justify-between text-xs">
-                                            <span className="text-slate-400">
+                                            <span className="text-slate-600 dark:text-slate-400">
                                                 <Zap size={11} className="inline mr-1 text-yellow-400" />
                                                 Execution Price
                                             </span>
-                                            <span className="font-mono font-bold text-white">
+                                            <span className="font-mono font-bold text-slate-900 dark:text-white">
                                                 {getCurrentPrice()?.toFixed(5)}
                                             </span>
                                         </div>
-                                        <div className="text-[10px] text-slate-500 mt-1">
+                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">
                                             {formData.order_type === "buy"
                                                 ? "Buy orders fill at the ASK price"
                                                 : "Sell orders fill at the BID price"}
@@ -623,7 +623,7 @@ const OrderRequestForm: React.FC = () => {
                                 <div className="text-center py-3">
                                     <p className="text-rose-400 text-sm">{quoteError}</p>
                                     {quoteError.includes("not recognized") ? (
-                                        <p className="text-xs text-slate-500 mt-1">
+                                        <p className="text-xs text-slate-600 dark:text-slate-500 mt-1">
                                             Please select a symbol from the dropdown.
                                         </p>
                                     ) : (
@@ -641,20 +641,20 @@ const OrderRequestForm: React.FC = () => {
 
                             {loadingQuote && (
                                 <div className="text-center py-3">
-                                    <p className="text-slate-400 text-sm animate-pulse">Loading price data...</p>
+                                    <p className="text-slate-600 dark:text-slate-400 text-sm animate-pulse">Loading price data...</p>
                                 </div>
                             )}
                         </div>
                     )}
 
                     {/* ─── DIRECTION & SLIPPAGE CARD ─────────────────── */}
-                    <div className="relative rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
+                    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-rose-400/40 to-transparent" />
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="p-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30">
                                 <TrendingUp size={13} className="text-rose-300" strokeWidth={2.5} />
                             </div>
-                            <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                            <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 Direction & Execution
                             </h3>
                         </div>
@@ -662,7 +662,7 @@ const OrderRequestForm: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {/* Order Type - Toggle Buttons */}
                             <div className="space-y-2">
-                                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                     Order Direction
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
@@ -672,7 +672,7 @@ const OrderRequestForm: React.FC = () => {
                                         className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-widest transition-all ${
                                             formData.order_type === "buy"
                                                 ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-600/40 ring-2 ring-emerald-400/30'
-                                                : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-700/50'
+                                                : 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/50'
                                         }`}
                                     >
                                         <TrendingUp size={16} />
@@ -684,7 +684,7 @@ const OrderRequestForm: React.FC = () => {
                                         className={`flex items-center justify-center gap-2 px-4 py-3.5 rounded-xl font-extrabold text-xs uppercase tracking-widest transition-all ${
                                             formData.order_type === "sell"
                                                 ? 'bg-gradient-to-r from-rose-500 to-red-600 text-white shadow-lg shadow-rose-600/40 ring-2 ring-rose-400/30'
-                                                : 'bg-slate-900/60 text-slate-400 hover:text-white hover:bg-slate-800 border border-slate-700/50'
+                                                : 'bg-white/60 dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/50'
                                         }`}
                                     >
                                         <TrendingDown size={16} />
@@ -695,7 +695,7 @@ const OrderRequestForm: React.FC = () => {
 
                             {/* Slippage */}
                             <div className="space-y-2">
-                                <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                                <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
                                     <Percent size={11} />
                                     Slippage Tolerance (Pips)
                                 </label>
@@ -707,20 +707,20 @@ const OrderRequestForm: React.FC = () => {
                                     onChange={handleChange}
                                     min={0}
                                     step={1}
-                                    className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-slate-900/60 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all font-mono"
+                                    className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-white/60 dark:bg-slate-900/60 text-slate-900 dark:text-white placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all font-mono"
                                 />
                             </div>
                         </div>
                     </div>
 
                     {/* ─── RISK MANAGEMENT CARD ──────────────────────── */}
-                    <div className="relative rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
+                    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent" />
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="p-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30">
                                 <Shield size={13} className="text-amber-300" strokeWidth={2.5} />
                             </div>
-                            <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                            <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 Risk Management
                             </h3>
                             <span className="text-[9px] text-slate-600 uppercase tracking-wider font-bold">
@@ -743,9 +743,9 @@ const OrderRequestForm: React.FC = () => {
                                     onChange={handleChange}
                                     step="0.0001"
                                     min={0}
-                                    className="w-full px-4 py-3 rounded-xl border border-rose-700/40 bg-slate-950/70 text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all font-mono tabular-nums"
+                                    className="w-full px-4 py-3 rounded-xl border border-rose-700/40 bg-white dark:bg-slate-950/70 text-slate-900 dark:text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 transition-all font-mono tabular-nums"
                                 />
-                                <p className="text-[10px] text-slate-500">
+                                <p className="text-[10px] text-slate-600 dark:text-slate-500">
                                     Close position if price moves against you
                                 </p>
                             </div>
@@ -764,9 +764,9 @@ const OrderRequestForm: React.FC = () => {
                                     onChange={handleChange}
                                     step="0.0001"
                                     min={0}
-                                    className="w-full px-4 py-3 rounded-xl border border-emerald-700/40 bg-slate-950/70 text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all font-mono tabular-nums"
+                                    className="w-full px-4 py-3 rounded-xl border border-emerald-700/40 bg-white dark:bg-slate-950/70 text-slate-900 dark:text-white placeholder-slate-500 text-base font-bold focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all font-mono tabular-nums"
                                 />
-                                <p className="text-[10px] text-slate-500">
+                                <p className="text-[10px] text-slate-600 dark:text-slate-500">
                                     Auto-close position when profit target is hit
                                 </p>
                             </div>
@@ -774,8 +774,8 @@ const OrderRequestForm: React.FC = () => {
                     </div>
 
                     {/* ─── COMMENT CARD ──────────────────────────────── */}
-                    <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur rounded-2xl border border-slate-700/50 p-5">
-                        <label className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 block">
+                    <div className="bg-gradient-to-br from-slate-800/60 to-slate-900/60 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 p-5">
+                        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-2 block">
                             Order Comment
                         </label>
                         <input
@@ -785,40 +785,40 @@ const OrderRequestForm: React.FC = () => {
                             value={formData.comment ?? ""}
                             onChange={handleChange}
                             maxLength={100}
-                            className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-slate-900/60 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all"
+                            className="w-full px-4 py-3 rounded-xl border border-slate-600/60 bg-white/60 dark:bg-slate-900/60 text-slate-900 dark:text-white placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-2 focus:ring-red-500/30 transition-all"
                         />
-                        <p className="text-[10px] text-slate-500 mt-1">
+                        <p className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">
                             {(formData.comment?.length || 0)}/100 characters
                         </p>
                     </div>
 
                     {/* ─── ORDER SUMMARY CARD ────────────────────────── */}
-                    <div className="relative rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
+                    <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5 overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent" />
                         <div className="flex items-center gap-2.5 mb-4">
                             <div className="p-1.5 rounded-lg bg-blue-500/15 border border-blue-500/30">
                                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse block" />
                             </div>
-                            <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                            <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                 Order Summary
                             </h3>
                         </div>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-700/40">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Symbol</div>
-                                <div className="text-sm font-extrabold text-white font-mono tabular-nums truncate">
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-700/40">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1">Symbol</div>
+                                <div className="text-sm font-extrabold text-slate-900 dark:text-white font-mono tabular-nums truncate">
                                     {formData.symbol || "—"}
                                 </div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-700/40">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Volume</div>
-                                <div className="text-sm font-extrabold text-white font-mono tabular-nums">
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-700/40">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1">Volume</div>
+                                <div className="text-sm font-extrabold text-slate-900 dark:text-white font-mono tabular-nums">
                                     {formData.volume || "—"}
                                 </div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-700/40">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Direction</div>
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-700/40">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1">Direction</div>
                                 <div className={`text-sm font-extrabold flex items-center gap-1 tabular-nums ${
                                     formData.order_type === "buy" ? "text-emerald-400" : "text-rose-400"
                                 }`}>
@@ -826,8 +826,8 @@ const OrderRequestForm: React.FC = () => {
                                     {formData.order_type.toUpperCase()}
                                 </div>
                             </div>
-                            <div className="bg-slate-900/60 rounded-lg p-3 border border-slate-700/40">
-                                <div className="text-[10px] text-slate-500 uppercase tracking-wider mb-1">Est. Price</div>
+                            <div className="bg-white/60 dark:bg-slate-900/60 rounded-lg p-3 border border-slate-200 dark:border-slate-700/40">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider mb-1">Est. Price</div>
                                 <div className="text-sm font-extrabold text-amber-400 font-mono tabular-nums">
                                     {getCurrentPrice()?.toFixed(5) || "—"}
                                 </div>
@@ -835,18 +835,18 @@ const OrderRequestForm: React.FC = () => {
                         </div>
 
                         {(formData.sl || formData.tp) && (
-                            <div className="mt-3 pt-3 border-t border-slate-700/40 flex flex-wrap gap-4 text-xs">
+                            <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-700/40 flex flex-wrap gap-4 text-xs">
                                 {formData.sl && (
                                     <div className="flex items-center gap-1.5">
                                         <AlertTriangle size={11} className="text-rose-400" />
-                                        <span className="text-slate-400">SL:</span>
+                                        <span className="text-slate-600 dark:text-slate-400">SL:</span>
                                         <span className="text-rose-400 font-mono font-bold">{formData.sl}</span>
                                     </div>
                                 )}
                                 {formData.tp && (
                                     <div className="flex items-center gap-1.5">
                                         <Target size={11} className="text-emerald-400" />
-                                        <span className="text-slate-400">TP:</span>
+                                        <span className="text-slate-600 dark:text-slate-400">TP:</span>
                                         <span className="text-emerald-400 font-mono font-bold">{formData.tp}</span>
                                     </div>
                                 )}
@@ -864,7 +864,7 @@ const OrderRequestForm: React.FC = () => {
                                     ? formData.order_type === 'buy'
                                         ? 'bg-gradient-to-r from-emerald-600 via-green-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white shadow-emerald-600/30 hover:scale-[1.01] active:scale-[0.99]'
                                         : 'bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-500 hover:to-rose-600 text-white shadow-rose-600/30 hover:scale-[1.01] active:scale-[0.99]'
-                                    : 'bg-slate-800/60 text-slate-500 cursor-not-allowed border border-slate-700/40'
+                                    : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-500 cursor-not-allowed border border-slate-200 dark:border-slate-700/40'
                             }`}
                         >
                             {submitting ? (
@@ -886,7 +886,7 @@ const OrderRequestForm: React.FC = () => {
                             </p>
                         )}
                         {isSymbolValid() && !submitting && (
-                            <p className="text-[10px] text-slate-500 text-center mt-2">
+                            <p className="text-[10px] text-slate-600 dark:text-slate-500 text-center mt-2">
                                 <Zap size={10} className="inline mr-1 text-yellow-400" />
                                 Order will be sent to your EA instantly
                             </p>

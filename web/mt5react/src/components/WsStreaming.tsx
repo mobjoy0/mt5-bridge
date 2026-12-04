@@ -221,7 +221,7 @@ export default function WsStreaming() {
     const getTabStyles = (tabId: string, color: string) => {
         const isActive = activeTab === tabId;
         if (!isActive) {
-            return "text-slate-400 hover:text-white hover:bg-slate-700/40 border border-transparent";
+            return "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-700/40 border border-transparent";
         }
         const colorMap: Record<string, string> = {
             blue: "bg-red-500/15 text-red-400 border-red-500/40 shadow-lg shadow-red-500/10",
@@ -245,13 +245,13 @@ export default function WsStreaming() {
                                 : 'bg-gradient-to-br from-rose-600 to-red-700 shadow-rose-600/20'
                         }`}>
                             {isConnected ? (
-                                <Radio className="text-white animate-pulse" size={22} />
+                                <Radio className="text-slate-900 dark:text-white animate-pulse" size={22} />
                             ) : (
-                                <WifiOff className="text-white" size={22} />
+                                <WifiOff className="text-slate-900 dark:text-white" size={22} />
                             )}
                         </div>
                         <div>
-                            <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                            <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 WebSocket Streaming
                             </h1>
                             <div className="flex items-center gap-2 mt-0.5">
@@ -277,7 +277,7 @@ export default function WsStreaming() {
                             className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition ${
                                 paused
                                     ? 'bg-amber-500/15 text-amber-400 border-amber-500/40 hover:bg-amber-500/25'
-                                    : 'bg-slate-800/80 text-slate-300 border-slate-700/60 hover:bg-slate-700'
+                                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700/60 hover:bg-slate-700'
                             }`}
                         >
                             {paused ? <Play size={14} /> : <Pause size={14} />}
@@ -288,7 +288,7 @@ export default function WsStreaming() {
                             className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition ${
                                 autoScroll
                                     ? 'bg-red-500/15 text-red-400 border-red-500/40 hover:bg-red-500/25'
-                                    : 'bg-slate-800/80 text-slate-300 border-slate-700/60 hover:bg-slate-700'
+                                    : 'bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700/60 hover:bg-slate-700'
                             }`}
                         >
                             <Zap size={14} />
@@ -298,10 +298,10 @@ export default function WsStreaming() {
                 </div>
 
                 {/* ─── COMMAND PANEL ──────────────────────────────── */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
 
                     {/* Tabs */}
-                    <div className="flex flex-wrap gap-2 p-4 border-b border-slate-700/40">
+                    <div className="flex flex-wrap gap-2 p-4 border-b border-slate-200 dark:border-slate-700/40">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
@@ -320,7 +320,7 @@ export default function WsStreaming() {
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 mb-3">
                                     <TrendingUp size={16} className="text-red-400" />
-                                    <h3 className="text-white font-bold text-sm uppercase tracking-wider">
+                                    <h3 className="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">
                                         Track Live Prices
                                     </h3>
                                 </div>
@@ -330,7 +330,7 @@ export default function WsStreaming() {
                                         value={symbolsInput}
                                         onChange={(e) => setSymbolsInput(e.target.value)}
                                         placeholder="XAUUSD, EURUSD, BTCUSD"
-                                        className="flex-1 min-w-[200px] bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition"
+                                        className="flex-1 min-w-[200px] bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition"
                                         onKeyDown={(e) => e.key === "Enter" && handlePricesSubmit()}
                                     />
                                     <button
@@ -342,13 +342,13 @@ export default function WsStreaming() {
                                     </button>
                                     <button
                                         onClick={() => callAPI("track/prices", { symbols: [] }, "Prices")}
-                                        className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
+                                        className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
                                     >
                                         <X size={14} />
                                         Clear
                                     </button>
                                 </div>
-                                <p className="text-xs text-slate-500 flex items-center gap-1.5">
+                                <p className="text-xs text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                                     <Info size={11} />
                                     Comma-separated symbols. Press Enter to submit.
                                 </p>
@@ -359,7 +359,7 @@ export default function WsStreaming() {
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 mb-3">
                                     <BarChart3 size={16} className="text-emerald-400" />
-                                    <h3 className="text-white font-bold text-sm uppercase tracking-wider">
+                                    <h3 className="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">
                                         Track OHLC Bars
                                     </h3>
                                 </div>
@@ -369,7 +369,7 @@ export default function WsStreaming() {
                                         value={ohlcInput}
                                         onChange={(e) => setOhlcInput(e.target.value)}
                                         placeholder="M1,EURUSD,5|M5,GBPUSD,10"
-                                        className="flex-1 min-w-[200px] bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
+                                        className="flex-1 min-w-[200px] bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
                                         onKeyDown={(e) => e.key === "Enter" && handleOHLCSubmit()}
                                     />
                                     <button
@@ -381,15 +381,15 @@ export default function WsStreaming() {
                                     </button>
                                     <button
                                         onClick={() => callAPI("track/ohlc", { ohlc: [] }, "OHLC")}
-                                        className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
+                                        className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
                                     >
                                         <X size={14} />
                                         Clear
                                     </button>
                                 </div>
-                                <p className="text-xs text-slate-500 flex items-center gap-1.5">
+                                <p className="text-xs text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                                     <Info size={11} />
-                                    Format: <code className="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400">timeframe,symbol,depth</code> separated by <code className="bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400">|</code>
+                                    Format: <code className="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400">timeframe,symbol,depth</code> separated by <code className="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded text-emerald-400">|</code>
                                 </p>
                             </div>
                         )}
@@ -398,7 +398,7 @@ export default function WsStreaming() {
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Layers size={16} className="text-rose-400" />
-                                    <h3 className="text-white font-bold text-sm uppercase tracking-wider">
+                                    <h3 className="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">
                                         Track Market Book
                                     </h3>
                                 </div>
@@ -408,7 +408,7 @@ export default function WsStreaming() {
                                         value={mbookInput}
                                         onChange={(e) => setMbookInput(e.target.value)}
                                         placeholder="EURUSD, GBPUSD, USDJPY"
-                                        className="flex-1 min-w-[200px] bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-purple-500/30 transition"
+                                        className="flex-1 min-w-[200px] bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-purple-500/30 transition"
                                         onKeyDown={(e) => e.key === "Enter" && handleMbookSubmit()}
                                     />
                                     <button
@@ -420,13 +420,13 @@ export default function WsStreaming() {
                                     </button>
                                     <button
                                         onClick={() => callAPI("track/mbook", { symbols: [] }, "Market Book")}
-                                        className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
+                                        className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition"
                                     >
                                         <X size={14} />
                                         Clear
                                     </button>
                                 </div>
-                                <p className="text-xs text-slate-500 flex items-center gap-1.5">
+                                <p className="text-xs text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                                     <Info size={11} />
                                     Depth-of-market data for the listed symbols.
                                 </p>
@@ -437,18 +437,18 @@ export default function WsStreaming() {
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 mb-3">
                                     <Bell size={16} className="text-amber-400" />
-                                    <h3 className="text-white font-bold text-sm uppercase tracking-wider">
+                                    <h3 className="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">
                                         Track Order Events
                                     </h3>
                                 </div>
                                 <div className="flex flex-wrap gap-3 items-center">
-                                    <div className="flex bg-slate-900/60 border border-slate-600/60 rounded-xl p-1">
+                                    <div className="flex bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl p-1">
                                         <button
                                             onClick={() => setOrdersEnabled(true)}
                                             className={`px-5 py-2 rounded-lg text-xs font-bold transition ${
                                                 ordersEnabled
                                                     ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg shadow-emerald-600/30'
-                                                    : 'text-slate-400 hover:text-white'
+                                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                                             }`}
                                         >
                                             Enabled
@@ -458,7 +458,7 @@ export default function WsStreaming() {
                                             className={`px-5 py-2 rounded-lg text-xs font-bold transition ${
                                                 !ordersEnabled
                                                     ? 'bg-gradient-to-r from-rose-500 to-red-600 text-white shadow-lg shadow-rose-600/30'
-                                                    : 'text-slate-400 hover:text-white'
+                                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                                             }`}
                                         >
                                             Disabled
@@ -472,7 +472,7 @@ export default function WsStreaming() {
                                         Send
                                     </button>
                                 </div>
-                                <p className="text-xs text-slate-500 flex items-center gap-1.5">
+                                <p className="text-xs text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                                     <Info size={11} />
                                     Stream live trade events (open, close, modify).
                                 </p>
@@ -481,8 +481,8 @@ export default function WsStreaming() {
                     </div>
 
                     {/* Clear All Footer */}
-                    <div className="px-5 py-3 bg-slate-950/40 border-t border-slate-700/40 flex justify-between items-center">
-                        <span className="text-[10px] text-slate-500 flex items-center gap-1.5">
+                    <div className="px-5 py-3 bg-white dark:bg-slate-950/40 border-t border-slate-200 dark:border-slate-700/40 flex justify-between items-center">
+                        <span className="text-[10px] text-slate-600 dark:text-slate-500 flex items-center gap-1.5">
                             <Activity size={10} className="text-red-400" />
                             {filteredMessages.length} messages in buffer
                         </span>
@@ -497,19 +497,19 @@ export default function WsStreaming() {
                 </div>
 
                 {/* ─── LIVE MESSAGES ──────────────────────────────── */}
-                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
+                <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
 
                     {/* Messages Header */}
-                    <div className="px-5 py-3 border-b border-slate-700/40 space-y-3">
+                    <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-700/40 space-y-3">
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                             <div className="flex items-center gap-2">
                                 <span className={`w-2 h-2 rounded-full ${
                                     paused ? "bg-amber-400" : "bg-emerald-400 animate-pulse"
                                 }`} />
-                                <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                                <h3 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                     Live Messages
                                 </h3>
-                                <span className="text-xs text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded">
+                                <span className="text-xs text-slate-600 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/60 px-2 py-0.5 rounded">
                                     {filteredMessages.length}
                                 </span>
                                 {paused && (
@@ -521,18 +521,18 @@ export default function WsStreaming() {
                             <div className="flex items-center gap-2">
                                 {/* Search */}
                                 <div className="relative flex-1 sm:flex-none sm:w-56">
-                                    <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                                    <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500" />
                                     <input
                                         type="text"
                                         value={searchTerm}
                                         onChange={(e) => setSearchTerm(e.target.value)}
                                         placeholder="Filter..."
-                                        className="w-full bg-slate-900/60 border border-slate-700/60 rounded-lg pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-red-500/60 focus:ring-1 focus:ring-red-500/30 transition"
+                                        className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/60 rounded-lg pl-8 pr-7 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-red-500/60 focus:ring-1 focus:ring-red-500/30 transition"
                                     />
                                     {searchTerm && (
                                         <button
                                             onClick={() => setSearchTerm("")}
-                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white"
+                                            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white"
                                         >
                                             <X size={12} />
                                         </button>
@@ -542,7 +542,7 @@ export default function WsStreaming() {
                                 <button
                                     onClick={handleClearMessages}
                                     disabled={messages.length === 0}
-                                    className="flex items-center gap-1 text-[10px] text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-700 border border-slate-700/50 px-2.5 py-1.5 rounded-lg font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="flex items-center gap-1 text-[10px] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/50 px-2.5 py-1.5 rounded-lg font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <Trash2 size={11} />
                                     Clear
@@ -558,13 +558,13 @@ export default function WsStreaming() {
                     >
                         {filteredMessages.length === 0 ? (
                             <div className="text-center py-16">
-                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/60 mb-4">
-                                    <Radio size={28} className="text-slate-500" />
+                                <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-800/60 mb-4">
+                                    <Radio size={28} className="text-slate-600 dark:text-slate-500" />
                                 </div>
-                                <p className="text-slate-400 text-sm font-semibold mb-1">
+                                <p className="text-slate-600 dark:text-slate-400 text-sm font-semibold mb-1">
                                     {searchTerm ? "No matching messages" : "Waiting for messages"}
                                 </p>
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-slate-600 dark:text-slate-500">
                                     {searchTerm
                                         ? "Try a different search term"
                                         : "Send a tracking request above to begin"}
@@ -590,14 +590,14 @@ export default function WsStreaming() {
                                                 ? data.system === "connected"
                                                     ? 'bg-emerald-900/15 border-emerald-500/30'
                                                     : 'bg-rose-900/15 border-rose-500/30'
-                                                : 'bg-slate-900/40 border-slate-700/40 hover:border-slate-600/60'
+                                                : 'bg-white/40 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/40 hover:border-slate-600/60'
                                         }`}
                                     >
                                         <div className="flex items-center gap-2 mb-2">
-                                            <span className="bg-slate-800 text-slate-300 px-2 py-0.5 rounded text-[10px] font-bold">
+                                            <span className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded text-[10px] font-bold">
                                                 #{String(id).slice(-6)}
                                             </span>
-                                            <span className="text-slate-500 text-[10px]">
+                                            <span className="text-slate-600 dark:text-slate-500 text-[10px]">
                                                 {timestamp}
                                             </span>
                                             {!isSystem && (
@@ -616,7 +616,7 @@ export default function WsStreaming() {
                                             )}
                                             <button
                                                 onClick={() => handleCopyMessage({ id, timestamp, data })}
-                                                className="ml-auto text-slate-500 hover:text-white opacity-0 group-hover:opacity-100 transition"
+                                                className="ml-auto text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white opacity-0 group-hover:opacity-100 transition"
                                                 title="Copy JSON"
                                             >
                                                 {isCopied ? (
@@ -636,7 +636,7 @@ export default function WsStreaming() {
                     </div>
 
                     {/* Footer */}
-                    <div className="px-5 py-2 bg-slate-950/40 border-t border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-[10px] text-slate-500">
+                    <div className="px-5 py-2 bg-white dark:bg-slate-950/40 border-t border-slate-200 dark:border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-[10px] text-slate-600 dark:text-slate-500">
                         <span className="flex items-center gap-1.5">
                             <Zap size={10} className="text-yellow-400" />
                             Newest messages appear at top · Buffer holds last 500

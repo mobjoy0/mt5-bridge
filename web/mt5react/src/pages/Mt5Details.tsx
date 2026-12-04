@@ -328,13 +328,13 @@ export const Mt5DetailsPage: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-center gap-3">
                     <div className="p-3 bg-gradient-to-br from-red-600 to-rose-700 rounded-xl shadow-lg shadow-red-600/20">
-                        <Key className="text-white" size={22} />
+                        <Key className="text-slate-900 dark:text-white" size={22} />
                     </div>
                     <div>
-                        <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                        <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                             My MT5 Account
                         </h1>
-                        <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                        <p className="text-slate-600 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                             Submit your MT5 credentials for VPS setup · Read-only once saved
                         </p>
                     </div>
@@ -450,7 +450,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                 </div>
 
                                 {/* Headline */}
-                                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-white leading-tight">
+                                <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 dark:text-white leading-tight">
                                     Unlock{' '}
                                     <span className="bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300 bg-clip-text text-transparent">
                                         Lifetime Access
@@ -458,7 +458,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                 </h2>
 
                                 {/* Subtitle */}
-                                <p className="text-slate-300 text-xs sm:text-sm mt-2 max-w-md leading-relaxed">
+                                <p className="text-slate-700 dark:text-slate-300 text-xs sm:text-sm mt-2 max-w-md leading-relaxed">
                                     Run <span className="text-amber-200 font-semibold">PipNex</span>,{' '}
                                     <span className="text-amber-200 font-semibold">NOVA Edge AI</span> and{' '}
                                     <span className="text-amber-200 font-semibold">SMC Swing Trader</span> — all three algos,
@@ -475,7 +475,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                     ].map(({ icon: Icon, label }, i) => (
                                         <span
                                             key={i}
-                                            className="inline-flex items-center gap-1 bg-white/5 border border-white/15 rounded-full px-2.5 py-1 text-[10px] font-semibold text-slate-200 backdrop-blur-sm"
+                                            className="inline-flex items-center gap-1 bg-white/5 border border-white/15 rounded-full px-2.5 py-1 text-[10px] font-semibold text-slate-800 dark:text-slate-200 backdrop-blur-sm"
                                         >
                                             <Icon size={10} className="text-amber-300" />
                                             {label}
@@ -490,7 +490,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                 <div className="relative mb-3">
                                     <div className="absolute inset-0 bg-amber-400/40 blur-2xl rounded-full" />
                                     <div className="relative inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-orange-600 shadow-2xl shadow-amber-600/50 ring-1 ring-amber-200/60">
-                                        <Crown size={26} className="text-white drop-shadow" />
+                                        <Crown size={26} className="text-slate-900 dark:text-white drop-shadow" />
                                     </div>
                                 </div>
 
@@ -499,9 +499,9 @@ export const Mt5DetailsPage: React.FC = () => {
                                     <span className="premium-price text-3xl sm:text-4xl font-black bg-gradient-to-br from-amber-100 via-yellow-200 to-orange-300 bg-clip-text text-transparent">
                                         {PREMIUM_PRICE}
                                     </span>
-                                    <span className="text-xs text-slate-400 line-through">{PREMIUM_ORIGINAL}</span>
+                                    <span className="text-xs text-slate-600 dark:text-slate-400 line-through">{PREMIUM_ORIGINAL}</span>
                                 </div>
-                                <div className="text-[10px] text-slate-400 mt-0.5 font-semibold uppercase tracking-wider">
+                                <div className="text-[10px] text-slate-600 dark:text-slate-400 mt-0.5 font-semibold uppercase tracking-wider">
                                     One-time · Forever
                                 </div>
                             </div>
@@ -509,7 +509,7 @@ export const Mt5DetailsPage: React.FC = () => {
 
                         {/* CTA row */}
                         <div className="mt-5 flex items-center justify-between gap-3 pt-4 border-t border-white/10">
-                            <div className="flex items-center gap-2 text-[10px] text-slate-400">
+                            <div className="flex items-center gap-2 text-[10px] text-slate-600 dark:text-slate-400">
                                 <Star size={11} className="text-amber-300" />
                                 <span className="font-semibold">Trusted by traders · 24/7 support</span>
                             </div>
@@ -536,21 +536,21 @@ export const Mt5DetailsPage: React.FC = () => {
                 )}
 
                 {/* MT5 Details Card */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-700/40 flex items-center justify-between">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className={`p-2 rounded-xl ${
                                 details
                                     ? 'bg-gradient-to-br from-emerald-600 to-teal-700'
                                     : 'bg-gradient-to-br from-amber-500 to-orange-600'
                             }`}>
-                                {details ? <CheckCircle2 size={18} className="text-white" /> : <AlertCircle size={18} className="text-white" />}
+                                {details ? <CheckCircle2 size={18} className="text-slate-900 dark:text-white" /> : <AlertCircle size={18} className="text-slate-900 dark:text-white" />}
                             </div>
                             <div>
-                                <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                                <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                     Account Details
                                 </h2>
-                                <p className="text-slate-500 text-[10px] mt-0.5">
+                                <p className="text-slate-600 dark:text-slate-500 text-[10px] mt-0.5">
                                     {details
                                         ? `Submitted ${new Date(details.created_at).toLocaleDateString()} · Updated ${new Date(details.updated_at).toLocaleDateString()}`
                                         : 'Not yet submitted'}
@@ -576,7 +576,7 @@ export const Mt5DetailsPage: React.FC = () => {
                         ) : editing ? (
                             <div className="space-y-4">
                                 <div>
-                                    <label className="block text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5">
+                                    <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold mb-1.5">
                                         Label (optional)
                                     </label>
                                     <input
@@ -584,7 +584,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                         value={form.label}
                                         onChange={(e) => setForm(prev => ({ ...prev, label: e.target.value }))}
                                         placeholder="e.g. Main, FTMO, Live"
-                                        className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20"
+                                        className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20"
                                     />
                                 </div>
 
@@ -598,7 +598,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                             value={form.mt5_login}
                                             onChange={(e) => setForm(prev => ({ ...prev, mt5_login: e.target.value }))}
                                             placeholder="Account number e.g. 51234567"
-                                            className="w-full bg-slate-900/60 border border-rose-500/30 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30"
+                                            className="w-full bg-white/60 dark:bg-slate-900/60 border border-rose-500/30 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30"
                                         />
                                     </div>
                                     <div>
@@ -610,7 +610,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                             value={form.mt5_password}
                                             onChange={(e) => setForm(prev => ({ ...prev, mt5_password: e.target.value }))}
                                             placeholder="Your MT5 password"
-                                            className="w-full bg-slate-900/60 border border-rose-500/30 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30"
+                                            className="w-full bg-white/60 dark:bg-slate-900/60 border border-rose-500/30 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-rose-500 focus:ring-2 focus:ring-rose-500/30"
                                         />
                                     </div>
                                 </div>
@@ -624,15 +624,15 @@ export const Mt5DetailsPage: React.FC = () => {
                                         value={form.mt5_server}
                                         onChange={(e) => setForm(prev => ({ ...prev, mt5_server: e.target.value }))}
                                         placeholder="e.g. ICMarketsSC-Live, FTMO-Server"
-                                        className="w-full bg-slate-900/60 border border-emerald-500/30 rounded-xl px-4 py-2.5 text-white text-sm font-mono focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+                                        className="w-full bg-white/60 dark:bg-slate-900/60 border border-emerald-500/30 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm font-mono focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
                                     />
-                                    <p className="text-[10px] text-slate-500 mt-1">
+                                    <p className="text-[10px] text-slate-600 dark:text-slate-500 mt-1">
                                         ⓘ Copy exactly from your MT5 login dialog — it's case-sensitive
                                     </p>
                                 </div>
 
                                 <div>
-                                    <label className="block text-[10px] text-slate-400 uppercase tracking-wider font-bold mb-1.5">
+                                    <label className="block text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold mb-1.5">
                                         Notes (optional)
                                     </label>
                                     <textarea
@@ -640,7 +640,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                         onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
                                         placeholder="Anything the admin should know (e.g. prop firm rules, lot caps)"
                                         rows={3}
-                                        className="w-full bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-white text-sm resize-none focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20"
+                                        className="w-full bg-white/60 dark:bg-slate-900/60 border border-slate-600/60 rounded-xl px-4 py-2.5 text-slate-900 dark:text-white text-sm resize-none focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20"
                                     />
                                 </div>
 
@@ -673,7 +673,7 @@ export const Mt5DetailsPage: React.FC = () => {
                                     {details && (
                                         <button
                                             onClick={cancelEdit}
-                                            className="flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-3 rounded-xl text-sm font-bold transition"
+                                            className="flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-3 rounded-xl text-sm font-bold transition"
                                         >
                                             <X size={14} />
                                             Cancel
@@ -684,46 +684,46 @@ export const Mt5DetailsPage: React.FC = () => {
                         ) : details ? (
                             <div className="space-y-4">
                                 {details.label && (
-                                    <div className="flex items-center gap-2 pb-3 border-b border-slate-700/40">
-                                        <span className="text-xs text-slate-500 uppercase tracking-wider font-bold">Label</span>
-                                        <span className="text-white font-bold">{details.label}</span>
+                                    <div className="flex items-center gap-2 pb-3 border-b border-slate-200 dark:border-slate-700/40">
+                                        <span className="text-xs text-slate-600 dark:text-slate-500 uppercase tracking-wider font-bold">Label</span>
+                                        <span className="text-slate-900 dark:text-white font-bold">{details.label}</span>
                                     </div>
                                 )}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">MT5 Login</div>
-                                        <code className="text-white font-mono text-sm block">{details.mt5_login}</code>
+                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-bold mb-1">MT5 Login</div>
+                                        <code className="text-slate-900 dark:text-white font-mono text-sm block">{details.mt5_login}</code>
                                     </div>
                                     <div>
-                                        <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1 flex items-center gap-2">
+                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-bold mb-1 flex items-center gap-2">
                                             MT5 Password
                                             <button
                                                 onClick={() => setShowPassword(s => !s)}
-                                                className="text-slate-500 hover:text-red-400 transition"
+                                                className="text-slate-600 dark:text-slate-500 hover:text-red-400 transition"
                                             >
                                                 {showPassword ? <EyeOff size={12} /> : <Eye size={12} />}
                                             </button>
                                         </div>
-                                        <code className="text-white font-mono text-sm block">
+                                        <code className="text-slate-900 dark:text-white font-mono text-sm block">
                                             {showPassword ? details.mt5_password : '••••••••••••'}
                                         </code>
                                     </div>
                                 </div>
                                 <div>
-                                    <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">MT5 Server</div>
-                                    <code className="text-white font-mono text-sm block">{details.mt5_server}</code>
+                                    <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-bold mb-1">MT5 Server</div>
+                                    <code className="text-slate-900 dark:text-white font-mono text-sm block">{details.mt5_server}</code>
                                 </div>
                                 {details.notes && (
                                     <div>
-                                        <div className="text-[10px] text-slate-500 uppercase tracking-wider font-bold mb-1">Notes</div>
-                                        <p className="text-slate-300 text-sm whitespace-pre-wrap">{details.notes}</p>
+                                        <div className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-wider font-bold mb-1">Notes</div>
+                                        <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap">{details.notes}</p>
                                     </div>
                                 )}
 
-                                <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-3 flex items-start gap-2">
+                                <div className="bg-white/60 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700/40 rounded-xl p-3 flex items-start gap-2">
                                     <Info size={14} className="text-red-400 flex-shrink-0 mt-0.5" />
-                                    <p className="text-[11px] text-slate-400 leading-relaxed">
-                                        To <strong className="text-slate-300">remove</strong> your MT5 details, contact support.
+                                    <p className="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        To <strong className="text-slate-700 dark:text-slate-300">remove</strong> your MT5 details, contact support.
                                         Users cannot delete accounts directly — this protects you from accidental loss and prevents account sharing.
                                     </p>
                                 </div>
@@ -733,21 +733,21 @@ export const Mt5DetailsPage: React.FC = () => {
                 </div>
 
                 {/* Symbols on Chart Card */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
-                    <div className="px-5 py-4 border-b border-slate-700/40 flex items-center justify-between">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                    <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className={`p-2 rounded-xl ${
                                 vpsAddress
                                     ? 'bg-gradient-to-br from-rose-600 to-rose-700'
                                     : 'bg-slate-700/60'
                             }`}>
-                                <BarChart3 size={18} className="text-white" />
+                                <BarChart3 size={18} className="text-slate-900 dark:text-white" />
                             </div>
                             <div>
-                                <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">
+                                <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">
                                     Symbols on Chart
                                 </h2>
-                                <p className="text-slate-500 text-[10px] mt-0.5">
+                                <p className="text-slate-600 dark:text-slate-500 text-[10px] mt-0.5">
                                     {vpsAddress
                                         ? `From VPS · ${vpsAddress}${symbolsFetchedAt ? ` · Refreshed ${symbolsFetchedAt.toLocaleTimeString()}` : ''}`
                                         : 'Waiting for VPS assignment'}
@@ -757,7 +757,7 @@ export const Mt5DetailsPage: React.FC = () => {
                         <button
                             onClick={loadSymbols}
                             disabled={symbolsLoading || !vpsAddress}
-                            className="flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700/60 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800/60 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700/60 transition disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <RefreshCw size={12} className={symbolsLoading ? 'animate-spin' : ''} />
                             Refresh
@@ -768,7 +768,7 @@ export const Mt5DetailsPage: React.FC = () => {
                         {!vpsAddress ? (
                             <div className="text-center py-6">
                                 <Server size={28} className="text-slate-600 mx-auto mb-2" />
-                                <p className="text-slate-500 text-xs">
+                                <p className="text-slate-600 dark:text-slate-500 text-xs">
                                     No VPS assigned yet. Ask admin to set up your VPS — symbols will appear here once connected.
                                 </p>
                             </div>
@@ -787,7 +787,7 @@ export const Mt5DetailsPage: React.FC = () => {
                         ) : symbols.length === 0 ? (
                             <div className="text-center py-6">
                                 <BarChart3 size={28} className="text-slate-600 mx-auto mb-2" />
-                                <p className="text-slate-500 text-xs">
+                                <p className="text-slate-600 dark:text-slate-500 text-xs">
                                     No symbols found. The EA may not be attached to any chart yet.
                                 </p>
                             </div>
@@ -796,12 +796,12 @@ export const Mt5DetailsPage: React.FC = () => {
                                 {symbols.map((s, i) => (
                                     <div
                                         key={i}
-                                        className="flex items-center gap-2 bg-slate-900/60 border border-emerald-500/30 rounded-lg px-3 py-2"
+                                        className="flex items-center gap-2 bg-white/60 dark:bg-slate-900/60 border border-emerald-500/30 rounded-lg px-3 py-2"
                                     >
                                         <Server size={12} className="text-emerald-400" />
-                                        <span className="text-white font-mono text-xs font-bold">{s.symbol}</span>
+                                        <span className="text-slate-900 dark:text-white font-mono text-xs font-bold">{s.symbol}</span>
                                         {s.period && (
-                                            <span className="text-[9px] text-slate-500 uppercase">{s.period}</span>
+                                            <span className="text-[9px] text-slate-600 dark:text-slate-500 uppercase">{s.period}</span>
                                         )}
                                     </div>
                                 ))}
@@ -819,10 +819,10 @@ export const Mt5DetailsPage: React.FC = () => {
                 >
                     <div className="flex items-center gap-3">
                         <div className="p-2 bg-white/20 rounded-xl">
-                            <MessageCircle size={18} className="text-white" />
+                            <MessageCircle size={18} className="text-slate-900 dark:text-white" />
                         </div>
                         <div>
-                            <div className="text-white font-bold text-sm">Need to change or remove details?</div>
+                            <div className="text-slate-900 dark:text-white font-bold text-sm">Need to change or remove details?</div>
                             <div className="text-emerald-100 text-[11px]">Contact admin on WhatsApp</div>
                         </div>
                     </div>

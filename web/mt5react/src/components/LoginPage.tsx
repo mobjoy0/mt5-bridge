@@ -159,7 +159,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
     };
 
     return (
-        <div className="min-h-screen w-full relative overflow-hidden bg-slate-950">
+        <div className="min-h-screen w-full relative overflow-hidden bg-white dark:bg-slate-950">
             <style>{`
                 @keyframes taglineShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(220%); } }
                 @keyframes taglinePriceGlow { 0%,100% { text-shadow: 0 0 12px rgba(251,191,36,0.55), 0 0 24px rgba(251,191,36,0.30);} 50% { text-shadow: 0 0 18px rgba(251,191,36,0.85), 0 0 36px rgba(251,191,36,0.55);} }
@@ -199,22 +199,22 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                         <div className="flex items-center gap-4">
                             <div className="relative">
                                 <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/40 to-cyan-500/40 blur-xl rounded-2xl" />
-                                <div className="relative p-3 rounded-2xl bg-slate-900/80 backdrop-blur border border-slate-700/60 ring-1 ring-emerald-500/30 shadow-2xl shadow-emerald-500/20">
+                                <div className="relative p-3 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-200 dark:border-slate-700/60 ring-1 ring-emerald-500/30 shadow-2xl shadow-emerald-500/20">
                                     <img src={LOGO_URL} alt="PipTrader AI" className="h-14 w-14 object-contain" />
                                 </div>
                             </div>
                             <div>
-                                <h1 className="text-3xl font-extrabold text-white tracking-tight">PipTrader AI</h1>
-                                <p className="text-slate-500 text-[10px] mt-1 tracking-[0.25em] uppercase font-bold">Automated Trading Platform</p>
+                                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">PipTrader AI</h1>
+                                <p className="text-slate-600 dark:text-slate-500 text-[10px] mt-1 tracking-[0.25em] uppercase font-bold">Automated Trading Platform</p>
                             </div>
                         </div>
 
                         {/* Headline */}
                         <div>
-                            <h2 className="text-4xl font-extrabold text-white leading-tight mb-3">
+                            <h2 className="text-4xl font-extrabold text-slate-900 dark:text-white leading-tight mb-3">
                                 Trade <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">24/7</span> with<br />AI-powered algorithms
                             </h2>
-                            <p className="text-slate-400 text-sm leading-relaxed">
+                            <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
                                 Cloud-based MT5 trading bots that run on our dedicated servers — no computer needed.
                             </p>
                         </div>
@@ -226,14 +226,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             { icon: <TrendingUp size={16} className="text-violet-300" />, bg: 'bg-violet-500/15', border: 'border-violet-500/30', title: 'Live Performance Tracking', desc: 'Real-time balance, equity, orders, and trade history' },
                             { icon: <Crown size={16} className="text-amber-300" />, bg: 'bg-amber-500/15', border: 'border-amber-500/30', title: 'Lifetime Access', badge: `One-time · ${BOT_PRICE}`, desc: `Pay once ${BOT_PRICE}, trade forever.` },
                         ].map((f, i) => (
-                            <div key={i} className="flex items-start gap-3 bg-slate-900/60 backdrop-blur rounded-xl p-3.5 border border-slate-800">
+                            <div key={i} className="flex items-start gap-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur rounded-xl p-3.5 border border-slate-200 dark:border-slate-800">
                                 <div className={`p-2 ${f.bg} rounded-lg border ${f.border} flex-shrink-0`}>{f.icon}</div>
                                 <div>
-                                    <div className="text-sm font-bold text-white mb-0.5 flex items-center gap-1.5 flex-wrap">
+                                    <div className="text-sm font-bold text-slate-900 dark:text-white mb-0.5 flex items-center gap-1.5 flex-wrap">
                                         {f.title}
                                         {f.badge && <span className="text-[9px] bg-amber-500/15 text-amber-300 px-1.5 py-0.5 rounded border border-amber-500/30 uppercase font-extrabold tracking-wider">{f.badge}</span>}
                                     </div>
-                                    <div className="text-[11px] text-slate-500">{f.desc}</div>
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-500">{f.desc}</div>
                                 </div>
                             </div>
                         ))}
@@ -243,11 +243,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-cyan-500/20 rounded-xl border border-cyan-500/30"><Building2 size={20} className="text-cyan-300" /></div>
                                 <div>
-                                    <div className="text-white font-bold text-sm flex items-center gap-1.5">
+                                    <div className="text-slate-900 dark:text-white font-bold text-sm flex items-center gap-1.5">
                                         Open Broker Account
                                         <span className="text-[9px] bg-amber-500/20 text-amber-200 px-1.5 py-0.5 rounded border border-amber-500/40 uppercase font-extrabold tracking-wider">Recommended</span>
                                     </div>
-                                    <div className="text-slate-400 text-[11px]">Sign up with our partner broker · MT5 supported</div>
+                                    <div className="text-slate-600 dark:text-slate-400 text-[11px]">Sign up with our partner broker · MT5 supported</div>
                                 </div>
                             </div>
                             <ExternalLink size={18} className="text-cyan-300 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -257,11 +257,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-emerald-500/20 rounded-xl border border-emerald-500/30"><MessageCircle size={20} className="text-emerald-300" /></div>
                                 <div>
-                                    <div className="text-white font-bold text-sm flex items-center gap-2">
+                                    <div className="text-slate-900 dark:text-white font-bold text-sm flex items-center gap-2">
                                         Get Lifetime Access
                                         <span className="text-[10px] bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full border border-emerald-500/40 font-extrabold tabular-nums">{BOT_PRICE}</span>
                                     </div>
-                                    <div className="text-slate-400 text-[11px]">Chat on WhatsApp · +254 116 081 230</div>
+                                    <div className="text-slate-600 dark:text-slate-400 text-[11px]">Chat on WhatsApp · +254 116 081 230</div>
                                 </div>
                             </div>
                             <ArrowRight size={18} className="text-emerald-300 flex-shrink-0 group-hover:translate-x-0.5 transition-transform" />
@@ -272,18 +272,18 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                     {/* RIGHT PANEL — Auth Card                             */}
                     {/* ═══════════════════════════════════════════════════ */}
                     <div className="w-full max-w-md mx-auto lg:mx-0">
-                        <div className="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/60 shadow-2xl shadow-black/50 p-6 sm:p-8 overflow-hidden">
+                        <div className="relative bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-200 dark:border-slate-700/60 shadow-2xl shadow-black/50 p-6 sm:p-8 overflow-hidden">
                             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
 
                             {/* Mobile logo */}
                             <div className="lg:hidden text-center mb-6">
                                 <div className="flex justify-center mb-3">
-                                    <div className="p-3 rounded-2xl bg-slate-900/80 backdrop-blur border border-slate-700/60 ring-1 ring-emerald-500/30 shadow-xl shadow-emerald-500/20">
+                                    <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur border border-slate-200 dark:border-slate-700/60 ring-1 ring-emerald-500/30 shadow-xl shadow-emerald-500/20">
                                         <img src={LOGO_URL} alt="PipTrader AI Logo" className="h-12 w-12 object-contain" />
                                     </div>
                                 </div>
-                                <h1 className="text-2xl font-extrabold text-white tracking-tight">PipTrader AI</h1>
-                                <p className="text-slate-500 text-xs mt-1">Automated MT5 Trading Platform</p>
+                                <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">PipTrader AI</h1>
+                                <p className="text-slate-600 dark:text-slate-500 text-xs mt-1">Automated MT5 Trading Platform</p>
                             </div>
 
                             {/* Access badge */}
@@ -299,15 +299,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             <div className="relative h-[110px] mb-5 flex items-center justify-center">
                                 {/* Welcome tagline */}
                                 <div className={`absolute inset-0 flex flex-col items-center justify-center text-center transition-all ease-in-out ${taglineHidden && taglineMode === 'welcome' ? 'opacity-0 -translate-y-6 scale-95' : taglineMode === 'welcome' ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95 pointer-events-none'}`} style={{ transitionDuration: '800ms' }}>
-                                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-800/60 rounded-full border border-slate-700/50 mb-3">
+                                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-800/60 rounded-full border border-slate-200 dark:border-slate-700/50 mb-3">
                                         {mode === 'login' ? (
-                                            <><Sparkles size={12} className="text-emerald-400" /><span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Welcome Back</span></>
+                                            <><Sparkles size={12} className="text-emerald-400" /><span className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold">Welcome Back</span></>
                                         ) : (
-                                            <><Star size={12} className="text-amber-400" /><span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Create Account</span></>
+                                            <><Star size={12} className="text-amber-400" /><span className="text-[10px] text-slate-600 dark:text-slate-400 uppercase tracking-wider font-bold">Create Account</span></>
                                         )}
                                     </div>
-                                    <h2 className="text-xl font-bold text-white">{mode === 'login' ? 'Sign in to your dashboard' : 'Create your account'}</h2>
-                                    <p className="text-slate-400 text-xs mt-1">{mode === 'login' ? 'Enter your credentials to continue' : 'Sign up to get started with trading'}</p>
+                                    <h2 className="text-xl font-bold text-slate-900 dark:text-white">{mode === 'login' ? 'Sign in to your dashboard' : 'Create your account'}</h2>
+                                    <p className="text-slate-600 dark:text-slate-400 text-xs mt-1">{mode === 'login' ? 'Enter your credentials to continue' : 'Sign up to get started with trading'}</p>
                                 </div>
 
                                 {/* Advert tagline */}
@@ -320,10 +320,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                         </span>
                                         <span className="relative text-[10px] font-extrabold uppercase tracking-widest text-amber-100">Limited Offer</span>
                                     </div>
-                                    <h2 className="text-xl font-black text-white mt-3 leading-tight">
+                                    <h2 className="text-xl font-black text-slate-900 dark:text-white mt-3 leading-tight">
                                         Unlock <span className="tagline-price-glow bg-gradient-to-r from-amber-200 via-yellow-300 to-orange-300 bg-clip-text text-transparent">Lifetime Access</span>
                                     </h2>
-                                    <p className="text-slate-300 text-[11px] mt-1.5 flex items-center gap-1.5 flex-wrap justify-center">
+                                    <p className="text-slate-700 dark:text-slate-300 text-[11px] mt-1.5 flex items-center gap-1.5 flex-wrap justify-center">
                                         <span className="text-emerald-400 font-bold">4 Algos</span>
                                         <span className="text-slate-600">·</span>
                                         <span className="text-cyan-400 font-bold">Risk Guard</span>
@@ -353,13 +353,13 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
 
                             {/* ═══ Plan Picker (after signup) ═══ */}
                             {showPlanPicker && (
-                                <div className="mb-6 p-4 rounded-2xl bg-slate-900/60 border border-amber-500/30 shadow-2xl shadow-amber-500/10">
+                                <div className="mb-6 p-4 rounded-2xl bg-white/60 dark:bg-slate-900/60 border border-amber-500/30 shadow-2xl shadow-amber-500/10">
                                     <div className="text-center mb-4">
                                         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider mb-2">
                                             <CheckCircle2 size={11} /> Account Created
                                         </div>
-                                        <h3 className="text-white text-base font-bold">Choose Your Plan</h3>
-                                        <p className="text-slate-400 text-[11px] mt-1">Pick a plan to unlock your full dashboard</p>
+                                        <h3 className="text-slate-900 dark:text-white text-base font-bold">Choose Your Plan</h3>
+                                        <p className="text-slate-600 dark:text-slate-400 text-[11px] mt-1">Pick a plan to unlock your full dashboard</p>
                                     </div>
                                     <div className="grid grid-cols-2 gap-3">
                                         <button
@@ -370,9 +370,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                             <div className="text-amber-400 text-[9px] font-extrabold uppercase tracking-wider mb-1 flex items-center gap-1">
                                                 <Crown size={10} /> Best Value
                                             </div>
-                                            <div className="text-white font-bold text-sm">Lifetime</div>
-                                            <div className="text-2xl font-extrabold text-white leading-tight tabular-nums">$195</div>
-                                            <div className="text-slate-400 text-[10px]">one-time</div>
+                                            <div className="text-slate-900 dark:text-white font-bold text-sm">Lifetime</div>
+                                            <div className="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight tabular-nums">$195</div>
+                                            <div className="text-slate-600 dark:text-slate-400 text-[10px]">one-time</div>
                                         </button>
                                         <button
                                             type="button"
@@ -380,15 +380,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                             className="p-3 rounded-xl border-2 border-emerald-500/50 bg-gradient-to-br from-emerald-500/10 to-teal-600/5 hover:border-emerald-400 hover:scale-[1.02] transition-all text-left"
                                         >
                                             <div className="text-emerald-400 text-[9px] font-extrabold uppercase tracking-wider mb-1">Plan</div>
-                                            <div className="text-white font-bold text-sm">Yearly</div>
-                                            <div className="text-2xl font-extrabold text-white leading-tight tabular-nums">$115</div>
-                                            <div className="text-slate-400 text-[10px]">/ year</div>
+                                            <div className="text-slate-900 dark:text-white font-bold text-sm">Yearly</div>
+                                            <div className="text-2xl font-extrabold text-slate-900 dark:text-white leading-tight tabular-nums">$115</div>
+                                            <div className="text-slate-600 dark:text-slate-400 text-[10px]">/ year</div>
                                         </button>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => setShowPlanPicker(false)}
-                                        className="mt-3 w-full text-center text-[11px] text-slate-500 hover:text-slate-300 transition py-1"
+                                        className="mt-3 w-full text-center text-[11px] text-slate-600 dark:text-slate-500 hover:text-slate-300 transition py-1"
                                     >
                                         Skip for now
                                     </button>
@@ -399,35 +399,35 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             {!showPlanPicker && (
                                 <form onSubmit={handleSubmit} className="space-y-4">
                                     <div>
-                                        <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em] mb-1.5">Email Address</label>
+                                        <label className="block text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em] mb-1.5">Email Address</label>
                                         <div className="relative">
-                                            <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                                            <Mail size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 pointer-events-none" />
                                             <input
                                                 type="email"
                                                 value={email}
                                                 onChange={(e) => setEmail(e.target.value)}
                                                 placeholder="you@example.com"
-                                                className="w-full bg-slate-950/70 border border-slate-700/60 rounded-xl pl-11 pr-4 py-3.5 text-white text-sm placeholder-slate-600 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition tabular-nums"
+                                                className="w-full bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/60 rounded-xl pl-11 pr-4 py-3.5 text-slate-900 dark:text-white text-sm placeholder-slate-600 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition tabular-nums"
                                                 required
                                             />
                                         </div>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em] mb-1.5">Password</label>
+                                        <label className="block text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em] mb-1.5">Password</label>
                                         <div className="relative">
-                                            <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                                            <Lock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 pointer-events-none" />
                                             <input
                                                 type={showPassword ? 'text' : 'password'}
                                                 value={password}
                                                 onChange={(e) => setPassword(e.target.value)}
                                                 placeholder="••••••••"
-                                                className="w-full bg-slate-950/70 border border-slate-700/60 rounded-xl pl-11 pr-12 py-3.5 text-white text-sm placeholder-slate-600 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
+                                                className="w-full bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-700/60 rounded-xl pl-11 pr-12 py-3.5 text-slate-900 dark:text-white text-sm placeholder-slate-600 focus:outline-none focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20 transition"
                                                 required
                                             />
                                             <button
                                                 type="button"
                                                 onClick={() => setShowPassword(!showPassword)}
-                                                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition"
+                                                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-500 hover:text-slate-900 dark:hover:text-white transition"
                                             >
                                                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                                             </button>
@@ -435,7 +435,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                     </div>
 
                                     {/* T&C Checkbox */}
-                                    <label className="flex items-start gap-3 cursor-pointer group bg-slate-950/50 hover:bg-slate-900/70 border border-slate-700/60 rounded-xl p-3 transition">
+                                    <label className="flex items-start gap-3 cursor-pointer group bg-white dark:bg-slate-950/50 hover:bg-slate-900/70 border border-slate-200 dark:border-slate-700/60 rounded-xl p-3 transition">
                                         <div className="flex-shrink-0 mt-0.5">
                                             <input
                                                 type="checkbox"
@@ -446,15 +446,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                             <div className={`w-5 h-5 rounded-md border-2 transition-all flex items-center justify-center ${
                                                 termsAccepted
                                                     ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-400 shadow-lg shadow-emerald-500/40'
-                                                    : 'bg-slate-950 border-slate-600 group-hover:border-emerald-400'
+                                                    : 'bg-white dark:bg-slate-950 border-slate-600 group-hover:border-emerald-400'
                                             }`}>
-                                                {termsAccepted && <CheckCircle2 size={13} className="text-white" />}
+                                                {termsAccepted && <CheckCircle2 size={13} className="text-slate-900 dark:text-white" />}
                                             </div>
                                         </div>
-                                        <div className="text-[11px] text-slate-300 leading-relaxed select-none">
-                                            I am at least <strong className="text-white">18 years old</strong>, I have read and accept the{' '}
+                                        <div className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed select-none">
+                                            I am at least <strong className="text-slate-900 dark:text-white">18 years old</strong>, I have read and accept the{' '}
                                             <a href="/terms" target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-amber-400 hover:text-amber-300 underline font-bold">Terms & Conditions</a>{' '}
-                                            and the <strong className="text-white">risk disclosure</strong>.
+                                            and the <strong className="text-slate-900 dark:text-white">risk disclosure</strong>.
                                         </div>
                                     </label>
 
@@ -486,7 +486,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                     </button>
 
                                     {/* Toggle login/signup */}
-                                    <div className="text-center text-xs text-slate-400 pt-2">
+                                    <div className="text-center text-xs text-slate-600 dark:text-slate-400 pt-2">
                                         {mode === 'login' ? (
                                             <>Don't have an account?{' '}
                                                 <button type="button" onClick={toggleMode} className="text-emerald-400 hover:text-emerald-300 underline transition font-bold">Sign Up</button>
@@ -503,7 +503,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             {/* Divider */}
                             <div className="flex items-center gap-3 my-5">
                                 <div className="flex-1 h-px bg-slate-700/50" />
-                                <span className="text-[10px] text-slate-500 uppercase tracking-[0.18em] font-extrabold">Get Started</span>
+                                <span className="text-[10px] text-slate-600 dark:text-slate-500 uppercase tracking-[0.18em] font-extrabold">Get Started</span>
                                 <div className="flex-1 h-px bg-slate-700/50" />
                             </div>
 
@@ -514,7 +514,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                         <div className="p-1.5 bg-cyan-500/15 rounded-lg border border-cyan-500/30"><Building2 size={14} className="text-cyan-300" /></div>
                                         <div>
                                             <div className="text-cyan-200 font-bold text-[11px]">Open Broker Account</div>
-                                            <div className="text-slate-500 text-[10px]">Partner broker · MT5 supported</div>
+                                            <div className="text-slate-600 dark:text-slate-500 text-[10px]">Partner broker · MT5 supported</div>
                                         </div>
                                     </div>
                                     <ExternalLink size={14} className="text-cyan-300" />
@@ -524,7 +524,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                         <div className="p-1.5 bg-emerald-500/15 rounded-lg border border-emerald-500/30"><MessageCircle size={14} className="text-emerald-300" /></div>
                                         <div>
                                             <div className="text-emerald-200 font-bold text-[11px]">Get Lifetime Access</div>
-                                            <div className="text-slate-500 text-[10px]">+254 116 081 230</div>
+                                            <div className="text-slate-600 dark:text-slate-500 text-[10px]">+254 116 081 230</div>
                                         </div>
                                     </div>
                                     <div className="flex items-center gap-2">
@@ -535,7 +535,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                             </div>
 
                             {/* Risk Disclaimer */}
-                            <div className="mt-5 border border-slate-700/40 rounded-xl overflow-hidden bg-slate-950/40">
+                            <div className="mt-5 border border-slate-200 dark:border-slate-700/40 rounded-xl overflow-hidden bg-white dark:bg-slate-950/40">
                                 <button
                                     type="button"
                                     onClick={() => setShowDisclaimer(!showDisclaimer)}
@@ -543,34 +543,34 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                                 >
                                     <div className="flex items-center gap-2">
                                         <Scale size={13} className="text-amber-400" />
-                                        <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Risk Disclaimer</span>
+                                        <span className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 uppercase tracking-[0.18em]">Risk Disclaimer</span>
                                     </div>
-                                    {showDisclaimer ? <ChevronUp size={14} className="text-slate-500" /> : <ChevronDown size={14} className="text-slate-500" />}
+                                    {showDisclaimer ? <ChevronUp size={14} className="text-slate-600 dark:text-slate-500" /> : <ChevronDown size={14} className="text-slate-600 dark:text-slate-500" />}
                                 </button>
                                 {showDisclaimer && (
-                                    <div className="px-3.5 pb-3 pt-1 border-t border-slate-700/40">
-                                        <p className="text-[10px] text-slate-400 leading-relaxed">
+                                    <div className="px-3.5 pb-3 pt-1 border-t border-slate-200 dark:border-slate-700/40">
+                                        <p className="text-[10px] text-slate-600 dark:text-slate-400 leading-relaxed">
                                             Trading Forex and CFDs carries a high level of risk. Leverage can work against you. You may lose some or all of your capital. Past performance is not indicative of future results.
                                         </p>
-                                        <p className="text-[10px] text-slate-500 leading-relaxed mt-2 pt-2 border-t border-slate-700/30">
-                                            <span className="text-slate-400 font-bold">PipTrader AI</span> provides automation software only. You are solely responsible for your trading decisions.
+                                        <p className="text-[10px] text-slate-600 dark:text-slate-500 leading-relaxed mt-2 pt-2 border-t border-slate-200 dark:border-slate-700/30">
+                                            <span className="text-slate-600 dark:text-slate-400 font-bold">PipTrader AI</span> provides automation software only. You are solely responsible for your trading decisions.
                                         </p>
                                     </div>
                                 )}
                             </div>
 
                             {/* Footer */}
-                            <div className="mt-5 pt-4 border-t border-slate-700/30">
+                            <div className="mt-5 pt-4 border-t border-slate-200 dark:border-slate-700/30">
                                 <div className="flex items-center justify-center gap-2 mb-2">
                                     <div className="p-1 bg-emerald-500/15 rounded-md border border-emerald-500/30">
                                         <Shield size={10} className="text-emerald-400" />
                                     </div>
-                                    <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Secured Connection · v2.0</span>
+                                    <span className="text-[10px] text-slate-600 dark:text-slate-500 font-bold uppercase tracking-wider">Secured Connection · v2.0</span>
                                 </div>
                                 <div className="text-center space-y-1">
-                                    <div className="inline-flex items-center gap-1.5 text-[10px] text-slate-500">
+                                    <div className="inline-flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-slate-500">
                                         <FileText size={9} className="text-slate-600" />
-                                        <span className="font-semibold text-slate-400 uppercase tracking-wider">
+                                        <span className="font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">
                                             © {new Date().getFullYear()} CALEKYZ DIGITALISED SERVICE ENTERPRISES
                                         </span>
                                     </div>
@@ -591,16 +591,16 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                         <div className="absolute inset-0 bg-gradient-to-br from-cyan-500 to-emerald-600 blur-xl opacity-40 rounded-2xl pointer-events-none" />
                         <div className="relative flex items-center gap-3 bg-gradient-to-br from-cyan-500 to-emerald-600 rounded-2xl p-3 pr-10 shadow-2xl shadow-emerald-600/40 border border-cyan-300/40 max-w-[280px]">
                             <div className="p-2 bg-white/20 rounded-xl border border-white/30 flex-shrink-0">
-                                <Send size={18} className="text-white" />
+                                <Send size={18} className="text-slate-900 dark:text-white" />
                             </div>
                             <div className="min-w-0">
-                                <div className="text-white font-bold text-xs leading-tight">Join our Telegram</div>
+                                <div className="text-slate-900 dark:text-white font-bold text-xs leading-tight">Join our Telegram</div>
                                 <div className="text-cyan-100 text-[10px] font-mono mt-0.5">t.me/calekyz</div>
                             </div>
-                            <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="ml-auto flex-shrink-0 bg-white/25 hover:bg-white/35 text-white p-2 rounded-xl border border-white/30 transition-all">
+                            <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="ml-auto flex-shrink-0 bg-white/25 hover:bg-white/35 text-slate-900 dark:text-white p-2 rounded-xl border border-white/30 transition-all">
                                 <ArrowRight size={14} />
                             </a>
-                            <button onClick={dismissTelegramPopup} className="absolute top-1 right-1 p-1 text-white/70 hover:text-white bg-black/20 hover:bg-black/40 rounded-full transition">
+                            <button onClick={dismissTelegramPopup} className="absolute top-1 right-1 p-1 text-slate-900 dark:text-white/70 hover:text-slate-900 dark:hover:text-white bg-black/20 hover:bg-black/40 rounded-full transition">
                                 <X size={12} strokeWidth={3} />
                             </button>
                         </div>
@@ -628,7 +628,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, isLoading, error 
                     href={WHATSAPP_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-emerald-400 transition"
+                    className="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-500 hover:text-emerald-400 transition"
                 >
                     <MessageCircle size={12} />
                     Already paid? Need help? Chat with support on WhatsApp
