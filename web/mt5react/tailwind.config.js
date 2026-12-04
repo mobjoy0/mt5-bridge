@@ -1,13 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
+      colors: {
+        bg:      'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        border:  'rgb(var(--border) / <alpha-value>)',
+        fg:      'rgb(var(--fg) / <alpha-value>)',
+        muted:   'rgb(var(--muted) / <alpha-value>)',
+        accent:  'rgb(var(--accent) / <alpha-value>)',
+      },
       keyframes: {
-        // ─── Loader animations ────────────────────────
         'spin-slow': {
           '0%':   { transform: 'rotate(0deg)' },
           '100%': { transform: 'rotate(360deg)' },
@@ -28,8 +36,6 @@ export default {
           '0%, 80%, 100%': { transform: 'translateY(0)',    opacity: '0.5' },
           '40%':           { transform: 'translateY(-8px)', opacity: '1'   },
         },
-
-        // ─── Popup / card reveal (replaces tailwindcss-animate) ──
         'fade-in': {
           '0%':   { opacity: '0' },
           '100%': { opacity: '1' },

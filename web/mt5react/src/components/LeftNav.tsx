@@ -6,6 +6,7 @@ import {
   Settings, Users, BookOpen, Plus, Key, Crown, DollarSign,
   ChevronDown
 } from 'lucide-react';
+import { ThemeToggle } from './ThemeToggle';
 
 const STORAGE_KEY = 'nav_expanded_groups';
 
@@ -84,12 +85,12 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
     );
 
   return (
-    <nav className="fixed left-0 top-16 bottom-0 z-40 w-16 backdrop-blur-xl border-r border-slate-700/50 overflow-y-auto scrollbar-hide">
+    <nav className="fixed left-0 top-16 bottom-0 z-40 w-16 backdrop-blur-xl border-r border-slate-200 dark:border-slate-700/50 overflow-y-auto scrollbar-hide">
       <div className="nav-panel-gradient absolute inset-0 pointer-events-none" />
-      <div className="absolute inset-0 bg-slate-950/85 pointer-events-none" />
+      <div className="absolute inset-0 bg-white/85 dark:bg-slate-950/85 pointer-events-none" />
       <div className="absolute top-0 left-0 bottom-0 w-px bg-gradient-to-b from-amber-400/60 via-emerald-400/60 to-red-400/60" />
 
-      <div className="relative flex flex-col items-center gap-1 py-3">
+      <div className="relative flex flex-col items-center gap-1 py-3 min-h-full">
 
         {/* ─── Home (always visible) ─── */}
         <NavLink
@@ -125,10 +126,10 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
                 onClick={() => toggleGroup(group.id)}
                 className={`nav-item group relative flex flex-col items-center justify-center w-12 h-11 rounded-lg transition-all ${
                   open
-                    ? 'bg-slate-800/60 text-emerald-300 border border-slate-700/60'
+                    ? 'bg-slate-100 dark:bg-slate-800/60 text-emerald-300 border border-slate-700/60'
                     : active
-                      ? 'bg-slate-800/40 text-emerald-400 border border-emerald-500/30'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/70 border border-transparent'
+                      ? 'bg-slate-100/70 dark:bg-slate-800/40 text-emerald-400 border border-emerald-500/30'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-transparent'
                 }`}
                 title={`${open ? 'Collapse' : 'Expand'} ${group.label}`}
               >
@@ -143,7 +144,7 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
                 </span>
                 <ChevronDown
                   size={8}
-                  className={`absolute top-0.5 right-0.5 transition-transform duration-200 ${open ? 'rotate-180 text-emerald-400' : 'text-slate-500'}`}
+                  className={`absolute top-0.5 right-0.5 transition-transform duration-200 ${open ? 'rotate-180 text-emerald-400' : 'text-slate-600 dark:text-slate-500'}`}
                 />
               </button>
 
@@ -160,7 +161,7 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
                           `nav-item group relative flex flex-col items-center justify-center w-10 h-10 rounded-lg transition-all ${
                             isActive
                               ? 'nav-item-active-green bg-gradient-to-br from-emerald-500/25 via-teal-500/20 to-green-500/25 text-white border border-emerald-400/50'
-                              : 'text-slate-400 hover:text-white hover:bg-slate-800/70 border border-transparent'
+                              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 border border-transparent'
                           }`
                         }
                       >
@@ -175,7 +176,7 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
                               )}
                               <Icon size={13} strokeWidth={isActive ? 2.5 : 2} className="relative" />
                             </span>
-                            <span className={`relative text-[7px] font-bold mt-0.5 tracking-wider ${isActive ? 'text-emerald-200' : 'text-slate-500 group-hover:text-slate-300'}`}>
+                            <span className={`relative text-[7px] font-bold mt-0.5 tracking-wider ${isActive ? 'text-emerald-200' : 'text-slate-600 dark:text-slate-500 group-hover:text-slate-300'}`}>
                               {item.label}
                             </span>
                           </>
@@ -188,6 +189,8 @@ export function LeftNav({ isAdmin }: { isAdmin: boolean }) {
             </div>
           );
         })}
+      
+        <div className="mt-auto pb-3 pt-2"><ThemeToggle variant="compact" /></div>
       </div>
     </nav>
   );

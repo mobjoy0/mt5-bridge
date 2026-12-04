@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
+import { ThemeProvider } from './lib/theme'
 
 // ─── Register Service Worker for PWA ────────────────
 if ('serviceWorker' in navigator) {
@@ -11,12 +12,10 @@ if ('serviceWorker' in navigator) {
             .then((registration) => {
                 console.log('✅ Service Worker registered:', registration.scope);
 
-                // Check for updates every 60 seconds
                 setInterval(() => {
                     registration.update();
                 }, 60000);
 
-                // If a new SW is waiting, activate + reload
                 registration.addEventListener('updatefound', () => {
                     const newWorker = registration.installing;
                     if (newWorker) {
@@ -37,6 +36,8 @@ if ('serviceWorker' in navigator) {
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
-        <App />
+        <ThemeProvider>
+            <App />
+        </ThemeProvider>
     </React.StrictMode>,
 )

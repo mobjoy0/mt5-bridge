@@ -9,9 +9,9 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #0f172a;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -27,8 +27,8 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #0f172a;
-  color: #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 #root {
@@ -104,3 +104,34 @@ button:focus-visible {
 
 /* ─── iOS input zoom fix ────────────────────────────────── */
 input, select, textarea { font-size: 16px; }
+
+/* ─── THEME TOKENS ────────────────────────────────────────── */
+/* Light is DEFAULT. Dark applies when <html> has class="dark". */
+:root {
+  --bg:       255 255 255;
+  --surface:  248 250 252;
+  --border:   226 232 240;
+  --fg:        15  23  42;
+  --muted:    100 116 139;
+  --accent:    16 185 129;
+  color-scheme: light;
+}
+html.dark {
+  --bg:         2   6  23;
+  --surface:   15  23  42;
+  --border:    30  41  59;
+  --fg:       241 245 249;
+  --muted:    148 163 184;
+  --accent:    16 185 129;
+  color-scheme: dark;
+}
+html, body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* ─── THEME-AWARE SCROLLBAR (overrides earlier hardcoded colors) ─── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--surface)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.45); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted) / 0.70); }
