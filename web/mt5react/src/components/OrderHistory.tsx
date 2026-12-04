@@ -278,14 +278,14 @@ const OrderHistory: React.FC = () => {
     }) => (
         <th
             onClick={() => handleSort(key)}
-            className={`px-4 py-3.5 text-${align} text-[11px] font-bold text-slate-400 uppercase tracking-wider cursor-pointer select-none hover:text-white transition whitespace-nowrap group`}
+            className={`px-4 py-3.5 text-${align} text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider cursor-pointer select-none hover:text-slate-900 dark:hover:text-white transition whitespace-nowrap group`}
         >
             <div className={`flex items-center gap-1.5 ${align === "right" ? "justify-end" : ""}`}>
                 <span>{label}</span>
                 {sortKey === key ? (
                     sortAsc ? <ChevronUp size={14} className="text-red-400" /> : <ChevronDown size={14} className="text-red-400" />
                 ) : (
-                    <ArrowUpDown size={12} className="text-slate-600 opacity-0 group-hover:opacity-100 transition" />
+                    <ArrowUpDown size={12} className="text-slate-600 dark:text-slate-400 opacity-0 group-hover:opacity-100 transition" />
                 )}
             </div>
         </th>
@@ -297,8 +297,8 @@ const OrderHistory: React.FC = () => {
             onClick={() => applyPreset(value)}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ${
                 preset === value
-                    ? 'bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-600/20 scale-105'
-                    : 'bg-slate-800/60 text-slate-400 hover:text-white hover:bg-slate-700/60 border border-slate-700/50'
+                    ? 'bg-gradient-to-r from-red-600 to-rose-700 text-slate-900 dark:text-white shadow-lg shadow-red-600/20 scale-105'
+                    : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700/50'
             }`}
         >
             {label}
@@ -309,10 +309,10 @@ const OrderHistory: React.FC = () => {
     if (!vpsAddress) {
         return (
             <div className="flex items-center justify-center min-h-[60vh] p-6">
-                <div className="bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8 max-w-md text-center">
+                <div className="bg-slate-100 dark:bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700/50 p-8 max-w-md text-center">
                     <AlertCircle size={40} className="text-yellow-400 mx-auto mb-3" />
-                    <h2 className="text-xl font-bold text-white mb-2">EA Not Configured</h2>
-                    <p className="text-slate-400 text-sm">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">EA Not Configured</h2>
+                    <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">
                         Please contact the administrator to set up your VPS and EA configuration.
                     </p>
                 </div>
@@ -325,7 +325,7 @@ const OrderHistory: React.FC = () => {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-12 h-12 border-4 border-red-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-slate-400 text-sm">Loading order history...</p>
+                    <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">Loading order history...</p>
                 </div>
             </div>
         );
@@ -357,20 +357,20 @@ const OrderHistory: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <div className="p-3 bg-gradient-to-br from-red-600 to-rose-700 rounded-xl shadow-lg shadow-red-600/20">
-                            <BarChart3 className="text-white" size={22} />
+                            <BarChart3 className="text-slate-900 dark:text-white" size={22} />
                         </div>
                         <div>
-                            <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                            <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 Order History
                             </h1>
-                            <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                                 Closed trades · Live stats · Auto-refresh every 5s
                             </p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
                         {lastUpdated && (
-                            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+                            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                 <span className={`w-1.5 h-1.5 rounded-full ${
                                     isFetching ? 'bg-red-400 animate-ping' : 'bg-emerald-400 animate-pulse'
                                 }`} />
@@ -380,7 +380,7 @@ const OrderHistory: React.FC = () => {
                         <button
                             onClick={handleRefresh}
                             disabled={loading}
-                            className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
+                            className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
                         >
                             <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
                             <span className="hidden sm:inline">Refresh</span>
@@ -392,12 +392,12 @@ const OrderHistory: React.FC = () => {
                 {stats && (
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
                         {/* Total Trades */}
-                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50 hover:border-slate-600/70 transition-all group">
+                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50 hover:border-slate-600/70 transition-all group">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Trades</span>
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Trades</span>
                                 <Activity size={16} className="text-red-400" />
                             </div>
-                            <div className="text-2xl font-bold text-white">{stats.total}</div>
+                            <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</div>
                             <div className="mt-2 flex items-center gap-3 text-xs">
                                 <span className="flex items-center gap-1 text-emerald-400">
                                     <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
@@ -411,9 +411,9 @@ const OrderHistory: React.FC = () => {
                         </div>
 
                         {/* Win Rate */}
-                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50 hover:border-slate-600/70 transition-all">
+                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50 hover:border-slate-600/70 transition-all">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Win Rate</span>
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Win Rate</span>
                                 <Award size={16} className={stats.winRate >= 50 ? "text-emerald-400" : "text-amber-400"} />
                             </div>
                             <div className={`text-2xl font-bold ${
@@ -424,15 +424,15 @@ const OrderHistory: React.FC = () => {
                             }`}>
                                 {stats.winRate.toFixed(1)}%
                             </div>
-                            <div className="mt-2 text-xs text-slate-500">
+                            <div className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                 {stats.winRate >= 50 ? "✅ Profitable" : "📉 Needs work"}
                             </div>
                         </div>
 
                         {/* Total Profit */}
-                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50 hover:border-slate-600/70 transition-all">
+                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50 hover:border-slate-600/70 transition-all">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Profit</span>
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Total Profit</span>
                                 {stats.totalProfit >= 0 ? (
                                     <TrendingUp size={16} className="text-emerald-400" />
                                 ) : (
@@ -444,7 +444,7 @@ const OrderHistory: React.FC = () => {
                             }`}>
                                 {stats.totalProfit >= 0 ? "+" : ""}${stats.totalProfit.toFixed(2)}
                             </div>
-                            <div className="mt-2 text-xs text-slate-500">
+                            <div className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                 Net: <span className={stats.totalNet >= 0 ? "text-emerald-400" : "text-rose-400"}>
                                     ${stats.totalNet.toFixed(2)}
                                 </span>
@@ -452,9 +452,9 @@ const OrderHistory: React.FC = () => {
                         </div>
 
                         {/* Avg Trade */}
-                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50 hover:border-slate-600/70 transition-all">
+                        <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50 hover:border-slate-600/70 transition-all">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Avg. Trade</span>
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Avg. Trade</span>
                                 <Target size={16} className="text-rose-400" />
                             </div>
                             <div className={`text-2xl font-bold ${
@@ -471,9 +471,9 @@ const OrderHistory: React.FC = () => {
                 )}
 
                 {/* ─── DATE FILTER ────────────────────────────────── */}
-                <div className="rounded-2xl border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 p-5">
                     <div className="flex flex-wrap items-center gap-2 mb-4">
-                        <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider mr-2">
+                        <span className="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider mr-2">
                             Quick Range:
                         </span>
                         <PresetButton value="24h" label="Last 24h" />
@@ -485,7 +485,7 @@ const OrderHistory: React.FC = () => {
 
                     <div className="flex flex-wrap items-end gap-3">
                         <div>
-                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-slate-400 uppercase tracking-[0.18em] mb-1.5">
+                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em] mb-1.5">
                                 <Calendar size={12} />
                                 From
                             </label>
@@ -493,11 +493,11 @@ const OrderHistory: React.FC = () => {
                                 type="date"
                                 value={fromDate}
                                 onChange={(e) => { setFromDate(e.target.value); setPreset("custom"); }}
-                                className="bg-slate-800/80 border border-slate-600/60 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/60 transition [color-scheme:dark]"
+                                className="bg-slate-100 dark:bg-slate-800/80 border border-slate-600/60 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/60 transition [color-scheme:dark]"
                             />
                         </div>
                         <div>
-                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-slate-400 uppercase tracking-[0.18em] mb-1.5">
+                            <label className="flex items-center gap-1.5 text-[9px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em] mb-1.5">
                                 <Calendar size={12} />
                                 To
                             </label>
@@ -505,19 +505,19 @@ const OrderHistory: React.FC = () => {
                                 type="date"
                                 value={toDate}
                                 onChange={(e) => { setToDate(e.target.value); setPreset("custom"); }}
-                                className="bg-slate-800/80 border border-slate-600/60 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/60 transition [color-scheme:dark]"
+                                className="bg-slate-100 dark:bg-slate-800/80 border border-slate-600/60 rounded-lg px-3 py-2 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-red-500/50 focus:border-red-500/60 transition [color-scheme:dark]"
                             />
                         </div>
                         <button
                             onClick={handleDateFilter}
                             disabled={!fromDate || !toDate}
-                            className="bg-gradient-to-r from-red-600 to-rose-700 hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-red-600/20"
+                            className="bg-gradient-to-r from-red-600 to-rose-700 hover:from-blue-700 hover:to-blue-800 disabled:opacity-50 disabled:cursor-not-allowed text-slate-900 dark:text-white px-5 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-red-600/20"
                         >
                             Apply Filter
                         </button>
                         <button
                             onClick={() => applyPreset("48h")}
-                            className="text-slate-400 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+                            className="text-slate-600 dark:text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition"
                         >
                             Reset
                         </button>
@@ -526,23 +526,23 @@ const OrderHistory: React.FC = () => {
 
                 {/* ─── TABLE ──────────────────────────────────────── */}
                 {sortedOrders.length === 0 ? (
-                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 p-16 text-center">
-                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-800/60 mb-4">
-                            <BarChart3 size={36} className="text-slate-500" />
+                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 p-16 text-center">
+                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-800/60 mb-4">
+                            <BarChart3 size={36} className="text-slate-600 dark:text-slate-400 dark:text-slate-500" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-1">No Orders Found</h3>
-                        <p className="text-slate-400 text-sm">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">No Orders Found</h3>
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">
                             No closed trades in the selected date range.
                         </p>
-                        <p className="text-slate-500 text-xs mt-3">
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-xs mt-3">
                             Try a wider date range or check another preset.
                         </p>
                     </div>
                 ) : (
-                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
+                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-sm">
-                                <thead className="bg-slate-900/60 border-b border-slate-700/50">
+                                <thead className="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/50">
                                     <tr>
                                         <SortableHeader label="Ticket" sortKey="ticket" />
                                         <SortableHeader label="Symbol" sortKey="symbol" />
@@ -569,14 +569,14 @@ const OrderHistory: React.FC = () => {
                                                 className={`border-t transition-all duration-500 ${
                                                     isNew
                                                         ? 'border-emerald-500/40 bg-emerald-500/10 ring-1 ring-inset ring-emerald-500/30'
-                                                        : `border-slate-700/20 hover:bg-slate-800/40 ${
-                                                            idx % 2 === 0 ? "bg-slate-900/20" : ""
+                                                        : `border-slate-200 dark:border-slate-700/20 hover:bg-slate-800/40 ${
+                                                            idx % 2 === 0 ? "bg-white/20 dark:bg-slate-900/20" : ""
                                                         }`
                                                 }`}
                                             >
                                                 <td className="px-4 py-3">
                                                     <div className="flex items-center gap-2">
-                                                        <span className="font-mono text-xs text-slate-300 bg-slate-800/60 px-2 py-1 rounded">
+                                                        <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 px-2 py-1 rounded">
                                                             #{order.ticket}
                                                         </span>
                                                         {isNew && (
@@ -588,7 +588,7 @@ const OrderHistory: React.FC = () => {
                                                     </div>
                                                 </td>
                                                 <td className="px-4 py-3">
-                                                    <span className="font-bold text-white">{order.symbol}</span>
+                                                    <span className="font-bold text-slate-900 dark:text-white">{order.symbol}</span>
                                                 </td>
                                                 <td className="px-4 py-3">
                                                     <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide ${
@@ -599,13 +599,13 @@ const OrderHistory: React.FC = () => {
                                                         {isBuy ? "▲" : "▼"} {side}
                                                     </span>
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-200 font-mono text-xs">
+                                                <td className="px-4 py-3 text-slate-800 dark:text-slate-200 font-mono text-xs">
                                                     {order.volume.toFixed(2)}
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-300 font-mono text-xs">
+                                                <td className="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono text-xs">
                                                     {order.open_price.toFixed(5)}
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-300 font-mono text-xs">
+                                                <td className="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono text-xs">
                                                     {order.close_price.toFixed(5)}
                                                 </td>
                                                 <td className={`px-4 py-3 text-right font-semibold font-mono text-xs ${
@@ -619,12 +619,12 @@ const OrderHistory: React.FC = () => {
                                                     {isProfit ? "+" : ""}${order.net_profit.toFixed(2)}
                                                 </td>
                                                 <td className="px-4 py-3">
-                                                    <span className="inline-flex items-center gap-1 text-slate-400 text-xs">
+                                                    <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs">
                                                         <Clock size={11} />
                                                         {formatDuration(order.duration)}
                                                     </span>
                                                 </td>
-                                                <td className="px-4 py-3 text-slate-400 text-xs whitespace-nowrap">
+                                                <td className="px-4 py-3 text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs whitespace-nowrap">
                                                     {formatDate(order.close_time)}
                                                 </td>
                                             </tr>
@@ -635,10 +635,10 @@ const OrderHistory: React.FC = () => {
                         </div>
 
                         {/* Footer */}
-                        <div className="px-5 py-3 bg-slate-900/40 border-t border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-xs text-slate-500">
+                        <div className="px-5 py-3 bg-white/40 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                             <span className="flex items-center gap-2">
                                 <Zap size={12} className="text-red-400" />
-                                Showing <span className="text-white font-semibold">{sortedOrders.length}</span> order{sortedOrders.length !== 1 ? "s" : ""}
+                                Showing <span className="text-slate-900 dark:text-white font-semibold">{sortedOrders.length}</span> order{sortedOrders.length !== 1 ? "s" : ""}
                             </span>
                             <span className="flex items-center gap-2">
                                 <DollarSign size={12} className="text-emerald-400" />
@@ -654,7 +654,7 @@ const OrderHistory: React.FC = () => {
                 )}
 
                 {/* ─── LIVE INDICATOR ─────────────────────────────── */}
-                <div className="flex items-center justify-center gap-2 text-xs text-slate-500 py-2 flex-wrap">
+                <div className="flex items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500 py-2 flex-wrap">
                     <span className="inline-flex items-center gap-2">
                         <span className={`w-1.5 h-1.5 rounded-full ${
                             isFetching ? 'bg-red-400 animate-ping' : 'bg-emerald-400 animate-pulse'
@@ -663,7 +663,7 @@ const OrderHistory: React.FC = () => {
                     </span>
                     {newTicketIds.size > 0 && (
                         <>
-                            <span className="text-slate-600">·</span>
+                            <span className="text-slate-600 dark:text-slate-400">·</span>
                             <span className="inline-flex items-center gap-1 text-emerald-400 font-bold animate-pulse">
                                 <Sparkles size={10} />
                                 {newTicketIds.size} new trade{newTicketIds.size !== 1 ? 's' : ''}

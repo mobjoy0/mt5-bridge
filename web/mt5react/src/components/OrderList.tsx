@@ -359,10 +359,10 @@ export const OrdersList: React.FC = () => {
     if (!vpsAddress) {
         return (
             <div className="flex items-center justify-center min-h-[60vh] p-6">
-                <div className="bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8 max-w-md text-center">
+                <div className="bg-slate-100 dark:bg-slate-800/60 backdrop-blur-sm rounded-2xl border border-slate-200 dark:border-slate-700/50 p-8 max-w-md text-center">
                     <AlertCircle size={40} className="text-yellow-400 mx-auto mb-3" />
-                    <h2 className="text-xl font-bold text-white mb-2">EA Not Configured</h2>
-                    <p className="text-slate-400 text-sm">
+                    <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">EA Not Configured</h2>
+                    <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">
                         Please contact the administrator to set up your VPS and EA configuration.
                     </p>
                 </div>
@@ -375,7 +375,7 @@ export const OrdersList: React.FC = () => {
             <div className="flex items-center justify-center min-h-[60vh]">
                 <div className="text-center">
                     <div className="w-12 h-12 border-4 border-red-500/30 border-t-blue-500 rounded-full animate-spin mx-auto mb-4" />
-                    <p className="text-slate-400 text-sm">Loading positions...</p>
+                    <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">Loading positions...</p>
                 </div>
             </div>
         );
@@ -407,20 +407,20 @@ export const OrdersList: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="flex items-center gap-3">
                         <div className="p-3 bg-gradient-to-br from-emerald-600 to-teal-700 rounded-xl shadow-lg shadow-emerald-600/20">
-                            <Layers className="text-white" size={22} />
+                            <Layers className="text-slate-900 dark:text-white" size={22} />
                         </div>
                         <div>
-                            <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                            <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 Open Positions
                             </h1>
-                            <p className="text-slate-500 text-[11px] mt-0.5 font-medium">
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[11px] mt-0.5 font-medium">
                                 Live positions · Auto-refresh every 1s
                             </p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
                         {lastUpdated && (
-                            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+                            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                 <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                                 Updated {lastUpdated.toLocaleTimeString()}
                             </div>
@@ -428,7 +428,7 @@ export const OrdersList: React.FC = () => {
                         <button
                             onClick={() => fetchOrders()}
                             disabled={refreshing || closingAll}
-                            className="flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
+                            className="flex items-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-4 py-2 rounded-lg text-sm font-semibold transition disabled:opacity-50"
                         >
                             <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
                             <span className="hidden sm:inline">Refresh</span>
@@ -517,7 +517,7 @@ export const OrdersList: React.FC = () => {
                         {!closingAll && opened.length > 0 && (
                             <button
                                 onClick={() => setShowCloseAllConfirm(true)}
-                                className="flex-shrink-0 flex items-center gap-2 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-lg shadow-rose-600/30"
+                                className="flex-shrink-0 flex items-center gap-2 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-slate-900 dark:text-white px-4 py-2 rounded-lg text-xs font-bold transition shadow-lg shadow-rose-600/30"
                             >
                                 <XCircle size={14} strokeWidth={2.5} />
                                 Close All Now
@@ -528,15 +528,15 @@ export const OrdersList: React.FC = () => {
 
                 {/* Auto-close OFF banner — only shows when a trigger happened but auto-close is disabled */}
                 {!autoCloseOn && riskSession && !riskSession.is_active && riskSession.trigger_reason && (
-                    <div className="rounded-2xl border border-slate-600/50 bg-slate-800/60 backdrop-blur p-4 flex items-start gap-3">
+                    <div className="rounded-2xl border border-slate-600/50 bg-slate-100 dark:bg-slate-800/60 backdrop-blur p-4 flex items-start gap-3">
                         <div className="p-2 rounded-xl bg-slate-700/40 border border-slate-600/40 flex-shrink-0">
-                            <Info size={20} className="text-slate-300" />
+                            <Info size={20} className="text-slate-700 dark:text-slate-300" />
                         </div>
                         <div className="flex-1 min-w-0">
-                            <div className="font-bold text-sm uppercase tracking-wider text-slate-200">
+                            <div className="font-bold text-sm uppercase tracking-wider text-slate-800 dark:text-slate-200">
                                 {riskSession.trigger_reason === 'sl_hit' ? 'Stop Loss Hit' : 'Take Profit Hit'} — Auto-Close OFF
                             </div>
-                            <div className="text-xs mt-0.5 text-slate-400">
+                            <div className="text-xs mt-0.5 text-slate-600 dark:text-slate-400 dark:text-slate-400">
                                 Algo was stopped by Risk Guard. Positions are still open because auto-close is disabled. Enable it in Risk Guard on the Dashboard to auto-close next time.
                             </div>
                         </div>
@@ -545,12 +545,12 @@ export const OrdersList: React.FC = () => {
 
                 {/* SUMMARY STATS */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Open</span>
+                            <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Open</span>
                             <Activity size={16} className="text-emerald-400" />
                         </div>
-                        <div className="text-2xl font-bold text-white">{stats.total}</div>
+                        <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</div>
                         <div className="mt-2 flex items-center gap-3 text-xs">
                             <span className="flex items-center gap-1 text-emerald-400">
                                 <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full" />
@@ -562,19 +562,19 @@ export const OrdersList: React.FC = () => {
                             </span>
                         </div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Pending</span>
+                            <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Pending</span>
                             <Clock size={16} className="text-amber-400" />
                         </div>
-                        <div className="text-2xl font-bold text-white">{stats.pending}</div>
-                        <div className="mt-2 text-xs text-slate-500">
+                        <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.pending}</div>
+                        <div className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                             {stats.pending > 0 ? "Awaiting trigger" : "No pending orders"}
                         </div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Total P/L</span>
+                            <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Total P/L</span>
                             {stats.totalProfit >= 0 ? (
                                 <TrendingUp size={16} className="text-emerald-400" />
                             ) : (
@@ -584,15 +584,15 @@ export const OrdersList: React.FC = () => {
                         <div className={`text-2xl font-bold ${stats.totalProfit >= 0 ? "text-emerald-400" : "text-rose-400"}`}>
                             {stats.totalProfit >= 0 ? "+" : ""}${stats.totalProfit.toFixed(2)}
                         </div>
-                        <div className="mt-2 text-xs text-slate-500">Floating P&L</div>
+                        <div className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">Floating P&L</div>
                     </div>
-                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-700/50">
+                    <div className="bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur rounded-2xl p-4 border border-slate-200 dark:border-slate-700/50">
                         <div className="flex items-center justify-between mb-2">
-                            <span className="text-slate-400 text-xs font-semibold uppercase tracking-wider">Volume</span>
+                            <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs font-semibold uppercase tracking-wider">Volume</span>
                             <Target size={16} className="text-rose-400" />
                         </div>
-                        <div className="text-2xl font-bold text-white">{stats.totalVolume.toFixed(2)}</div>
-                        <div className="mt-2 text-xs text-slate-500">Total lots open</div>
+                        <div className="text-2xl font-bold text-slate-900 dark:text-white">{stats.totalVolume.toFixed(2)}</div>
+                        <div className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">Total lots open</div>
                     </div>
                 </div>
 
@@ -600,13 +600,13 @@ export const OrdersList: React.FC = () => {
 
                 {/* EMPTY / TABLE */}
                 {opened.length === 0 && pending.length === 0 ? (
-                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 p-16 text-center">
-                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-800/60 mb-4">
-                            <Shield size={36} className="text-slate-500" />
+                    <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 p-16 text-center">
+                        <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-100 dark:bg-slate-800/60 mb-4">
+                            <Shield size={36} className="text-slate-600 dark:text-slate-400 dark:text-slate-500" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-1">No Open Positions</h3>
-                        <p className="text-slate-400 text-sm">Your account has no active trades right now.</p>
-                        <p className="text-slate-500 text-xs mt-3 flex items-center justify-center gap-2">
+                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-1">No Open Positions</h3>
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm">Your account has no active trades right now.</p>
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-xs mt-3 flex items-center justify-center gap-2">
                             <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                             Watching for new positions...
                         </p>
@@ -614,20 +614,20 @@ export const OrdersList: React.FC = () => {
                 ) : (
                     <>
                         {opened.length > 0 && (
-                            <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
-                                <div className="px-5 py-3 border-b border-slate-700/40 flex items-center justify-between">
+                            <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
+                                <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
-                                        <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Active Positions</h2>
-                                        <span className="text-xs text-slate-500">({opened.length})</span>
+                                        <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em]">Active Positions</h2>
+                                        <span className="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">({opened.length})</span>
                                     </div>
                                     <button
                                         onClick={() => setShowCloseAllConfirm(true)}
                                         disabled={closingAll || closing !== null}
                                         className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold transition-all ${
                                             closingAll || closing !== null
-                                                ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                                                : 'bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white shadow-lg shadow-rose-600/30 hover:scale-105 active:scale-95'
+                                                ? 'bg-slate-700 text-slate-600 dark:text-slate-400 dark:text-slate-400 cursor-not-allowed'
+                                                : 'bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-slate-900 dark:text-white shadow-lg shadow-rose-600/30 hover:scale-105 active:scale-95'
                                         }`}
                                     >
                                         {closingAll ? (
@@ -646,16 +646,16 @@ export const OrdersList: React.FC = () => {
 
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-slate-900/60 border-b border-slate-700/50">
+                                        <thead className="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/50">
                                             <tr>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ticket</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Symbol</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Side</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Volume</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Open</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Current</th>
-                                                <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-400 uppercase tracking-wider">P/L</th>
-                                                <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-400 uppercase tracking-wider">Action</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Ticket</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Symbol</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Side</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Volume</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Open</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Current</th>
+                                                <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">P/L</th>
+                                                <th className="px-4 py-3.5 text-right text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Action</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -668,15 +668,15 @@ export const OrdersList: React.FC = () => {
                                                 return (
                                                     <tr
                                                         key={order.ticket}
-                                                        className={`border-t border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
-                                                            idx % 2 === 0 ? "bg-slate-900/20" : ""
+                                                        className={`border-t border-slate-200 dark:border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
+                                                            idx % 2 === 0 ? "bg-white/20 dark:bg-slate-900/20" : ""
                                                         } ${isClosing ? "opacity-50" : ""}`}
                                                     >
                                                         <td className="px-4 py-3">
-                                                            <span className="font-mono text-xs text-slate-300 bg-slate-800/60 px-2 py-1 rounded">#{order.ticket}</span>
+                                                            <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 px-2 py-1 rounded">#{order.ticket}</span>
                                                         </td>
                                                         <td className="px-4 py-3">
-                                                            <span className="font-bold text-white">{order.symbol}</span>
+                                                            <span className="font-bold text-slate-900 dark:text-white">{order.symbol}</span>
                                                         </td>
                                                         <td className="px-4 py-3">
                                                             <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide ${
@@ -687,9 +687,9 @@ export const OrdersList: React.FC = () => {
                                                                 {isBuy ? "▲" : "▼"} {orderType}
                                                             </span>
                                                         </td>
-                                                        <td className="px-4 py-3 text-slate-200 font-mono text-xs">{order.volume.toFixed(2)}</td>
-                                                        <td className="px-4 py-3 text-slate-300 font-mono text-xs">{order.price_open.toFixed(5)}</td>
-                                                        <td className="px-4 py-3 text-slate-300 font-mono text-xs">{order.price_current.toFixed(5)}</td>
+                                                        <td className="px-4 py-3 text-slate-800 dark:text-slate-200 font-mono text-xs">{order.volume.toFixed(2)}</td>
+                                                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono text-xs">{order.price_open.toFixed(5)}</td>
+                                                        <td className="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono text-xs">{order.price_current.toFixed(5)}</td>
                                                         <td className={`px-4 py-3 text-right font-bold font-mono text-xs ${
                                                             isProfit ? "text-emerald-400" : "text-rose-400"
                                                         }`}>
@@ -701,8 +701,8 @@ export const OrdersList: React.FC = () => {
                                                                 disabled={isClosing || isDisabled}
                                                                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                                                                     isClosing || isDisabled
-                                                                        ? "bg-slate-700 text-slate-400 cursor-not-allowed"
-                                                                        : "bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white shadow-lg shadow-rose-600/20 hover:scale-105 active:scale-95"
+                                                                        ? "bg-slate-700 text-slate-600 dark:text-slate-400 dark:text-slate-400 cursor-not-allowed"
+                                                                        : "bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-slate-900 dark:text-white shadow-lg shadow-rose-600/20 hover:scale-105 active:scale-95"
                                                                 }`}
                                                             >
                                                                 {isClosing ? (
@@ -725,10 +725,10 @@ export const OrdersList: React.FC = () => {
                                     </table>
                                 </div>
 
-                                <div className="px-5 py-3 bg-slate-900/40 border-t border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-xs text-slate-500">
+                                <div className="px-5 py-3 bg-white/40 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-700/40 flex flex-col sm:flex-row sm:justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                     <span className="flex items-center gap-2">
                                         <Zap size={12} className="text-emerald-400" />
-                                        <span className="text-white font-semibold">{opened.length}</span> position{opened.length !== 1 ? "s" : ""} open
+                                        <span className="text-slate-900 dark:text-white font-semibold">{opened.length}</span> position{opened.length !== 1 ? "s" : ""} open
                                     </span>
                                     <span className="flex items-center gap-2">
                                         <DollarSign size={12} className={stats.totalProfit >= 0 ? "text-emerald-400" : "text-rose-400"} />
@@ -744,55 +744,55 @@ export const OrdersList: React.FC = () => {
                         )}
 
                         {pending.length > 0 && (
-                            <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-700/50 overflow-hidden">
-                                <div className="px-5 py-3 border-b border-slate-700/40 flex items-center justify-between">
+                            <div className="bg-gradient-to-br from-slate-800/40 to-slate-900/40 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-700/50 overflow-hidden">
+                                <div className="px-5 py-3 border-b border-slate-200 dark:border-slate-700/40 flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <Clock size={14} className="text-amber-400" />
-                                        <h2 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em]">Pending Orders</h2>
-                                        <span className="text-xs text-slate-500">({pending.length})</span>
+                                        <h2 className="text-[10px] font-extrabold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em]">Pending Orders</h2>
+                                        <span className="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">({pending.length})</span>
                                     </div>
                                 </div>
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-sm">
-                                        <thead className="bg-slate-900/60 border-b border-slate-700/50">
+                                        <thead className="bg-white/60 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700/50">
                                             <tr>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ticket</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Symbol</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Type</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Volume</th>
-                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 uppercase tracking-wider">Price</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Ticket</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Symbol</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Type</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Volume</th>
+                                                <th className="px-4 py-3.5 text-left text-[11px] font-bold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-wider">Price</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             {pending.map((order, idx) => (
                                                 <tr
                                                     key={order.ticket}
-                                                    className={`border-t border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
-                                                        idx % 2 === 0 ? "bg-slate-900/20" : ""
+                                                    className={`border-t border-slate-200 dark:border-slate-700/20 hover:bg-slate-800/40 transition-colors ${
+                                                        idx % 2 === 0 ? "bg-white/20 dark:bg-slate-900/20" : ""
                                                     }`}
                                                 >
                                                     <td className="px-4 py-3">
-                                                        <span className="font-mono text-xs text-slate-300 bg-slate-800/60 px-2 py-1 rounded">#{order.ticket}</span>
+                                                        <span className="font-mono text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 px-2 py-1 rounded">#{order.ticket}</span>
                                                     </td>
                                                     <td className="px-4 py-3">
-                                                        <span className="font-bold text-white">{order.symbol}</span>
+                                                        <span className="font-bold text-slate-900 dark:text-white">{order.symbol}</span>
                                                     </td>
                                                     <td className="px-4 py-3">
                                                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                                                             <Clock size={10} /> {order.type || "PENDING"}
                                                         </span>
                                                     </td>
-                                                    <td className="px-4 py-3 text-slate-200 font-mono text-xs">{order.volume?.toFixed(2)}</td>
-                                                    <td className="px-4 py-3 text-slate-300 font-mono text-xs">{order.price_open?.toFixed(5)}</td>
+                                                    <td className="px-4 py-3 text-slate-800 dark:text-slate-200 font-mono text-xs">{order.volume?.toFixed(2)}</td>
+                                                    <td className="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono text-xs">{order.price_open?.toFixed(5)}</td>
                                                 </tr>
                                             ))}
                                         </tbody>
                                     </table>
                                 </div>
-                                <div className="px-5 py-3 bg-slate-900/40 border-t border-slate-700/40 text-xs text-slate-500">
+                                <div className="px-5 py-3 bg-white/40 dark:bg-slate-900/40 border-t border-slate-200 dark:border-slate-700/40 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                     <span className="flex items-center gap-2">
                                         <Clock size={12} className="text-amber-400" />
-                                        <span className="text-white font-semibold">{pending.length}</span> order{pending.length !== 1 ? "s" : ""} waiting to trigger
+                                        <span className="text-slate-900 dark:text-white font-semibold">{pending.length}</span> order{pending.length !== 1 ? "s" : ""} waiting to trigger
                                     </span>
                                 </div>
                             </div>
@@ -800,14 +800,14 @@ export const OrdersList: React.FC = () => {
                     </>
                 )}
 
-                <div className="flex items-center justify-center gap-2 text-xs text-slate-500 py-2 flex-wrap">
+                <div className="flex items-center justify-center gap-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500 py-2 flex-wrap">
                     <span className="inline-flex items-center gap-2">
                         <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse" />
                         Live · updates every 1 second
                     </span>
-                    <span className="text-slate-600">·</span>
+                    <span className="text-slate-600 dark:text-slate-400">·</span>
                     <span className={`inline-flex items-center gap-2 ${autoCloseOn ? '' : 'opacity-50'}`}>
-                        <Shield size={10} className={autoCloseOn ? "text-rose-400" : "text-slate-500"} />
+                        <Shield size={10} className={autoCloseOn ? "text-rose-400" : "text-slate-600 dark:text-slate-400 dark:text-slate-500"} />
                         Auto-close {autoCloseOn ? 'enabled' : 'disabled'}
                     </span>
                 </div>
@@ -818,25 +818,25 @@ export const OrdersList: React.FC = () => {
                     <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-rose-500/40 shadow-2xl max-w-md w-full p-6 relative">
                         <div className="flex justify-center mb-4">
                             <div className="p-4 bg-gradient-to-br from-rose-500 to-red-600 rounded-2xl shadow-lg shadow-rose-600/30">
-                                <XCircle className="text-white" size={32} />
+                                <XCircle className="text-slate-900 dark:text-white" size={32} />
                             </div>
                         </div>
-                        <h2 className="text-2xl font-bold text-white text-center mb-2">Close All Positions?</h2>
-                        <p className="text-slate-400 text-sm text-center mb-6">
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white text-center mb-2">Close All Positions?</h2>
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm text-center mb-6">
                             This will immediately close{' '}
-                            <span className="text-white font-bold">{opened.length}</span>{' '}
+                            <span className="text-slate-900 dark:text-white font-bold">{opened.length}</span>{' '}
                             open position{opened.length !== 1 ? 's' : ''} at market price.
                         </p>
                         <div className="bg-slate-700/30 rounded-xl p-4 mb-6 space-y-2">
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-slate-400 flex items-center gap-2">
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 flex items-center gap-2">
                                     <Activity size={14} className="text-emerald-400" />
                                     Positions to close
                                 </span>
-                                <span className="text-white font-bold">{opened.length}</span>
+                                <span className="text-slate-900 dark:text-white font-bold">{opened.length}</span>
                             </div>
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-slate-400 flex items-center gap-2">
+                                <span className="text-slate-600 dark:text-slate-400 dark:text-slate-400 flex items-center gap-2">
                                     <DollarSign size={14} className={stats.totalProfit >= 0 ? "text-emerald-400" : "text-rose-400"} />
                                     Floating P/L
                                 </span>
@@ -855,7 +855,7 @@ export const OrdersList: React.FC = () => {
                             <button
                                 onClick={handleCloseAll}
                                 disabled={closingAll}
-                                className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-white font-bold py-3 px-4 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
+                                className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 to-red-700 hover:from-rose-500 hover:to-red-600 text-slate-900 dark:text-white font-bold py-3 px-4 rounded-xl transition-all transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                                 {closingAll ? (
                                     <>
@@ -872,7 +872,7 @@ export const OrdersList: React.FC = () => {
                             <button
                                 onClick={() => setShowCloseAllConfirm(false)}
                                 disabled={closingAll}
-                                className="flex-1 bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-3 px-4 rounded-xl transition disabled:opacity-50"
+                                className="flex-1 bg-slate-700/60 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold py-3 px-4 rounded-xl transition disabled:opacity-50"
                             >
                                 Cancel
                             </button>

@@ -557,7 +557,7 @@ export const Dashboard: React.FC = () => {
         return (
             <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-4 md:p-6 flex items-center justify-center">
                 <div className="w-full max-w-lg">
-                    <div className="relative bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden">
+                    <div className="relative bg-gradient-to-br from-slate-800/80 to-slate-900/80 backdrop-blur-xl rounded-3xl border border-slate-200 dark:border-slate-700/50 shadow-2xl overflow-hidden">
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent" />
                         <div className="absolute -top-20 -right-20 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
                         <div className="relative p-6 sm:p-8">
@@ -565,12 +565,12 @@ export const Dashboard: React.FC = () => {
                                 <div className="relative">
                                     <div className="absolute inset-0 bg-red-500/40 blur-xl rounded-full" />
                                     <div className="relative inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-red-500 to-rose-600 shadow-2xl shadow-red-600/40 ring-1 ring-red-300/40">
-                                        <AlertCircle size={36} className="text-white" />
+                                        <AlertCircle size={36} className="text-slate-900 dark:text-white" />
                                     </div>
                                 </div>
                             </div>
-                            <h2 className="text-2xl font-extrabold text-white text-center mb-2">EA Not Configured</h2>
-                            <p className="text-slate-400 text-sm text-center mb-6 max-w-md mx-auto">
+                            <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white text-center mb-2">EA Not Configured</h2>
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm text-center mb-6 max-w-md mx-auto">
                                 Your account is registered but your trading setup hasn't been activated yet. Complete the steps below to unlock full access.
                             </p>
 
@@ -586,17 +586,17 @@ export const Dashboard: React.FC = () => {
                                             <span className="text-4xl font-black bg-gradient-to-r from-red-200 via-rose-300 to-orange-300 bg-clip-text text-transparent">
                                                 {BOT_PRICE}
                                             </span>
-                                            <span className="text-xs text-slate-400 line-through">$400</span>
+                                            <span className="text-xs text-slate-600 dark:text-slate-400 dark:text-slate-400 line-through">$400</span>
                                         </div>
-                                        <p className="text-[11px] text-slate-400 mt-1">One-time payment · No monthly fees · Trade forever</p>
+                                        <p className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400 mt-1">One-time payment · No monthly fees · Trade forever</p>
                                     </div>
                                     <div className="flex-shrink-0 p-3 bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl shadow-lg shadow-red-600/30 ring-1 ring-red-300/40">
-                                        <DollarSign size={26} className="text-white" />
+                                        <DollarSign size={26} className="text-slate-900 dark:text-white" />
                                     </div>
                                 </div>
                                 <div className="relative mt-4 pt-4 border-t border-red-500/20 grid grid-cols-2 gap-2">
                                     {['PipTrader Scalper Algo', 'NOVA Swing Algo', 'SMC Swing Trader', 'Punex Asian Session'].map((item, i) => (
-                                        <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-300">
+                                        <div key={i} className="flex items-center gap-1.5 text-[11px] text-slate-700 dark:text-slate-300">
                                             <CheckCircle2 size={11} className="text-emerald-400 flex-shrink-0" />
                                             <span className="truncate">{item}</span>
                                         </div>
@@ -610,21 +610,21 @@ export const Dashboard: React.FC = () => {
                                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                                     <div className="relative flex items-center gap-3">
                                         <div className="p-2 bg-white/20 rounded-xl backdrop-blur-sm border border-white/20">
-                                            <MessageCircle size={18} className="text-white" />
+                                            <MessageCircle size={18} className="text-slate-900 dark:text-white" />
                                         </div>
                                         <div>
-                                            <div className="text-white font-bold text-sm flex items-center gap-2">
+                                            <div className="text-slate-900 dark:text-white font-bold text-sm flex items-center gap-2">
                                                 Get Lifetime Access
-                                                <span className="text-[10px] bg-white/25 text-white px-2 py-0.5 rounded-full border border-white/30 font-extrabold">{BOT_PRICE}</span>
+                                                <span className="text-[10px] bg-white/25 text-slate-900 dark:text-white px-2 py-0.5 rounded-full border border-white/30 font-extrabold">{BOT_PRICE}</span>
                                             </div>
                                             <div className="text-emerald-100 text-[11px]">Choose your plan · instant activation</div>
                                         </div>
                                     </div>
-                                    <ArrowRight size={16} className="relative text-white group-hover:translate-x-1 transition-transform flex-shrink-0" />
+                                    <ArrowRight size={16} className="relative text-slate-900 dark:text-white group-hover:translate-x-1 transition-transform flex-shrink-0" />
                                 </a>
 
                                 <button onClick={() => refreshUserInfo(true)} disabled={refreshingUser}
-                                    className="w-full flex items-center justify-center gap-2 bg-slate-800/80 hover:bg-slate-700 border border-slate-700/60 text-slate-300 hover:text-white py-3 px-4 rounded-xl text-sm font-semibold transition disabled:opacity-50">
+                                    className="w-full flex items-center justify-center gap-2 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-700 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white py-3 px-4 rounded-xl text-sm font-semibold transition disabled:opacity-50">
                                     <RefreshCw size={14} className={refreshingUser ? 'animate-spin' : ''} />
                                     {refreshingUser ? 'Refreshing...' : 'Already paid? Refresh access'}
                                 </button>
@@ -638,7 +638,7 @@ export const Dashboard: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-500">
+                    <div className="mt-4 flex items-center justify-center gap-2 text-[10px] text-slate-600 dark:text-slate-400 dark:text-slate-500">
                         <Shield size={10} className="text-emerald-400" />
                         <span>Secure payment · Lifetime access · 24/7 support</span>
                     </div>
@@ -692,7 +692,7 @@ export const Dashboard: React.FC = () => {
                 {/* ═══════════════════════════════════════════════════════ */}
                 {/*  LIVE STATUS RIBBON                                    */}
                 {/* ═══════════════════════════════════════════════════════ */}
-                <div className="relative rounded-2xl border border-slate-700/50 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-950/85 backdrop-blur-xl overflow-hidden shadow-lg shadow-black/20">
+                <div className="relative rounded-2xl border border-slate-200 dark:border-slate-700/50 bg-gradient-to-r from-slate-900/85 via-slate-900/70 to-slate-950/85 backdrop-blur-xl overflow-hidden shadow-lg shadow-black/20">
                     <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/5 via-transparent to-cyan-500/5 pointer-events-none" />
                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent" />
                     <div className="relative px-4 py-3 flex items-center justify-between gap-3 overflow-x-auto scrollbar-hide">
@@ -704,24 +704,24 @@ export const Dashboard: React.FC = () => {
                             <span className={`text-[10px] font-extrabold uppercase tracking-[0.2em] ${eaConnected ? 'text-emerald-300' : 'text-rose-300'}`}>
                                 {eaConnected ? 'Live' : 'Offline'}
                             </span>
-                            <span className="text-[11px] text-slate-500 font-medium hidden sm:inline">
+                            <span className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-500 font-medium hidden sm:inline">
                                 · {eaConnected ? 'EA Connected' : 'Check VPS / EA'}
                             </span>
                         </div>
                         {account && (
                             <div className="flex items-center gap-3 sm:gap-5 shrink-0">
                                 <div className="text-right">
-                                    <div className="text-[8px] text-slate-500 uppercase font-extrabold tracking-widest">Balance</div>
-                                    <div className="text-[13px] font-bold text-white leading-tight">${account.balance.toFixed(2)}</div>
+                                    <div className="text-[8px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase font-extrabold tracking-widest">Balance</div>
+                                    <div className="text-[13px] font-bold text-slate-900 dark:text-white leading-tight">${account.balance.toFixed(2)}</div>
                                 </div>
-                                <div className="w-px h-6 bg-slate-800" />
+                                <div className="w-px h-6 bg-slate-100 dark:bg-slate-800" />
                                 <div className="text-right">
-                                    <div className="text-[8px] text-slate-500 uppercase font-extrabold tracking-widest">Equity</div>
-                                    <div className="text-[13px] font-bold text-white leading-tight">${account.equity.toFixed(2)}</div>
+                                    <div className="text-[8px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase font-extrabold tracking-widest">Equity</div>
+                                    <div className="text-[13px] font-bold text-slate-900 dark:text-white leading-tight">${account.equity.toFixed(2)}</div>
                                 </div>
-                                <div className="w-px h-6 bg-slate-800" />
+                                <div className="w-px h-6 bg-slate-100 dark:bg-slate-800" />
                                 <div className="text-right">
-                                    <div className="text-[8px] text-slate-500 uppercase font-extrabold tracking-widest">Floating</div>
+                                    <div className="text-[8px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase font-extrabold tracking-widest">Floating</div>
                                     <div className={`text-[13px] font-bold leading-tight ${(account.equity - account.balance) >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
                                         {(account.equity - account.balance) >= 0 ? '+' : ''}${(account.equity - account.balance).toFixed(2)}
                                     </div>
@@ -744,7 +744,7 @@ export const Dashboard: React.FC = () => {
                         {/* Logo — clean card */}
                         <div className="relative w-24 h-24 flex items-center justify-center mb-5">
                             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-slate-800/60 to-slate-900/60 blur-xl" />
-                            <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/60 shadow-2xl shadow-black/60 flex items-center justify-center backdrop-blur-md">
+                            <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-200 dark:border-slate-700/60 shadow-2xl shadow-black/60 flex items-center justify-center backdrop-blur-md">
                                 <img src={LOGO_URL} alt="PipTrader AI" className="w-16 h-16 object-contain" />
                             </div>
                         </div>
@@ -753,7 +753,7 @@ export const Dashboard: React.FC = () => {
                         <h2 className="welcome-title text-2xl md:text-3xl font-extrabold bg-gradient-to-r from-white via-slate-200 to-slate-300 bg-clip-text text-transparent tracking-tight text-center">
                             Welcome Back
                         </h2>
-                        <p className="mt-2 text-xs text-slate-500 font-medium tracking-wide uppercase">
+                        <p className="mt-2 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500 font-medium tracking-wide uppercase">
                             Your algos are ready · Let&apos;s trade
                         </p>
                     </div>
@@ -793,21 +793,21 @@ export const Dashboard: React.FC = () => {
 
                 <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/60 shadow-lg shadow-black/30">
+                        <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-200 dark:border-slate-700/60 shadow-lg shadow-black/30">
                             <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/10 pointer-events-none" />
                             <BarChart3 className="relative text-cyan-300" size={20} strokeWidth={2.2} />
                         </div>
                         <div>
-                            <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                            <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                                 Trading Dashboard
                             </h1>
-                            <p className="text-slate-500 text-[11px] mt-0.5 font-medium">Live account · EA control · Risk management</p>
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[11px] mt-0.5 font-medium">Live account · EA control · Risk management</p>
                         </div>
                     </div>
 
                     <div className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border backdrop-blur-md transition-all ${
                         eaConnected === null
-                            ? 'bg-slate-800/60 border-slate-700/50'
+                            ? 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/50'
                             : eaConnected
                                 ? 'bg-emerald-500/10 border-emerald-500/40 shadow-lg shadow-emerald-500/10'
                                 : 'bg-rose-500/10 border-rose-500/40 shadow-lg shadow-rose-500/10'
@@ -815,7 +815,7 @@ export const Dashboard: React.FC = () => {
                         {eaConnected === null ? (
                             <>
                                 <div className="w-3.5 h-3.5 border-2 border-slate-500/40 border-t-slate-300 rounded-full animate-spin" />
-                                <span className="text-slate-300 text-[11px] font-semibold">Connecting...</span>
+                                <span className="text-slate-700 dark:text-slate-300 text-[11px] font-semibold">Connecting...</span>
                             </>
                         ) : eaConnected ? (
                             <>
@@ -825,7 +825,7 @@ export const Dashboard: React.FC = () => {
                                 </span>
                                 <div className="flex flex-col leading-tight">
                                     <span className="text-emerald-300 text-[10px] font-bold uppercase tracking-widest">Live</span>
-                                    <span className="text-slate-500 text-[9px] font-mono">{vpsAddress?.replace('http://', '') || 'EA active'}</span>
+                                    <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[9px] font-mono">{vpsAddress?.replace('http://', '') || 'EA active'}</span>
                                 </div>
                             </>
                         ) : (
@@ -833,7 +833,7 @@ export const Dashboard: React.FC = () => {
                                 <WifiOff size={14} className="text-rose-400" />
                                 <div className="flex flex-col leading-tight">
                                     <span className="text-rose-300 text-[10px] font-bold uppercase tracking-widest">Offline</span>
-                                    <span className="text-slate-500 text-[9px]">Check VPS</span>
+                                    <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[9px]">Check VPS</span>
                                 </div>
                             </>
                         )}
@@ -842,21 +842,21 @@ export const Dashboard: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                     {accessKey && (
-                        <div className="group relative bg-slate-900/60 backdrop-blur rounded-xl p-3 border border-slate-800 hover:border-amber-500/30 transition-all overflow-hidden">
+                        <div className="group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur rounded-xl p-3 border border-slate-200 dark:border-slate-800 hover:border-amber-500/30 transition-all overflow-hidden">
                             <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                             <div className="relative flex items-center gap-2.5">
                                 <div className="p-1.5 rounded-md bg-amber-500/15 border border-amber-500/30 flex-shrink-0">
                                     <Key size={12} className="text-amber-300" />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">Access Key</div>
-                                    <code className="text-slate-200 font-mono text-[11px] truncate block mt-0.5">{accessKey}</code>
+                                    <div className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase tracking-widest font-bold">Access Key</div>
+                                    <code className="text-slate-800 dark:text-slate-200 font-mono text-[11px] truncate block mt-0.5">{accessKey}</code>
                                 </div>
                             </div>
                         </div>
                     )}
-                    <div className={`group relative bg-slate-900/60 backdrop-blur rounded-xl p-3 border transition-all overflow-hidden ${
-                        vpsAddress ? 'border-slate-800 hover:border-emerald-500/30' : 'border-rose-500/40'
+                    <div className={`group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur rounded-xl p-3 border transition-all overflow-hidden ${
+                        vpsAddress ? 'border-slate-200 dark:border-slate-800 hover:border-emerald-500/30' : 'border-rose-500/40'
                     }`}>
                         <div className={`absolute inset-0 bg-gradient-to-br ${vpsAddress ? 'from-emerald-500/5' : 'from-rose-500/5'} to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none`} />
                         <div className="relative flex items-center gap-2.5">
@@ -868,13 +868,13 @@ export const Dashboard: React.FC = () => {
                                 <Server size={12} className={vpsAddress ? 'text-emerald-300' : 'text-rose-300'} />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <div className="text-[9px] text-slate-500 uppercase tracking-widest font-bold">VPS Address</div>
+                                <div className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase tracking-widest font-bold">VPS Address</div>
                                 <div className="flex items-center gap-1.5 mt-0.5">
-                                    <code className={`font-mono text-[11px] truncate ${vpsAddress ? 'text-slate-200' : 'text-rose-400'}`}>
+                                    <code className={`font-mono text-[11px] truncate ${vpsAddress ? 'text-slate-800 dark:text-slate-200' : 'text-rose-400'}`}>
                                         {vpsAddress || 'Pending assignment...'}
                                     </code>
                                     <button onClick={() => refreshUserInfo(true)} disabled={refreshingUser}
-                                        className="text-slate-500 hover:text-emerald-400 transition disabled:opacity-50 flex-shrink-0"
+                                        className="text-slate-600 dark:text-slate-400 dark:text-slate-500 hover:text-emerald-400 transition disabled:opacity-50 flex-shrink-0"
                                         title="Refresh VPS info">
                                         <RefreshCw size={10} className={refreshingUser ? 'animate-spin' : ''} />
                                     </button>
@@ -888,7 +888,7 @@ export const Dashboard: React.FC = () => {
                     <div className="flex justify-center py-12">
                         <div className="text-center">
                             <div className="w-10 h-12 border-4 border-red-500/30 border-t-red-500 rounded-full animate-spin mx-auto mb-3" />
-                            <p className="text-slate-400 text-xs">Loading account data...</p>
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-xs">Loading account data...</p>
                         </div>
                     </div>
                 ) : error ? (
@@ -909,7 +909,7 @@ export const Dashboard: React.FC = () => {
                 <div className={`relative rounded-2xl border overflow-hidden transition-all ${
                     riskSession?.is_active
                         ? 'border-emerald-500/40 bg-gradient-to-br from-emerald-950/20 via-slate-900/90 to-slate-950 shadow-xl shadow-emerald-500/10'
-                        : 'border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30'
+                        : 'border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30'
                 }`}>
                     {riskSession?.is_active && (
                         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent" />
@@ -924,7 +924,7 @@ export const Dashboard: React.FC = () => {
                                 <Shield size={16} className={riskSession?.is_active ? 'text-emerald-300' : 'text-amber-300'} strokeWidth={2.2} />
                             </div>
                             <div>
-                                <h2 className="text-[11px] font-extrabold text-white uppercase tracking-[0.18em] flex items-center gap-2">
+                                <h2 className="text-[11px] font-extrabold text-slate-900 dark:text-white uppercase tracking-[0.18em] flex items-center gap-2">
                                     Risk Guard
                                     {riskSession?.is_active && (
                                         <span className="flex items-center gap-1 text-[9px] bg-emerald-500/15 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/40 normal-case tracking-normal font-bold">
@@ -933,12 +933,12 @@ export const Dashboard: React.FC = () => {
                                         </span>
                                     )}
                                     {!riskSession?.is_active && (
-                                        <span className="text-[9px] bg-slate-800/60 text-slate-400 px-2 py-0.5 rounded-full border border-slate-700/60 normal-case tracking-normal font-bold">
+                                        <span className="text-[9px] bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 dark:text-slate-400 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700/60 normal-case tracking-normal font-bold">
                                             STANDBY
                                         </span>
                                     )}
                                 </h2>
-                                <p className="text-slate-500 text-[10px] mt-0.5 font-medium">Auto-stops all algos when SL or TP is hit</p>
+                                <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[10px] mt-0.5 font-medium">Auto-stops all algos when SL or TP is hit</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2">
@@ -974,62 +974,62 @@ export const Dashboard: React.FC = () => {
 
                     <div className="p-5">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div className="relative rounded-xl border border-rose-500/30 bg-slate-900/60 p-3">
+                            <div className="relative rounded-xl border border-rose-500/30 bg-white/60 dark:bg-slate-900/60 p-3">
                                 <label className="flex items-center gap-1.5 text-[9px] text-rose-300 uppercase tracking-[0.18em] font-extrabold mb-1.5">
                                     <TrendingDown size={10} strokeWidth={2.5} />Stop Loss
                                 </label>
                                 <div className="flex items-baseline gap-1">
-                                    <span className="text-slate-500 font-mono text-sm">$</span>
+                                    <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 font-mono text-sm">$</span>
                                     <input type="number" step="0.01" min="0"
                                         value={riskSession?.is_active ? (riskSession.sl_amount ?? '') : slInput}
                                         onChange={(e) => setSlInput(e.target.value)}
                                         placeholder="100"
                                         disabled={riskSession?.is_active}
-                                        className="flex-1 bg-transparent text-white text-lg font-mono font-bold focus:outline-none placeholder:text-slate-600 tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
+                                        className="flex-1 bg-transparent text-slate-900 dark:text-white text-lg font-mono font-bold focus:outline-none placeholder:text-slate-600 tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
                                     />
                                 </div>
-                                <p className="text-[9px] text-slate-500 mt-1.5 font-medium">Stop algos if equity drops by this amount</p>
+                                <p className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-500 mt-1.5 font-medium">Stop algos if equity drops by this amount</p>
                             </div>
-                            <div className="relative rounded-xl border border-emerald-500/30 bg-slate-900/60 p-3">
+                            <div className="relative rounded-xl border border-emerald-500/30 bg-white/60 dark:bg-slate-900/60 p-3">
                                 <label className="flex items-center gap-1.5 text-[9px] text-emerald-300 uppercase tracking-[0.18em] font-extrabold mb-1.5">
                                     <TrendingUp size={10} strokeWidth={2.5} />Take Profit
                                 </label>
                                 <div className="flex items-baseline gap-1">
-                                    <span className="text-slate-500 font-mono text-sm">$</span>
+                                    <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 font-mono text-sm">$</span>
                                     <input type="number" step="0.01" min="0"
                                         value={riskSession?.is_active ? (riskSession.tp_amount ?? '') : tpInput}
                                         onChange={(e) => setTpInput(e.target.value)}
                                         placeholder="200"
                                         disabled={riskSession?.is_active}
-                                        className="flex-1 bg-transparent text-white text-lg font-mono font-bold focus:outline-none placeholder:text-slate-600 tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
+                                        className="flex-1 bg-transparent text-slate-900 dark:text-white text-lg font-mono font-bold focus:outline-none placeholder:text-slate-600 tabular-nums disabled:opacity-60 disabled:cursor-not-allowed"
                                     />
                                 </div>
-                                <p className="text-[9px] text-slate-500 mt-1.5 font-medium">Stop algos if equity rises by this amount</p>
+                                <p className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-500 mt-1.5 font-medium">Stop algos if equity rises by this amount</p>
                             </div>
                         </div>
 
                         <div className={`mt-5 rounded-xl border p-4 transition-all ${
                             autoCloseEnabled
                                 ? 'bg-gradient-to-br from-rose-900/20 to-slate-900/40 border-rose-500/40 shadow-lg shadow-rose-500/10'
-                                : 'bg-slate-900/40 border-slate-700/40'
+                                : 'bg-white/40 dark:bg-slate-900/40 border-slate-200 dark:border-slate-700/40'
                         }`}>
                             <div className="flex items-center justify-between gap-3">
                                 <div className="flex items-start gap-3 flex-1 min-w-0">
                                     <div className={`p-1.5 rounded-lg flex-shrink-0 border ${
-                                        autoCloseEnabled ? 'bg-rose-500/20 border-rose-500/40' : 'bg-slate-800/60 border-slate-700/40'
+                                        autoCloseEnabled ? 'bg-rose-500/20 border-rose-500/40' : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/40'
                                     }`}>
-                                        <Sparkles size={14} className={autoCloseEnabled ? "text-rose-300" : "text-slate-500"} />
+                                        <Sparkles size={14} className={autoCloseEnabled ? "text-rose-300" : "text-slate-600 dark:text-slate-400 dark:text-slate-500"} />
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-2 flex-wrap">
-                                            <span className="text-xs font-bold text-white uppercase tracking-wider">Auto-Close Positions</span>
+                                            <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">Auto-Close Positions</span>
                                             <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded-full border uppercase tracking-wider ${
-                                                autoCloseEnabled ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-slate-800/60 text-slate-400 border-slate-700/40'
+                                                autoCloseEnabled ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : 'bg-slate-100 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 dark:text-slate-400 border-slate-200 dark:border-slate-700/40'
                                             }`}>
                                                 {autoCloseEnabled ? '● Enabled' : '○ Disabled'}
                                             </span>
                                         </div>
-                                        <p className="text-[10px] text-slate-500 mt-1 leading-relaxed">
+                                        <p className="text-[10px] text-slate-600 dark:text-slate-400 dark:text-slate-500 mt-1 leading-relaxed">
                                             When ON, all open positions close automatically if Stop Loss or Take Profit hits, or any algo stops.
                                         </p>
                                     </div>
@@ -1050,36 +1050,36 @@ export const Dashboard: React.FC = () => {
 
                         {riskSession?.is_active && riskCurrent && (
                             <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-2.5">
-                                <div className="relative rounded-lg border border-slate-800 bg-slate-900/60 p-3 overflow-hidden">
-                                    <div className="text-[8px] text-slate-500 uppercase tracking-[0.18em] font-extrabold mb-1">Start Balance</div>
-                                    <div className="font-mono text-sm text-slate-200 font-bold tabular-nums">
-                                        <span className="text-slate-500 text-xs">$</span>{riskSession.starting_balance.toFixed(2)}
+                                <div className="relative rounded-lg border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 p-3 overflow-hidden">
+                                    <div className="text-[8px] text-slate-600 dark:text-slate-400 dark:text-slate-500 uppercase tracking-[0.18em] font-extrabold mb-1">Start Balance</div>
+                                    <div className="font-mono text-sm text-slate-800 dark:text-slate-200 font-bold tabular-nums">
+                                        <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-xs">$</span>{riskSession.starting_balance.toFixed(2)}
                                     </div>
                                 </div>
-                                <div className="relative rounded-lg border border-violet-500/30 bg-slate-900/60 p-3 overflow-hidden">
+                                <div className="relative rounded-lg border border-violet-500/30 bg-white/60 dark:bg-slate-900/60 p-3 overflow-hidden">
                                     <div className="text-[8px] text-violet-300 uppercase tracking-[0.18em] font-extrabold mb-1">Live Equity</div>
-                                    <div className="font-mono text-sm text-white font-bold tabular-nums">
+                                    <div className="font-mono text-sm text-slate-900 dark:text-white font-bold tabular-nums">
                                         <span className="text-violet-400 text-xs">$</span>{riskCurrent.equity.toFixed(2)}
                                     </div>
                                 </div>
                                 <div className={`relative rounded-lg p-3 overflow-hidden border ${
-                                    riskCurrent.raw_drawdown > 0 ? 'bg-rose-950/30 border-rose-500/40' : 'bg-slate-900/60 border-slate-800'
+                                    riskCurrent.raw_drawdown > 0 ? 'bg-rose-950/30 border-rose-500/40' : 'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800'
                                 }`}>
                                     <div className={`text-[8px] uppercase tracking-[0.18em] font-extrabold mb-1 ${
-                                        riskCurrent.raw_drawdown > 0 ? 'text-rose-300' : 'text-slate-500'
+                                        riskCurrent.raw_drawdown > 0 ? 'text-rose-300' : 'text-slate-600 dark:text-slate-400 dark:text-slate-500'
                                     }`}>Drawdown</div>
                                     <div className={`font-mono text-sm font-bold tabular-nums ${
-                                        riskCurrent.raw_drawdown > 0 ? 'text-rose-400' : 'text-slate-500'
+                                        riskCurrent.raw_drawdown > 0 ? 'text-rose-400' : 'text-slate-600 dark:text-slate-400 dark:text-slate-500'
                                     }`}>
                                         <span className="text-xs opacity-70">$</span>{riskCurrent.raw_drawdown.toFixed(2)}
                                         {riskSession.sl_amount && <span className="text-[9px] opacity-60 ml-1 font-normal">/ ${riskSession.sl_amount.toFixed(2)}</span>}
                                     </div>
                                 </div>
                                 <div className={`rounded-xl p-3 border ${
-                                    riskCurrent.raw_profit > 0 ? 'bg-emerald-900/20 border-emerald-500/30' : 'bg-slate-900/60 border-slate-700/40'
+                                    riskCurrent.raw_profit > 0 ? 'bg-emerald-900/20 border-emerald-500/30' : 'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-700/40'
                                 }`}>
                                     <div className="text-[10px] text-emerald-400 uppercase tracking-wider font-semibold mb-1">Profit</div>
-                                    <div className={`font-mono text-sm font-bold ${riskCurrent.raw_profit > 0 ? 'text-emerald-400' : 'text-slate-500'}`}>
+                                    <div className={`font-mono text-sm font-bold ${riskCurrent.raw_profit > 0 ? 'text-emerald-400' : 'text-slate-600 dark:text-slate-400 dark:text-slate-500'}`}>
                                         ${riskCurrent.raw_profit.toFixed(2)}
                                         {riskSession.tp_amount && <span className="text-[10px] opacity-60 ml-1">/ ${riskSession.tp_amount.toFixed(2)}</span>}
                                     </div>
@@ -1088,7 +1088,7 @@ export const Dashboard: React.FC = () => {
                         )}
 
                         {riskSession?.is_active && (
-                            <div className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-500">
+                            <div className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-600 dark:text-slate-400 dark:text-slate-500">
                                 <Clock size={10} />
                                 Started at {new Date(riskSession.created_at || '').toLocaleTimeString()} · Values locked until you stop all algos
                             </div>
@@ -1120,9 +1120,9 @@ export const Dashboard: React.FC = () => {
                 {/* ═══════════════════════════════════════════════════ */}
                 {/* EA SELECTOR DROPDOWN                                 */}
                 {/* ═══════════════════════════════════════════════════ */}
-                <div className="relative rounded-2xl p-4 border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
+                <div className="relative rounded-2xl p-4 border border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 overflow-hidden">
                     <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
-                    <label className="block text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.18em] mb-2 flex items-center gap-2">
+                    <label className="block text-[10px] font-extrabold text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em] mb-2 flex items-center gap-2">
                         <span className="w-1 h-1 rounded-full bg-cyan-400" />
                         Select Expert Advisor
                     </label>
@@ -1130,7 +1130,7 @@ export const Dashboard: React.FC = () => {
                         <select
                             value={selectedEA}
                             onChange={(e) => handleEASelect(e.target.value as StrategyType)}
-                            className="w-full bg-slate-800/80 border border-slate-700/80 focus:border-cyan-500/60 hover:border-slate-600 rounded-xl px-4 py-3 pr-10 text-white text-sm font-bold appearance-none focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition cursor-pointer"
+                            className="w-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80 focus:border-cyan-500/60 hover:border-slate-600 rounded-xl px-4 py-3 pr-10 text-slate-900 dark:text-white text-sm font-bold appearance-none focus:outline-none focus:ring-2 focus:ring-cyan-500/20 transition cursor-pointer"
                         >
                             {[
                                 { id: 'pipnex', icon: '📈', label: 'PipTrader Algo', enabled: pipnexEnabled },
@@ -1143,7 +1143,7 @@ export const Dashboard: React.FC = () => {
                                 </option>
                             ))}
                         </select>
-                        <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                        <ChevronDown size={18} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400 dark:text-slate-400 pointer-events-none" />
                     </div>
                 </div>
 
@@ -1200,43 +1200,43 @@ export const Dashboard: React.FC = () => {
 
             {showWelcomeGuide && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-                    <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-slate-700/50 shadow-2xl max-w-lg w-full p-6 md:p-8 relative">
-                        <button onClick={dismissWelcomeGuide} className="absolute top-4 right-4 text-slate-400 hover:text-white transition">
+                    <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700/50 shadow-2xl max-w-lg w-full p-6 md:p-8 relative">
+                        <button onClick={dismissWelcomeGuide} className="absolute top-4 right-4 text-slate-600 dark:text-slate-400 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
                             <XIcon size={20} />
                         </button>
                         <div className="flex justify-center mb-4">
                             <div className="p-4 bg-gradient-to-br from-red-600 to-rose-700 rounded-2xl shadow-lg shadow-red-600/30">
-                                <BookOpen className="text-white" size={32} />
+                                <BookOpen className="text-slate-900 dark:text-white" size={32} />
                             </div>
                         </div>
-                        <h2 className="text-2xl font-bold text-white text-center mb-2">Welcome to PipTrader AI</h2>
-                        <p className="text-slate-400 text-sm text-center mb-6">You're all set up. Here's what you need to know.</p>
+                        <h2 className="text-2xl font-bold text-slate-900 dark:text-white text-center mb-2">Welcome to PipTrader AI</h2>
+                        <p className="text-slate-600 dark:text-slate-400 dark:text-slate-400 text-sm text-center mb-6">You're all set up. Here's what you need to know.</p>
                         <div className="space-y-3 mb-6">
-                            <div className="flex items-start gap-3 bg-slate-900/40 rounded-xl p-3 border border-slate-700/40">
+                            <div className="flex items-start gap-3 bg-white/40 dark:bg-slate-900/40 rounded-xl p-3 border border-slate-200 dark:border-slate-700/40">
                                 <div className="p-1.5 bg-emerald-500/20 rounded-lg flex-shrink-0 border border-emerald-500/30">
                                     <Shield size={14} className="text-emerald-400" />
                                 </div>
                                 <div>
-                                    <div className="text-xs font-bold text-white mb-0.5">Set Risk Guard first</div>
-                                    <div className="text-[11px] text-slate-400">Enter Stop Loss and Take Profit amounts</div>
+                                    <div className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">Set Risk Guard first</div>
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400">Enter Stop Loss and Take Profit amounts</div>
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 bg-slate-900/40 rounded-xl p-3 border border-slate-700/40">
+                            <div className="flex items-start gap-3 bg-white/40 dark:bg-slate-900/40 rounded-xl p-3 border border-slate-200 dark:border-slate-700/40">
                                 <div className="p-1.5 bg-red-500/20 rounded-lg flex-shrink-0 border border-red-500/30">
                                     <Play size={14} className="text-red-400" />
                                 </div>
                                 <div>
-                                    <div className="text-xs font-bold text-white mb-0.5">Click Start Algo</div>
-                                    <div className="text-[11px] text-slate-400">Enable any of the 4 algos to begin trading</div>
+                                    <div className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">Click Start Algo</div>
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400">Enable any of the 4 algos to begin trading</div>
                                 </div>
                             </div>
-                            <div className="flex items-start gap-3 bg-slate-900/40 rounded-xl p-3 border border-slate-700/40">
+                            <div className="flex items-start gap-3 bg-white/40 dark:bg-slate-900/40 rounded-xl p-3 border border-slate-200 dark:border-slate-700/40">
                                 <div className="p-1.5 bg-rose-500/20 rounded-lg flex-shrink-0 border border-rose-500/30">
                                     <Activity size={14} className="text-rose-400" />
                                 </div>
                                 <div>
-                                    <div className="text-xs font-bold text-white mb-0.5">Track performance</div>
-                                    <div className="text-[11px] text-slate-400">Monitor trades in Orders and History pages</div>
+                                    <div className="text-xs font-bold text-slate-900 dark:text-white mb-0.5">Track performance</div>
+                                    <div className="text-[11px] text-slate-600 dark:text-slate-400 dark:text-slate-400">Monitor trades in Orders and History pages</div>
                                 </div>
                             </div>
                         </div>
@@ -1246,11 +1246,11 @@ export const Dashboard: React.FC = () => {
                         </div>
                         <div className="flex flex-col sm:flex-row gap-3">
                             <button onClick={goToGuide}
-                                className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-bold py-3 px-4 rounded-xl transition transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-red-600/20">
+                                className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-slate-900 dark:text-white font-bold py-3 px-4 rounded-xl transition transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-red-600/20">
                                 <BookOpen size={18} />Read the Guide
                             </button>
                             <button onClick={dismissWelcomeGuide}
-                                className="flex-1 bg-slate-700/50 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-3 px-4 rounded-xl transition border border-slate-700/60">
+                                className="flex-1 bg-slate-700/50 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-semibold py-3 px-4 rounded-xl transition border border-slate-200 dark:border-slate-700/60">
                                 I'm Ready to Trade
                             </button>
                         </div>
@@ -1326,7 +1326,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
         <div className={`relative rounded-2xl border transition-all duration-300 overflow-hidden ${
             enabled
                 ? 'border-emerald-500/40 bg-gradient-to-br from-emerald-950/20 via-slate-900/90 to-slate-950 shadow-xl shadow-emerald-500/10'
-                : 'border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 hover:border-slate-600/70'
+                : 'border-slate-200 dark:border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-950 shadow-xl shadow-black/30 hover:border-slate-600/70'
         } ${disabled ? 'opacity-60 pointer-events-none' : ''}`}>
             {enabled && (
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent pointer-events-none" />
@@ -1338,7 +1338,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                         <div className={`relative p-2.5 rounded-xl text-xl flex-shrink-0 border ${
                             enabled
                                 ? 'bg-emerald-500/15 border-emerald-500/40 shadow-lg shadow-emerald-500/20'
-                                : 'bg-slate-800/60 border-slate-700/60'
+                                : 'bg-slate-100 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/60'
                         }`}>
                             <span className="relative">{icon}</span>
                             {enabled && (
@@ -1347,7 +1347,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                         </div>
                         <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="text-[15px] font-extrabold text-white tracking-tight">{label}</h3>
+                                <h3 className="text-[15px] font-extrabold text-slate-900 dark:text-white tracking-tight">{label}</h3>
                                 {enabled && (
                                     <span className="flex items-center gap-1 text-[9px] bg-emerald-500/15 text-emerald-300 px-1.5 py-0.5 rounded-full border border-emerald-500/40 font-bold uppercase tracking-wider">
                                         <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
@@ -1361,7 +1361,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                                     </span>
                                 )}
                             </div>
-                            <p className="text-slate-500 text-[11px] mt-0.5 font-medium truncate">{description}</p>
+                            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[11px] mt-0.5 font-medium truncate">{description}</p>
                         </div>
                     </div>
                     <button
@@ -1370,7 +1370,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                         style={activeButtonStyle}
                         className={`flex items-center gap-2 px-4 py-2 rounded-lg font-extrabold text-[10px] uppercase tracking-widest transition-all duration-300 transform hover:scale-[1.03] active:scale-95 shadow-lg flex-shrink-0 ${
                             enabled
-                                ? 'text-white shadow-rose-600/40 ring-1 ring-white/10'
+                                ? 'text-slate-900 dark:text-white shadow-rose-600/40 ring-1 ring-white/10'
                                 : 'bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-500 hover:to-green-600 text-white shadow-emerald-600/30'
                         } ${(isToggling || disabled) ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
@@ -1394,7 +1394,7 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                         <div className="p-1 rounded bg-amber-500/15 border border-amber-500/30">
                             <Zap size={10} className="text-amber-300" strokeWidth={2.5} />
                         </div>
-                        <span className="text-[9px] text-slate-400 uppercase tracking-[0.18em] font-extrabold">Parameters</span>
+                        <span className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-400 uppercase tracking-[0.18em] font-extrabold">Parameters</span>
                     </div>
                     {enabled && (
                         <span className="text-[8px] text-emerald-400 font-extrabold uppercase tracking-widest flex items-center gap-1">
@@ -1419,15 +1419,15 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                                     className={`relative rounded-lg p-3 border transition-all ${
                                         checked
                                             ? 'bg-emerald-950/30 border-emerald-500/40 shadow-lg shadow-emerald-500/10'
-                                            : 'bg-slate-900/60 border-slate-800'
+                                            : 'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800'
                                     }`}>
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="flex-1 min-w-0">
                                             <div className={`text-[9px] font-extrabold uppercase tracking-[0.18em] mb-1 ${
-                                                checked ? 'text-emerald-300' : 'text-slate-500'
+                                                checked ? 'text-emerald-300' : 'text-slate-600 dark:text-slate-400 dark:text-slate-500'
                                             }`}>{setting.label}</div>
                                             <div className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 ${
-                                                checked ? 'text-emerald-400' : 'text-slate-600'
+                                                checked ? 'text-emerald-400' : 'text-slate-600 dark:text-slate-400'
                                             }`}>
                                                 <span className={`w-1.5 h-1.5 rounded-full ${checked ? 'bg-emerald-400 shadow-lg shadow-emerald-500/60 animate-pulse' : 'bg-slate-600'}`} />
                                                 {checked ? 'ON' : 'OFF'}
@@ -1460,10 +1460,10 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                                 className={`relative rounded-lg p-3 border transition-all ${
                                     isChanged
                                         ? 'bg-amber-950/20 border-amber-500/40 shadow-lg shadow-amber-500/5'
-                                        : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'
+                                        : 'bg-white/60 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-200 dark:border-slate-700'
                                 }`}>
                                 <div className="flex items-center justify-between mb-1.5 gap-2">
-                                    <label className="text-[9px] text-slate-400 font-extrabold uppercase tracking-[0.15em] truncate">{setting.label}</label>
+                                    <label className="text-[9px] text-slate-600 dark:text-slate-400 dark:text-slate-400 font-extrabold uppercase tracking-[0.15em] truncate">{setting.label}</label>
                                     {isChanged && (
                                         <span className="flex items-center gap-1 text-[8px] text-amber-300 font-extrabold uppercase tracking-widest flex-shrink-0">
                                             <span className="w-1 h-1 rounded-full bg-amber-400 shadow-lg shadow-amber-500/60" />
@@ -1472,15 +1472,15 @@ const StrategyCard: React.FC<StrategyCardProps> = ({
                                     )}
                                 </div>
                                 <div className="flex items-baseline gap-1">
-                                    {prefixDollar && <span className="text-slate-500 font-mono text-xs font-bold">$</span>}
+                                    {prefixDollar && <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 font-mono text-xs font-bold">$</span>}
                                     <input type="text" inputMode="decimal" value={rawValue}
                                         onChange={(e) => onInputChange(type, setting.key, e.target.value)}
                                         onBlur={() => onInputBlur(type, setting.key)}
                                         disabled={disabled}
-                                        className="flex-1 min-w-0 bg-transparent text-white text-base font-mono font-bold tabular-nums focus:outline-none placeholder:text-slate-600 placeholder:font-normal disabled:opacity-50"
+                                        className="flex-1 min-w-0 bg-transparent text-slate-900 dark:text-white text-base font-mono font-bold tabular-nums focus:outline-none placeholder:text-slate-600 placeholder:font-normal disabled:opacity-50"
                                         placeholder={String(setting.default)}
                                     />
-                                    {suffixPercent && <span className="text-slate-500 font-mono text-xs font-bold">%</span>}
+                                    {suffixPercent && <span className="text-slate-600 dark:text-slate-400 dark:text-slate-500 font-mono text-xs font-bold">%</span>}
                                 </div>
                             </div>
                         );

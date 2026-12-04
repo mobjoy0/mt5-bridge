@@ -78,7 +78,7 @@ export const Loader: React.FC = () => {
             </defs>
           </svg>
 
-          <div className="relative w-14 h-14 rounded-2xl bg-slate-950/85 backdrop-blur-md border border-slate-800/80 flex items-center justify-center shadow-2xl shadow-red-950/50">
+          <div className="relative w-14 h-14 rounded-2xl bg-white dark:bg-slate-950/85 backdrop-blur-md border border-slate-800/80 flex items-center justify-center shadow-2xl shadow-red-950/50">
             <img
               src="https://i.postimg.cc/RFMfM938/Neon-Cloud-Forex-AI-Logo.png"
               alt="PipTrader AI"
@@ -95,13 +95,13 @@ export const Loader: React.FC = () => {
           >
             PipTrader AI
           </h1>
-          <p className="mt-2 text-[10px] font-medium tracking-[0.35em] text-slate-600 uppercase">
+          <p className="mt-2 text-[10px] font-medium tracking-[0.35em] text-slate-600 dark:text-slate-400 uppercase">
             Cloud Trading Platform
           </p>
         </div>
 
         {/* Status */}
-        <div className="mt-10 flex items-center gap-2.5 text-xs text-slate-500 font-medium">
+        <div className="mt-10 flex items-center gap-2.5 text-xs text-slate-600 dark:text-slate-400 dark:text-slate-500 font-medium">
           <span className="relative flex w-1.5 h-1.5">
             <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
             <span className="relative w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -110,7 +110,7 @@ export const Loader: React.FC = () => {
         </div>
 
         {/* Progress bar */}
-        <div className="mt-4 w-48 h-[2px] bg-slate-800/80 rounded-full overflow-hidden">
+        <div className="mt-4 w-48 h-[2px] bg-slate-100 dark:bg-slate-800/80 rounded-full overflow-hidden">
           <div
             className="h-full w-24 bg-gradient-to-r from-transparent via-red-400 to-transparent"
             style={{ animation: 'ldrBar 1.8s ease-in-out infinite' }}

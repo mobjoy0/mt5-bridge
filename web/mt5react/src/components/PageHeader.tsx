@@ -36,9 +36,9 @@ export function PageHeader({
           </div>
         )}
         <div>
-          <h1 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">{title}</h1>
+          <h1 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">{title}</h1>
           {subtitle && (
-            <p className="text-slate-500 text-[11px] mt-0.5 font-medium">{subtitle}</p>
+            <p className="text-slate-600 dark:text-slate-400 dark:text-slate-500 text-[11px] mt-0.5 font-medium">{subtitle}</p>
           )}
         </div>
       </div>
