@@ -1,49 +1,42 @@
-import axios, { AxiosRequestConfig } from 'axios';
-import { HttpError } from './HttpError';
+import axios, { Method } from 'axios';
 
-const api = axios.create({
-    baseURL: 'http://mt5:8890/v1',
-});
-
-export async function apiRequest<T>(config: AxiosRequestConfig): Promise<T> {
-    try {
-        const response = await api.request<T>(config);
-        return response.data;
-    } catch (err: any) {
-        if (axios.isAxiosError(err)) {
-            const status = err.response?.status || 500;
-            const data = err.response?.data;
-
-            // Extract detail message if available
-            const detailMessage =
-                typeof data === 'object' && data?.detail
-                    ? String(data.detail)
-                    : err.response?.statusText || 'External API error';
-
-            // Explicit cases
-            if (!err.response) {
-                throw new HttpError(503, 'External API is unreachable.');
-            }
-
-            if (status >= 500) {
-                // preserve original status and details instead of forcing 503 without details
-                throw new HttpError(status, detailMessage, data);
-            }
-
-            if (status === 404) {
-                throw new HttpError(404, 'Resource not found.', data);
-            }
-
-            if (status === 401) {
-                throw new HttpError(401, 'Unauthorized access to external API.', data);
-            }
-
-
-            // Default: forward external error with extracted message
-            throw new HttpError(status, detailMessage, data);
-        }
-
-        // Non-Axios or unexpected error
-        throw new HttpError(500, 'Unexpected error when calling external API.');
-    }
+interface ApiRequestOptions {
+    method: Method;
+    url: string;
+    data?: any;
+    params?: any;
+    baseUrl?: string;
 }
+
+export const apiRequest = async <T = any>(options: ApiRequestOptions): Promise<T> => {
+    // ✅ Do NOT fall back to a hardcoded VPS. Throw a clear error instead.
+    if (!options.baseUrl) {
+        throw new Error('No VPS address provided. Please contact admin to assign your VPS.');
+    }
+
+    const baseUrl = options.baseUrl.replace(/\/$/, ''); // trim trailing slash
+
+    try {
+        const response = await axios({
+            method: options.method,
+            url: `${baseUrl}${options.url}`,
+            data: options.data,
+            params: options.params,
+            headers: { 'Content-Type': 'application/json' },
+            timeout: 10000,
+        });
+        return response.data;
+    } catch (error: any) {
+        if (error.response) {
+            throw new Error(
+                error.response.data?.error ||
+                error.response.data?.message ||
+                `API error: ${error.response.status}`
+            );
+        } else if (error.request) {
+            throw new Error(`No response from VPS at ${baseUrl}. Check EA is running.`);
+        } else {
+            throw new Error(error.message || 'Unknown API error');
+        }
+    }
+};

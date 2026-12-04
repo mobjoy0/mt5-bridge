@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/v1/(.*)", "destination": "https://mt5-bridge-l5vp.onrender.com/v1/$1" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

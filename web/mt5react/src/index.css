@@ -1,16 +1,40 @@
+/* ─── TAILWIND DIRECTIVES — MUST BE AT TOP ──────────────── */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── BASE STYLES ───────────────────────────────────────── */
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  color-scheme: light;
+  color: #0f172a;
+  background-color: #ffffff;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
@@ -22,16 +46,8 @@ a:hover {
   color: #535bf2;
 }
 
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
 h1 {
-  font-size: 3.2em;
+  font-size: 2.5em;
   line-height: 1.1;
 }
 
@@ -42,27 +58,80 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  transition: border-color 0.25s, background-color 0.2s;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+button:focus,
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
 }
+
+/* ─── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #1e293b; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* ─── LOADER ANIMATIONS ─────────────────────────────────── */
+@keyframes spin-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes spin-reverse {
+    0% { transform: rotate(360deg); }
+    100% { transform: rotate(0deg); }
+}
+@keyframes pulse-soft {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.92); opacity: 0.8; }
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+@keyframes bounce-dot {
+    0%, 100% { transform: translateY(0); opacity: 0.3; }
+    50% { transform: translateY(-8px); opacity: 1; }
+}
+
+.animate-spin-slow { animation: spin-slow 1.5s linear infinite; }
+.animate-spin-reverse { animation: spin-reverse 1.2s linear infinite; }
+.animate-pulse-soft { animation: pulse-soft 1.8s ease-in-out infinite; }
+.animate-shimmer { animation: shimmer 3s linear infinite; }
+.animate-bounce-dot { animation: bounce-dot 0.8s ease-in-out infinite; }
+
+/* ─── iOS input zoom fix ────────────────────────────────── */
+input, select, textarea { font-size: 16px; }
+
+/* ─── THEME TOKENS ────────────────────────────────────────── */
+/* Light is DEFAULT. Dark applies when <html> has class="dark". */
+:root {
+  --bg:       255 255 255;
+  --surface:  248 250 252;
+  --border:   226 232 240;
+  --fg:        15  23  42;
+  --muted:    100 116 139;
+  --accent:    16 185 129;
+  color-scheme: light;
+}
+html.dark {
+  --bg:         2   6  23;
+  --surface:   15  23  42;
+  --border:    30  41  59;
+  --fg:       241 245 249;
+  --muted:    148 163 184;
+  --accent:    16 185 129;
+  color-scheme: dark;
+}
+html, body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* ─── THEME-AWARE SCROLLBAR (overrides earlier hardcoded colors) ─── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--surface)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--muted) / 0.45); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--muted) / 0.70); }

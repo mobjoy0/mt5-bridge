@@ -1,11 +1,11 @@
 import { apiRequest } from '../utils/apiClient';
 
-
-// order
-export const fetchOrderList = async () => {
+// ─── ORDER ────────────────────────────────────────────────
+export const fetchOrderList = async (baseUrl: string) => {
     return apiRequest({
         method: 'GET',
-        url: '/order/list',
+        url: '/v1/order/list',
+        baseUrl,
     });
 };
 
@@ -20,51 +20,55 @@ export interface SendOrderRequest {
     type_filling: string;
     comment?: string;
 }
-export const postSendOrder = async (body: SendOrderRequest) => {
-    console.log("Posting send order...");
+
+export const postSendOrder = async (body: SendOrderRequest, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/order',
-        data: body
+        url: '/v1/order',
+        data: body,
+        baseUrl,
     });
-}
+};
 
 export interface CloseOrderRequest {
     ticket?: number;
 }
-export const closeSendOrder = async (body: CloseOrderRequest) => {
-    console.log("Posting close order...");
+
+export const closeSendOrder = async (body: CloseOrderRequest, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/order/close',
-        data: body
-    });
-}
-
-
-// account
-export const fetchAccount = async () => {
-    console.log("Fetching account information...");
-    return apiRequest({
-        method: 'GET',
-        url: '/account',
+        url: '/v1/order/close',
+        data: body,
+        baseUrl,
     });
 };
 
+// ─── ACCOUNT (GET) ────────────────────────────────────────
+export const fetchAccount = async (baseUrl: string) => {
+    return apiRequest({
+        method: 'GET',
+        url: '/v1/account',
+        baseUrl,
+    });
+};
 
-
-//history
+// ─── HISTORY (GET with query params) ─────────────────────
 export interface OrderHistoryParams {
     mode?: string;
     from_date?: string;
     to_date?: string;
 }
-export const fetchOrderHistory = async (params?: OrderHistoryParams) => {
-    console.log("Fetching order history...");
+
+export const fetchOrderHistory = async (params: OrderHistoryParams, baseUrl: string) => {
+    const query = new URLSearchParams();
+    if (params.mode) query.set('mode', params.mode);
+    if (params.from_date) query.set('from_date', params.from_date);
+    if (params.to_date) query.set('to_date', params.to_date);
+
     return apiRequest({
         method: 'GET',
-        url: '/history/orders',
-        params
+        url: `/v1/history/orders?${query.toString()}`,
+        baseUrl,
     });
 };
 
@@ -74,70 +78,76 @@ export interface PriceHistoryParams {
     from_date?: string;
     to_date?: string;
 }
-export const fetchPriceHistory = async (params?: PriceHistoryParams) => {
-    console.log("Fetching price history...");
+
+export const fetchPriceHistory = async (params: PriceHistoryParams, baseUrl: string) => {
+    const query = new URLSearchParams();
+    if (params.symbol) query.set('symbol', params.symbol);
+    if (params.time_frame) query.set('time_frame', params.time_frame);
+    if (params.from_date) query.set('from_date', params.from_date);
+    if (params.to_date) query.set('to_date', params.to_date);
+
     return apiRequest({
         method: 'GET',
-        url: '/history/prices',
-        params
+        url: `/v1/history/prices?${query.toString()}`,
+        baseUrl,
     });
 };
 
-
-//track
-export interface TrackPricesBody {
-    symbol: string[];
-}
-export const postTrackPrices = async (body: TrackPricesBody) => {
-    console.log("Posting track prices...");
+// ─── TRACK (POST) ──────────────────────────────────────────
+export const postTrackPrices = async (body: { symbol: string[] }, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/track/prices',
-        data: body
+        url: '/v1/track/prices',
+        data: body,
+        baseUrl,
     });
-}
+};
 
-export interface OhlcRequest {
-    OHLC: OhlcEntry[];
-}
-export interface OhlcEntry {
-    TIMEFRAME: string;
-    SYMBOL: string;
-    DEPTH: number;
-}
-export const postTrackOhlc = async (body: OhlcRequest) => {
-    console.log("Posting track ohlc...");
+export const postTrackOhlc = async (body: any, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/track/ohlc',
-        data: body
+        url: '/v1/track/ohlc',
+        data: body,
+        baseUrl,
     });
-}
+};
 
-export const postTrackMbook = async (body: TrackPricesBody) => {
-    console.log("Posting track mbook...");
+export const postTrackMbook = async (body: { symbol: string[] }, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/track/mbook',
-        data: body
+        url: '/v1/track/mbook',
+        data: body,
+        baseUrl,
     });
-}
-export interface OrderEvents{
-    enabled: string;
-}
-export const postTrackOrders = async (body: OrderEvents) => {
-    console.log("Posting track order events...");
+};
+
+export const postTrackOrders = async (body: { enabled: string }, baseUrl: string) => {
     return apiRequest({
         method: 'POST',
-        url: '/track/orders',
-        data: body
+        url: '/v1/track/orders',
+        data: body,
+        baseUrl,
     });
-}
+};
 
-export const getQuote = async (symbol: string) => {
-    console.log(`Fetching quote for symbol: ${symbol}`);
+// ─── QUOTE (GET) ──────────────────────────────────────────
+export const getQuote = async (symbol: string, baseUrl: string) => {
     return apiRequest({
         method: 'GET',
-        url: `/quote?symbol=${encodeURIComponent(symbol)}`,
+        url: `/v1/quote?symbol=${encodeURIComponent(symbol)}`,
+        baseUrl,
     });
-}
+};
+
+// ─── GLOBAL SET (POST) – for Start Algo ───────────────────
+export const setGlobalVariable = async (name: string, value: any, baseUrl: string) => {
+    return apiRequest({
+        method: 'POST',
+        url: '/v1/global/set',
+        data: {
+            name,
+            value: typeof value === 'boolean' ? (value ? 1 : 0) : value,
+        },
+        baseUrl,
+    });
+};

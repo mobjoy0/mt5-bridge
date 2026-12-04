@@ -2,10 +2,89 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
+
+    <!-- ─── No-flash theme script (must run first) ─────────────── -->
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark')
+            document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- ─── Viewport (mobile-optimized, notch-safe) ───────────── -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+
+    <!-- ─── Primary meta ─────────────────────────────────────── -->
+    <title>PipTrader AI — Automated MT5 Trading Platform</title>
+    <meta
+      name="description"
+      content="Cloud-based MT5 trading bots with Risk Guard protection. Trade 24/7 with AI-powered algorithms — no computer needed."
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- ─── Favicon ──────────────────────────────────────────── -->
+    <link rel="icon" type="image/png"
+          href="https://i.postimg.cc/YCzbHFXH/Chat-GPT-Image-Sep-7-2026-02-38-09-AM.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <!-- ─── PWA Manifest ─────────────────────────────────────── -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- ─── iOS PWA ──────────────────────────────────────────── -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PipTrader" />
+
+    <!-- ─── Android / Chrome PWA ─────────────────────────────── -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="PipTrader AI" />
+
+    <!-- ─── Open Graph ───────────────────────────────────────── -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PipTrader AI — Automated MT5 Trading" />
+    <meta property="og:description"
+          content="Cloud-based MT5 trading bots with Risk Guard protection. Trade 24/7 with AI-powered algorithms." />
+    <meta property="og:image"
+          content="https://i.postimg.cc/YCzbHFXH/Chat-GPT-Image-Sep-7-2026-02-38-09-AM.png" />
+    <meta property="og:site_name" content="PipTrader AI" />
+
+    <!-- ─── Twitter Card ─────────────────────────────────────── -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PipTrader AI — Automated MT5 Trading" />
+    <meta name="twitter:description"
+          content="Cloud-based MT5 trading bots with Risk Guard protection. Trade 24/7." />
+    <meta name="twitter:image"
+          content="https://i.postimg.cc/YCzbHFXH/Chat-GPT-Image-Sep-7-2026-02-38-09-AM.png" />
+
+    <!-- ─── Splash style (light default, .dark override) ──────── -->
+    <style>
+      html { background-color: #ffffff; color: #0f172a; }
+      html.dark { background-color: #020617; color: #ffffff; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overscroll-behavior: none;
+      }
+      body { background-color: inherit; color: inherit; }
+      #root { min-height: 100vh; }
+    </style>
+
+    <!-- ─── Fonts ────────────────────────────────────────────── -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

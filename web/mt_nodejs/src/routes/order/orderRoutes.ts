@@ -1,93 +1,61 @@
-import { Router, Request, Response, NextFunction } from 'express';
-import {closeSendOrder, fetchOrderList, postSendOrder, postTrackPrices} from '../../services/SocketBridgeApi';
+import { Router } from 'express';
+import { fetchOrderList, postSendOrder, closeSendOrder } from '../../services/SocketBridgeApi';
+import { query } from '../../db';
+import { authMiddleware, AuthRequest } from '../../auth';
 
 const router = Router();
 
-/**
- * @swagger
- * /order/list:
- *   get:
- *     summary: Get list of orders
- *     responses:
- *       200:
- *         description: Success
- */
-router.get('/order/list', async (req: Request, res: Response, next: NextFunction) => {
+router.get('/order/list', authMiddleware, async (req: AuthRequest, res, next) => {
     try {
-        const orders = await fetchOrderList();
+        const userId = req.user!.id;
+        const result = await query(
+            'SELECT vps_address FROM user_mt5_accounts WHERE user_id = $1 LIMIT 1',
+            [userId]
+        );
+        const vpsAccount = result.rows[0];
+        if (!vpsAccount || !vpsAccount.vps_address) {
+            return res.status(404).json({ error: 'No VPS assigned to this user' });
+        }
+        const orders = await fetchOrderList(vpsAccount.vps_address);
         res.json(orders);
     } catch (error) {
         next(error);
     }
 });
 
-
-/**
- * @swagger
- * /order:
- *   post:
- *     summary: Send order
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               symbol:
- *                 type: string
- *                 example: "EURUSD"
- *               volume:
- *                 type: number
- *                 example: 0.1
- *               order_type:
- *                 type: string
- *                 example: "buy"
- *             required:
- *               - order_type
- *     responses:
- *       200:
- *         description: Success
- */
-router.post('/order', async (req: Request, res: Response, next: NextFunction) => {
+router.post('/order', authMiddleware, async (req: AuthRequest, res, next) => {
     try {
+        const userId = req.user!.id;
+        const result = await query(
+            'SELECT vps_address FROM user_mt5_accounts WHERE user_id = $1 LIMIT 1',
+            [userId]
+        );
+        const vpsAccount = result.rows[0];
+        if (!vpsAccount || !vpsAccount.vps_address) {
+            return res.status(404).json({ error: 'No VPS assigned to this user' });
+        }
         const body = req.body;
-        //validate later
-        const result = await postSendOrder(body);
-        res.json(result);
+        const resultOrder = await postSendOrder(body, vpsAccount.vps_address);
+        res.json(resultOrder);
     } catch (error) {
         next(error);
     }
 });
 
-
-/**
- * @swagger
- * /order/close:
- *   post:
- *     summary: close order
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               ticket:
- *                 type: integer
- *                 example: 5144525742
- *             required:
- *               - ticket
- *     responses:
- *       200:
- *         description: Success
- */
-router.post('/order/close', async (req: Request, res: Response, next: NextFunction) => {
+router.post('/order/close', authMiddleware, async (req: AuthRequest, res, next) => {
     try {
+        const userId = req.user!.id;
+        const result = await query(
+            'SELECT vps_address FROM user_mt5_accounts WHERE user_id = $1 LIMIT 1',
+            [userId]
+        );
+        const vpsAccount = result.rows[0];
+        if (!vpsAccount || !vpsAccount.vps_address) {
+            return res.status(404).json({ error: 'No VPS assigned to this user' });
+        }
         const body = req.body;
-        //validate later
-        const result = await closeSendOrder(body);
-        res.json(result);
+        const resultClose = await closeSendOrder(body, vpsAccount.vps_address);
+        res.json(resultClose);
     } catch (error) {
         next(error);
     }
